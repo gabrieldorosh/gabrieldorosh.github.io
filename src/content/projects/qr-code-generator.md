@@ -7,7 +7,7 @@ year: "2025"
 type: "University group coursework"
 role: "Team developer"
 featured: true
-order: 3
+order: 5
 draft: false
 accent: "#47a98b"
 technologies:
