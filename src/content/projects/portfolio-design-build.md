@@ -27,57 +27,36 @@ phoneScreens: []
 
 ## Brief
 
-- **Before state:** The original site had a recognisable mountain hero and plenty of personality, but its project cards offered little room to explain decisions and long images could dominate the page.
-- **Audience:** The redesign needs to work for employers reviewing projects quickly, collaborators looking for technical context, and visitors who want to know the person behind the work.
-- **First impression:** Within the first screen, a visitor should understand who I am, what I build, and where to explore the evidence.
-- **Core problem:** The site needed a clearer project hierarchy without losing the travel photography, personal links, and hidden details that made it feel like mine.
+My original site had a mountain hero and plenty of personality, but long images could take over the page. The old project cards had little room to explain anything, so each project now has its own case study.
 
-## Design goals
+The first screen should tell you who I am and what I build. I also wanted to keep the things that made the site feel like mine: the mountain photo, the travel pictures, the personal links and the hidden Gaming page.
 
-- **Keep:** I retained the mountain hero, travel photography, personal links, and hidden Gaming page from the original portfolio.
-- **Improve:** The redesign prioritises clearer hierarchy, bounded media, restrained motion, and case studies that explain the work rather than only displaying it.
-- **Balance:** Professional projects lead the experience, while personal material adds context without competing for attention.
+## Pages
 
-## Information architecture
+Home introduces me and a few projects, Work lists all of them, About is the personal side, and the CV has its own page. The CV and degree report can both be previewed on the site before you download them. Each case study links to the next one.
 
-- **Top-level routes:** Home introduces the portfolio, Work supports quick project comparison, About adds personal context, and CV provides a dedicated document view.
-- **Project depth:** Individual case studies give each project room for its problem, decisions, implementation, evidence, and limitations.
-- **Documents:** The CV and degree report have dedicated preview and download pages so visitors can inspect them without leaving the site immediately.
-- **Discovery:** Selected work on the home page leads into the full project index, while next-case-study links encourage continued exploration.
+## Visual design
 
-## Visual system
+Headings use Poppins and body text uses Inter. The background is a warm paper colour with dark text, and each project has its own accent colour.
 
-- **Typography:** Poppins carries display headings while Inter keeps longer body copy and metadata readable.
-- **Colour:** A warm paper background and dark ink create the shared foundation, with a distinct accent colour identifying each project.
-- **Media rules:** Responsive images, capped heights, intentional `object-fit` values, and phone mockups prevent screenshots from overwhelming the layout.
-- **Motifs:** Overlapping polaroids preserve the personal photography of the original site, while rules and compact project rows create a more editorial rhythm.
-- **Consistency:** Shared Astro components and CSS variables keep headings, cards, buttons, metadata, and spacing aligned across routes.
+Images have a maximum height, and mobile screenshots sit inside phone mockups so they don't take over the page. The polaroids come from the original site.
 
-## Responsive decisions
+## Responsive layouts
 
-- **Project index:** Desktop uses a compact list with a sticky preview, tablet uses alternating editorial rows, and mobile stacks each project into a direct card.
-- **Navigation:** The desktop header keeps core links and social profiles visible, while the mobile menu provides the same routes in a touch-friendly layout.
-- **Case studies:** Media remains bounded, metadata reflows cleanly, and action buttons wrap without dominating narrow screens.
-- **Photography:** Portrait crops and polaroid interactions adapt to the available width without sending images off-screen.
+On desktop, the Work page is a compact list with a preview that follows you as you scroll. Tablets get alternating rows, and phones get one card per project.
+
+The desktop header shows the main links and social profiles, and the mobile menu has the same links in a layout that's easier to tap. The photos and polaroids are cropped to fit so they don't run off the screen.
 
 ## Interaction and accessibility
 
-- **Header behaviour:** On desktop, my name appears after the home hero; on mobile, it remains visible in the navbar.
-- **Hidden route:** Gaming retains its orange hover treatment on desktop and can be discovered through a deliberate long press on mobile.
-- **Keyboard:** The menu traps focus while open, Escape closes it, and focus states remain visible across navigation and interactive cards.
-- **Structure:** Semantic landmarks, ordered headings, descriptive alt text, and a skip link support assistive technology.
-- **Motion:** Reveal and polaroid movement is deliberately restrained and disabled when the visitor requests reduced motion.
+On desktop, my name appears in the header once you scroll past the home hero. On mobile it's always there. The Gaming link turns orange on hover on desktop, and on mobile you can find it with a long press.
 
-## Iteration
+The mobile menu keeps keyboard focus inside it while it's open, and Escape closes it. The site also has a skip link, visible focus states, ordered headings and descriptive alt text. Animations are turned off for anyone who has asked their device for reduced motion.
 
-- **Restoration:** The mountain background was restored after an early redesign removed too much of the original site's identity.
-- **Scale:** Page titles, whitespace, and media heights were reduced so content appears sooner and case studies remain scannable.
-- **Interaction:** Polaroid rotation was corrected, movement was softened, and the hidden Gaming navigation was refined.
-- **Layouts:** The Work page now adapts to each breakpoint, and the next-case-study treatment is more compact.
+## What changed along the way
 
-## Outcome and reflection
+An early version of the redesign dropped the mountain background, and the site lost too much of its identity, so I put it back. I also made the page titles, spacing and images smaller so you reach the content sooner, fixed the polaroid rotation, and made the link to the next case study more compact.
 
-- **Delivered structure:** The finished site has dedicated Home, Work, About, CV, dissertation report, and project case-study routes.
-- **Maintainability:** Astro Content Collections centralise project metadata and Markdown bodies, making future case studies primarily a content task.
-- **Learning:** The rebuild made content structure, responsive behaviour, accessibility, and deployment part of the implementation rather than final polish.
-- **Future growth:** The shared components and media rules provide room for new projects without another structural redesign.
+## Outcome
+
+The site now has Home, Work, About and CV pages, a page for my dissertation, and a case study for each project. Project details and text live in Markdown through Astro Content Collections, so adding another project is mostly a matter of writing it.
