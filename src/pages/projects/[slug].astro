@@ -175,11 +175,11 @@ const caseScreenshotCopy = project.id === "nikos-nook"
       description: "Full-page reference captures of the previous home and projects pages on desktop and mobile.",
     };
 
+// Listed projects without a picture skip the cover; their Work tile is only words.
 const artAlt: Record<string, string> = {
-  "router-provisioning-tool": "Ten routers set up together in 15 minutes.",
-  "zendesk-to-sage-extension": "The account, address, product, quantity and carrier on a Zendesk ticket are filled into a Sage order.",
   "sudoku-solver": "A Sudoku board part-way through being solved, with the given numbers in black and the placed numbers in pink.",
 };
+const hasCover = Boolean(data.cover || artAlt[project.id]);
 
 const pipelineSteps = [
   "HLTV player-map pages",
@@ -278,7 +278,7 @@ const pipelineSteps = [
           </section>
           <PredictiveEvidence />
         </>
-      ) : (
+      ) : hasCover && (
         <div class:list={["case-cover", `case-cover--${data.coverFit}`]} data-reveal>
           {
             data.cover ? (
@@ -290,7 +290,7 @@ const pipelineSteps = [
                 loading="eager"
               />
             ) : (
-              <ProjectArt project={project} alt={artAlt[project.id] ?? data.title} sizes="1240px" eager />
+              <ProjectArt project={project} alt={artAlt[project.id]} sizes="1240px" eager />
             )
           }
         </div>

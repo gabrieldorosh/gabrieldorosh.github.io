@@ -68,7 +68,7 @@ Useful fields:
 
 - `title`, `shortTitle`, `summary`, and `seoDescription` control the visible and search-preview copy.
 - `year`, `type`, `role`, and `technologies` describe the work.
-- `cover` sets the main image. The router, Zendesk, QR and Maidenhead Central tiles on Home and Work are drawn in `src/components/ProjectArt.astro` instead.
+- `cover` sets the main image. The router and Zendesk wording, and the QR and Maidenhead Central pictures, on Home and Work are set in `src/components/ProjectArt.astro` instead.
 - `coverFit` can be `cover` or `contain`.
 - `order` controls the order on Work and in next-project links.
 - `featured: true` makes the project eligible for Home. Home shows the first three featured projects by `order`.
