@@ -1395,21 +1395,7 @@ h3 {
   margin: 0;
 }
 
-.phone-grid:has(> :nth-child(4)) {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(1.2rem, 2.6vw, 2.4rem);
-  max-width: 1100px;
-}
-
-@media (min-width: 761px) and (max-width: 1000px) {
-  .phone-grid:has(> :nth-child(4)) {
-    grid-template-columns: repeat(2, 15.5rem);
-    justify-content: center;
-    gap: 3rem;
-  }
-}
-
-.phone-figure:nth-child(even) {
+.phone-figure:nth-child(2) {
   margin-top: 2.5rem;
 }
 
@@ -1423,10 +1409,6 @@ h3 {
   border-radius: 2.75rem;
   background: linear-gradient(145deg, #77777d, #2c2c30 16%, #151518 85%, #66666c);
   box-shadow: 0 1.8rem 3.2rem rgba(28, 28, 46, 0.22);
-}
-
-.iphone--short {
-  aspect-ratio: 15.5 / 27.7;
 }
 
 .iphone::before {
@@ -2011,7 +1993,7 @@ h3 {
     scroll-snap-align: start;
   }
 
-  .phone-figure:nth-child(even) {
+  .phone-figure:nth-child(2) {
     margin-top: 0;
   }
 

@@ -86,7 +86,7 @@ Short paragraphs in the first person. Save bullets for real lists, such as score
 Some visual evidence is defined outside Markdown:
 
 - Predictive-analysis diagrams and pipeline labels are in `src/pages/projects/[slug].astro` and `src/components/PredictiveEvidence.astro`.
-- The Portfolio and Niko's Nook galleries are configured in `src/pages/projects/[slug].astro`.
+- The Portfolio, Maidenhead Central and Niko's Nook galleries are configured in `src/pages/projects/[slug].astro`.
 
 ### Adding a project
 
