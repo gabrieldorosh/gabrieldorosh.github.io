@@ -1,6 +1,6 @@
 ---
-import { Image } from "astro:assets";
 import { ArrowRight } from "@lucide/astro";
+import ProjectArt from "./ProjectArt.astro";
 
 interface Props {
   project: any;
@@ -12,7 +12,6 @@ interface Props {
 const { project, layout = "standard", eager = false, index = 0 } = Astro.props;
 const { data } = project;
 const projectHref = `/projects/${project.id}/`;
-const cardCover = data.homeCover ?? data.cover;
 ---
 
 <article
@@ -21,24 +20,12 @@ const cardCover = data.homeCover ?? data.cover;
   data-reveal
 >
   <a class="project-card__media" href={projectHref} aria-label={`Read the ${data.title} case study`}>
-    {
-      cardCover ? (
-        <Image
-          src={cardCover}
-          alt={`${data.title} project preview`}
-          loading={eager ? "eager" : "lazy"}
-          widths={[480, 768, 1200]}
-          sizes={layout === "wide"
-              ? "(max-width: 760px) 100vw, 60vw"
-              : "(max-width: 760px) 100vw, 45vw"}
-        />
-      ) : (
-        <div class="project-card__fallback" aria-hidden="true">
-          <span>{String(index + 1).padStart(2, "0")}</span>
-          <strong>{data.shortTitle}</strong>
-        </div>
-      )
-    }
+    <ProjectArt
+      project={project}
+      alt={`${data.title} project preview`}
+      sizes={layout === "wide" ? "(max-width: 760px) 100vw, 60vw" : "(max-width: 760px) 100vw, 45vw"}
+      eager={eager}
+    />
   </a>
 
   <div class="project-card__body">

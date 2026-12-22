@@ -19,6 +19,9 @@ const featuredProjects = publishedProjects.filter(({ data }) => data.featured).s
 const leadProject = featuredProjects[0];
 const secondaryProjects = featuredProjects.slice(1);
 
+// Handwritten on the banner polaroid. Add the date as a second item, e.g. ["Legoland", "Oct 2025"].
+const portraitCaption = ["Legoland"];
+
 const homePolaroids = [
   {
     image: japanVan,
@@ -53,7 +56,6 @@ const homePolaroids = [
   >
     <div class="container home-hero__grid">
       <div class="home-hero__copy" data-reveal>
-        <p class="eyebrow">BSc Computer Science graduate</p>
         <h1 id="home-title">Gabriel Dorosh</h1>
         <p class="home-hero__tagline">
           Computer science graduate and software engineer. I work on machine learning, backend and full-stack projects.
@@ -65,6 +67,10 @@ const homePolaroids = [
           that real customers use.
         </p>
         <p class="home-hero__location">Based in Maidenhead, UK · Open to relocation</p>
+        <div class="home-hero__actions">
+          <a class="button button--primary" href="/projects/">Explore my work</a>
+          <a class="button button--secondary" href="/cv/">View my CV</a>
+        </div>
       </div>
 
       <aside class="home-hero__profile" data-reveal style="--card-index: 1">
@@ -72,17 +78,14 @@ const homePolaroids = [
           <div class="home-hero__portrait-frame">
             <Image
               src={portrait}
-              alt="Gabriel Dorosh seated beside large orange LEGO figures in Japan"
+              alt="Gabriel Dorosh sitting on wooden crates in front of giant LEGO pumpkin heads at Legoland"
               widths={[420, 640, 840]}
-              sizes="(max-width: 760px) 82vw, 31vw"
+              sizes="(max-width: 760px) 17rem, 20rem"
               loading="eager"
             />
           </div>
+          <figcaption>{portraitCaption.join(" ")}</figcaption>
         </figure>
-        <div class="home-hero__actions">
-          <a class="button button--primary" href="/projects/">Explore my work</a>
-          <a class="button button--secondary" href="/cv/">View my CV</a>
-        </div>
       </aside>
     </div>
   </section>
@@ -90,7 +93,6 @@ const homePolaroids = [
   <section class="section home-work">
     <div class="container">
       <SectionHeading
-        eyebrow="Featured projects"
         title="A few of my favourite projects"
         description="Featured here are my predictive analysis dissertation, a tool that sets up routers in batches, and a full-stack property-booking platform."
         href="/projects/"
@@ -115,7 +117,6 @@ const homePolaroids = [
   <section class="section home-personal">
     <div class="container home-personal__grid">
       <div class="home-personal__copy" data-reveal>
-        <!-- <p class="eyebrow">More than just code</p> -->
         <h2>Travelling, mountains, and more</h2>
         <p>
           I spent summers at my uncle's white-water rafting centre, during the winters I learned to ski with him and my cousins in the Austrian Alps. 

@@ -1,6 +1,5 @@
 ---
 interface Props {
-  eyebrow?: string;
   title: string;
   description?: string;
   href?: string;
@@ -9,7 +8,6 @@ interface Props {
 }
 
 const {
-  eyebrow,
   title,
   description,
   href,
@@ -20,7 +18,6 @@ const {
 
 <header class:list={["section-heading", `section-heading--${align}`]} data-reveal>
   <div class="section-heading__copy">
-    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     <h2>{title}</h2>
     {description && <p>{description}</p>}
   </div>

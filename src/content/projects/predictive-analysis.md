@@ -16,7 +16,6 @@ technologies:
   - NumPy
   - scikit-learn
 cover: ../../assets/projects/counter-strike-2-hd.jpg
-homeCover: ../../assets/projects/counter-strike-2-hd.jpg
 coverFit: cover
 documentUrl: /projects/predictive-analysis/report/
 documentLabel: View degree report
