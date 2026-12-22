@@ -49,7 +49,7 @@ Most changes only require editing one Astro or Markdown file.
 | About-page biography and travel stories | `src/pages/about.astro` |
 | Work-page introduction | `src/pages/projects/index.astro` |
 | Project title, summary, technologies, links, and case-study copy | `src/content/projects/*.md` |
-| CV-page introduction or preview images | `src/pages/cv.astro` |
+| CV-page introduction, preview images, or polaroid | `src/pages/cv.astro` |
 | Navigation | `src/components/Header.astro` |
 | Footer wording and links | `src/components/Footer.astro` |
 | Shared page metadata | `src/layouts/BaseLayout.astro` |
