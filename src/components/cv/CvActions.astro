@@ -1,0 +1,13 @@
+---
+import { Download, ExternalLink } from "@lucide/astro";
+import { siteConfig } from "../../config/site";
+---
+
+<div class="cv-page__actions">
+  <a class="button button--primary" href={siteConfig.cv.path} download>
+    Download PDF <Download aria-hidden="true" size={15} stroke-width={2} />
+  </a>
+  <a class="button button--secondary" href={siteConfig.cv.path} target="_blank" rel="noopener">
+    Open PDF <ExternalLink aria-hidden="true" size={15} stroke-width={2} />
+  </a>
+</div>

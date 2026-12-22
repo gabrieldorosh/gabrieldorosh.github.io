@@ -1,0 +1,120 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CvActions from "../../components/cv/CvActions.astro";
+import { siteConfig } from "../../config/site";
+import { additional, education, experience, notice, profile, projects, skills, volunteering } from "../../data/cv";
+
+const sections = [
+  { title: "Experience", entries: experience },
+  { title: "Projects", entries: projects },
+  { title: "Education", entries: education },
+  { title: "Volunteering", entries: volunteering },
+];
+---
+
+<BaseLayout title="CV" noindex>
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <h1>A more professional look at me</h1>
+      <div class="page-hero__aside">
+        <p>{profile}</p>
+        <CvActions />
+      </div>
+    </div>
+  </section>
+
+  <div class="container cv">
+    <aside>
+      <section>
+        <h2>Contact</h2>
+        <p><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></p>
+        <p>Maidenhead, UK</p>
+        <p>{notice}</p>
+      </section>
+      <section>
+        <h2>Skills</h2>
+        <dl>
+          {skills.map((group) => (
+            <div><dt>{group.name}</dt><dd>{group.items}</dd></div>
+          ))}
+        </dl>
+      </section>
+      <section>
+        <h2>Also</h2>
+        {additional.map((item) => <p>{item}</p>)}
+      </section>
+    </aside>
+
+    <div class="main">
+      {sections.map((section) => (
+        <section>
+          <h2>{section.title}</h2>
+          {section.entries.map((entry) => (
+            <article>
+              <header>
+                <h3>{entry.href ? <a href={entry.href}>{entry.title}</a> : entry.title}</h3>
+                <p class="dates">{entry.dates}</p>
+                <p class="role">{entry.role}{entry.place && `, ${entry.place}`}</p>
+              </header>
+              {entry.points.length > 0 && <ul>{entry.points.map((point) => <li>{point}</li>)}</ul>}
+            </article>
+          ))}
+        </section>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-hero__aside > p { max-width: 58ch; }
+  .page-hero__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+
+  .cv {
+    display: grid;
+    grid-template-columns: 17rem minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 5.5rem);
+    align-items: start;
+    padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(4.5rem, 8vw, 7rem);
+  }
+
+  aside {
+    position: sticky;
+    top: calc(var(--header-height) + 1.5rem);
+    padding: 1.5rem;
+    border-radius: 0.4rem;
+    background: var(--accent-soft);
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  aside section + section { margin-top: 1.5rem; }
+  aside h2 { margin-bottom: 0.5rem; font-size: 1.1rem; letter-spacing: -0.015em; }
+  aside p { margin: 0; color: var(--ink-soft); }
+  dl { margin: 0; }
+  dl div + div { margin-top: 0.7rem; }
+  dt { font-weight: 650; }
+  dd { margin: 0; color: var(--ink-soft); }
+
+  .main > section + section { margin-top: 3.5rem; }
+  .main h2 { margin-bottom: 1.5rem; font-size: clamp(1.9rem, 3vw, 2.6rem); }
+  article + article { margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px solid var(--line); }
+  header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.15rem 1.5rem; align-items: baseline; }
+  h3 { margin: 0; font-size: 1.3rem; line-height: 1.2; }
+  h3 a { text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+  .dates, .role { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .dates { font-variant-numeric: tabular-nums; }
+  .role { grid-column: 1 / -1; color: var(--accent-deep); font-weight: 600; }
+  ul { max-width: 68ch; margin: 0.8rem 0 0; padding-left: 1.1rem; color: var(--ink-soft); }
+  li + li { margin-top: 0.4rem; }
+  li::marker { color: var(--accent); }
+
+  @media (max-width: 900px) {
+    .page-hero__inner, .cv { grid-template-columns: minmax(0, 1fr); }
+    aside { position: static; order: 2; }
+  }
+
+  @media (max-width: 600px) {
+    header { display: flex; flex-direction: column; }
+    .dates { order: 3; }
+  }
+</style>

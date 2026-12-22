@@ -1,0 +1,154 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CvActions from "../../components/cv/CvActions.astro";
+import { siteConfig } from "../../config/site";
+import { additional, education, experience, notice, profile, projects, skills, volunteering } from "../../data/cv";
+
+const FROM = 2021;
+const TO = 2027;
+const at = (year: number) => ((Math.min(Math.max(year, FROM), TO) - FROM) / (TO - FROM)) * 100;
+const years = Array.from({ length: TO - FROM }, (_, index) => FROM + index);
+
+const kinds = [
+  { kind: "work", label: "Work", entries: experience },
+  { kind: "study", label: "Study", entries: education },
+  { kind: "project", label: "Projects", entries: projects },
+  { kind: "volunteer", label: "Volunteering", entries: volunteering },
+];
+const short: Record<string, string> = {
+  "Rusutsu Resort International Ski School": "Ski instructor, Japan",
+  "Sir William Borlase's Grammar School": "A Levels",
+  "Predictive Analysis of Counter-Strike Player Statistics": "Dissertation",
+};
+const all = kinds.flatMap(({ kind, entries }) => entries.map((entry) => ({ ...entry, kind })));
+const now = 2026.97;
+const bars = [...all].sort((a, b) => a.start - b.start);
+const feed = [...all].sort((a, b) => (b.end ?? 9999) - (a.end ?? 9999) || b.start - a.start);
+const slug = (title: string) => title.toLowerCase().replace(/[^a-z]+/g, "-");
+---
+
+<BaseLayout title="CV" noindex>
+  <section class="top">
+    <div class="container">
+      <div class="intro">
+        <h1>A more professional look at me</h1>
+        <div>
+          <p>{profile}</p>
+          <CvActions />
+        </div>
+      </div>
+
+      <div class="chart">
+        <div class="years" aria-hidden="true">
+          {years.map((year) => <span style={`left:${at(year)}%`}>{year}</span>)}
+        </div>
+        <ol>
+          {bars.map((bar) => {
+            const left = at(bar.start);
+            const width = at(bar.end ?? now) - left;
+            return (
+              <li>
+                <a
+                  href={`#${slug(bar.title)}`}
+                  class:list={[`k-${bar.kind}`, { before: left + width > 70 }]}
+                  style={`--l:${left}%;--w:${width}%`}
+                >
+                  <i aria-hidden="true" />
+                  <span>{short[bar.title] ?? bar.title}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ol>
+        <p class="key">
+          {kinds.map(({ kind, label }) => <span class={`k-${kind}`}><i aria-hidden="true" />{label}</span>)}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="container feed">
+    {feed.map((entry) => (
+      <article id={slug(entry.title)} class={`k-${entry.kind}`}>
+        <p class="dates"><i aria-hidden="true" />{entry.dates}</p>
+        <div>
+          <h2>{entry.href ? <a href={entry.href}>{entry.title}</a> : entry.title}</h2>
+          <p class="role">{entry.role}{entry.place && `, ${entry.place}`}</p>
+          {entry.points.map((point) => <p>{point}</p>)}
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <section class="skills">
+    <div class="container">
+      <h2>Skills</h2>
+      <dl>
+        {skills.map((group) => <div><dt>{group.name}</dt><dd>{group.items}</dd></div>)}
+        <div><dt>Also</dt><dd>{additional.join(", ")}</dd></div>
+        <div>
+          <dt>Contact</dt>
+          <dd><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a><br />Maidenhead, UK. {notice}.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .k-work { --c: #1f5590; --light: #8cc3f7; }
+  .k-study { --c: #a24b22; --light: #f2a27e; }
+  .k-project { --c: #2f7a5f; --light: #86d3b5; }
+  .k-volunteer { --c: #8a6a00; --light: #f3d36b; }
+
+  .top {
+    padding: calc(var(--header-height) + clamp(2.4rem, 5vw, 4rem)) 0 clamp(2rem, 4vw, 3rem);
+    background: #143a63;
+    color: #fff;
+  }
+
+  .intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 5rem); align-items: end; }
+  h1 { max-width: 13ch; margin: 0; color: #fff; font-size: clamp(2.7rem, 4.6vw, 4.2rem); line-height: 0.98; }
+  .intro p { margin: 0; color: #dbe7f4; }
+  .top :global(.button--primary) { background: #fff; box-shadow: none; color: var(--ink); }
+  .top :global(.button--secondary) { border-color: rgba(255, 255, 255, 0.6); color: #fff; }
+  .top :global(.button--secondary:hover) { background: rgba(255, 255, 255, 0.12); }
+
+  .chart { position: relative; margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .years { position: absolute; inset: 0 0 2.6rem; }
+  .years span { position: absolute; top: 0; bottom: 0; padding-left: 0.45rem; border-left: 1px solid rgba(255, 255, 255, 0.2); color: #dbe7f4; font-size: 0.88rem; font-weight: 600; line-height: 1; }
+  ol { position: relative; margin: 0; padding: 2rem 0 0.75rem; list-style: none; }
+  ol a { position: relative; display: block; height: 2.15rem; color: #fff; text-decoration: none; }
+  ol i { position: absolute; top: 0.45rem; bottom: 0.45rem; left: var(--l); width: max(var(--w), 0.6rem); border-radius: 0.2rem; background: var(--light); }
+  ol span { position: absolute; top: 0; left: calc(var(--l) + max(var(--w), 0.6rem) + 0.6rem); font-size: 0.92rem; font-weight: 600; line-height: 2.15rem; white-space: nowrap; }
+  ol .before span { right: calc(100% - var(--l) + 0.6rem); left: auto; }
+  ol a:hover span { text-decoration: underline; text-underline-offset: 0.2em; }
+  .key { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; margin: 0.75rem 0 0; color: #dbe7f4; font-size: 0.88rem; }
+  .key i { display: inline-block; width: 0.8rem; height: 0.8rem; margin-right: 0.45rem; border-radius: 0.15rem; background: var(--light); vertical-align: -0.05rem; }
+
+  .feed { padding-block: clamp(2.5rem, 5vw, 4rem); }
+  article { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 0.4rem 2rem; padding-block: 1.9rem; scroll-margin-top: var(--header-height); }
+  article + article { border-top: 1px solid var(--line); }
+  .dates { margin: 0.2rem 0 0; font-size: 0.95rem; font-weight: 600; }
+  .dates i { display: inline-block; width: 0.8rem; height: 0.8rem; margin-right: 0.55rem; border-radius: 0.15rem; background: var(--c); vertical-align: -0.05rem; }
+  article h2 { margin: 0; font-size: 1.5rem; line-height: 1.15; }
+  article h2 a { text-decoration-color: var(--c); text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+  article div p { max-width: 70ch; margin: 0.6rem 0 0; color: var(--ink-soft); }
+  article .role { margin-top: 0.25rem; color: var(--c); font-weight: 600; }
+
+  .skills { padding-block: clamp(2.5rem, 5vw, 4rem) clamp(3.5rem, 6vw, 5rem); background: var(--accent-soft); }
+  .skills h2 { font-size: clamp(1.9rem, 3vw, 2.6rem); }
+  dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem 2.5rem; margin: 0; }
+  dt { font-weight: 700; }
+  dd { margin: 0.2rem 0 0; color: var(--ink-soft); }
+
+  @media (max-width: 760px) {
+    .intro, article { grid-template-columns: minmax(0, 1fr); }
+    dl { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+    ol a { height: 2.8rem; }
+    ol i { top: 1.45rem; bottom: 0.6rem; }
+    ol span { left: var(--l); font-size: 0.84rem; line-height: 1.4rem; }
+    ol .before span { right: 0; }
+    .years span { padding-left: 0.25rem; font-size: 0.8rem; }
+  }
+</style>
