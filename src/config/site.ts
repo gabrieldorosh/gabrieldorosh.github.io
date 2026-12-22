@@ -15,6 +15,10 @@ export const siteConfig = {
     x: "https://x.com/gabrieldorosh",
     faceit: "https://www.faceit.com/en/players/pooey",
   },
+  analytics: {
+    // The name chosen at goatcounter.com. Leave it empty to turn off the counter and stats.
+    goatcounterCode: "gabrieldorosh",
+  },
   cv: {
     path: "/downloads/gabriel-dorosh-cv.pdf",
     available: true,
