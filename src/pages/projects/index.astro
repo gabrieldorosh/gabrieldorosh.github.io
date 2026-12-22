@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import AdaptiveProjectIndex from "../../components/AdaptiveProjectIndex.astro";
+import ProjectTiles from "../../components/ProjectTiles.astro";
 
 const projects = (await getCollection("projects", ({ data }) => !data.draft && data.listed)).sort(
   (a, b) => a.data.order - b.data.order,
@@ -15,7 +15,6 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft && d
   <section class="page-hero page-hero--work">
     <div class="container page-hero__inner">
       <div data-reveal>
-        <p class="eyebrow">Work / Projects</p>
         <h1>A selection of my recent projects</h1>
       </div>
       <p class="page-hero__intro" data-reveal style="--card-index: 1">
@@ -26,7 +25,7 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft && d
 
   <section class="work-index" aria-label="Project case studies">
     <div class="container">
-      <AdaptiveProjectIndex projects={projects} />
+      <ProjectTiles projects={projects} />
     </div>
   </section>
 </BaseLayout>

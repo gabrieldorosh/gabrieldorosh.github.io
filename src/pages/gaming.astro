@@ -75,7 +75,6 @@ const clips = [
     >
       <div class="gaming-shell hero-layout">
         <div class="hero-copy">
-          <p class="eyebrow">Counter-Strike 2</p>
           <h1 id="gaming-title">
             <span>Gabriel</span>
             <strong>“gabel” Dorosh</strong>
@@ -119,9 +118,8 @@ const clips = [
 
       <div class="gaming-shell">
         <ul class="stat-grid" aria-label="Counter-Strike statistics">
-          {stats.map((stat, index) => (
+          {stats.map((stat) => (
             <li>
-              <span class="stat-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
               <strong>{stat.value}</strong>
               <span>{stat.label}</span>
             </li>
@@ -158,18 +156,16 @@ const clips = [
       <div class="gaming-shell">
         <div class="section-heading">
           <div>
-            <p class="section-kicker">Allstar archive</p>
             <h2 id="highlights-title">Recent highlights</h2>
           </div>
           <p>A few rounds from recent Counter-Strike 2 matches.</p>
         </div>
 
         <div class="clip-grid">
-          {clips.map((clip, index) => {
+          {clips.map((clip) => {
             return (
               <article class="clip-card">
                 <div class="clip-card__topline">
-                  <span>{String(index + 1).padStart(2, '0')}</span>
                   <span>{clip.category}</span>
                 </div>
 
@@ -203,7 +199,6 @@ const clips = [
     <section class="player-links" aria-labelledby="player-links-title">
       <div class="gaming-shell links-panel">
         <div>
-          <p class="section-kicker">Player links</p>
           <h2 id="player-links-title">Want to play?</h2>
         </div>
         <div class="link-list">
@@ -292,28 +287,13 @@ const clips = [
     align-items: center;
   }
 
-  .eyebrow,
-  .section-kicker {
-    margin: 0 0 1.25rem;
-    color: var(--gaming-orange);
-    font-size: 0.75rem;
-    font-weight: 800;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-  }
-
-  .eyebrow span {
-    padding-inline: 0.5rem;
-    color: #666d70;
-  }
-
   .hero-copy h1 {
     max-width: 13ch;
     margin: 0;
     font-size: clamp(3.7rem, 8.8vw, 8rem);
     font-weight: 820;
     line-height: 0.82;
-    letter-spacing: -0.07em;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
 
@@ -328,7 +308,7 @@ const clips = [
     font-size: 0.55em;
     font-weight: 780;
     line-height: 1;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.03em;
     -webkit-text-stroke: 1px rgb(244 241 235 / 58%);
   }
 
@@ -358,9 +338,7 @@ const clips = [
     color: var(--gaming-text);
     font-size: 0.78rem;
     font-weight: 800;
-    letter-spacing: 0.08em;
     text-decoration: none;
-    text-transform: uppercase;
     transition: color 180ms ease, background 180ms ease, border-color 180ms ease,
       transform 180ms ease;
   }
@@ -423,8 +401,6 @@ const clips = [
     color: #8e9598;
     font-size: 0.66rem;
     font-weight: 800;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
   }
 
   .player-card__topline {
@@ -493,8 +469,6 @@ const clips = [
     color: var(--gaming-muted);
     font-size: 0.78rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
   }
 
   .stat-grid {
@@ -509,8 +483,6 @@ const clips = [
   }
 
   .stat-grid li {
-    position: relative;
-    min-height: 9rem;
     padding: 1.35rem;
     border-right: 1px solid var(--gaming-border);
     border-bottom: 1px solid var(--gaming-border);
@@ -523,11 +495,10 @@ const clips = [
   }
 
   .stat-grid strong {
-    margin-top: 1.35rem;
     color: var(--gaming-text);
     font-size: clamp(2rem, 4vw, 3.3rem);
     line-height: 1;
-    letter-spacing: -0.06em;
+    letter-spacing: -0.03em;
   }
 
   .stat-grid li > span:last-child {
@@ -535,18 +506,6 @@ const clips = [
     color: var(--gaming-muted);
     font-size: 0.68rem;
     font-weight: 800;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  .stat-grid .stat-index {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    color: #60676a;
-    font-size: 0.62rem;
-    font-weight: 800;
-    letter-spacing: 0.1em;
   }
 
   .player-story,
@@ -574,7 +533,7 @@ const clips = [
     color: var(--gaming-text);
     font-size: clamp(2.35rem, 5vw, 4.75rem);
     line-height: 0.98;
-    letter-spacing: -0.055em;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
 
@@ -703,8 +662,6 @@ const clips = [
     color: #aeb4b7;
     font-size: 0.62rem;
     font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
   }
 
   .clip-meta span:last-child {
@@ -765,8 +722,6 @@ const clips = [
     color: #888f92;
     font-size: 0.68rem;
     font-weight: 800;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
   }
 
   .link-list strong {

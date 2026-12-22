@@ -9,7 +9,7 @@ role: "Sole Developer"
 featured: true
 order: 3
 draft: false
-accent: "#6875d9"
+accent: "#2f6fb8"
 technologies:
   - Next.js 13
   - React 18

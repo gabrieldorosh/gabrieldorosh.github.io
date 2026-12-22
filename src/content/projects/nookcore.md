@@ -18,7 +18,7 @@ technologies:
   - JUnit 5
   - YAML
   - Git
-cover: ../../assets/projects/nikos-nook-community.png
+cover: ../../assets/projects/nikos-nook-christmas.png
 coverFit: cover
 repoUrl: https://github.com/gabrieldorosh/NookCore
 phoneScreens: []

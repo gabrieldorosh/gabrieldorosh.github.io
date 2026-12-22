@@ -9,7 +9,7 @@ role: "Designer and developer"
 featured: false
 order: 7
 draft: false
-accent: "#6675d9"
+accent: "#2b6cb0"
 technologies:
   - Astro 7
   - TypeScript
@@ -18,8 +18,8 @@ technologies:
   - Markdown
   - Astro Content Collections
   - GitHub Pages
-cover: ../../assets/projects/portfolio-original-projects-desktop.png
-coverFit: contain
+cover: ../../assets/projects/portfolio-home-desktop.png
+coverFit: cover
 liveUrl: https://gabrieldorosh.com/
 repoUrl: https://github.com/gabrieldorosh/gabrieldorosh.github.io
 phoneScreens: []
@@ -37,13 +37,13 @@ Home introduces me and a few projects, Work lists all of them, About is the pers
 
 ## Visual design
 
-Headings use Poppins and body text uses Inter. The background is a warm paper colour with dark text, and each project has its own accent colour.
+Everything is set in Archivo, in dark text on a plain white background. Each project has its own accent colour.
 
-Images have a maximum height, and mobile screenshots sit inside phone mockups so they don't take over the page. The polaroids come from the original site.
+Mobile screenshots sit inside phone mockups so they don't take over the page. My travel photos are shown as polaroids, and so is the picture of me on the home page.
 
 ## Responsive layouts
 
-On desktop, the Work page is a compact list with a preview that follows you as you scroll. Tablets get alternating rows, and phones get one card per project.
+On desktop, the Work page is a grid that alternates wide and narrow tiles. On phones, each project gets its own full-width tile.
 
 The desktop header shows the main links and social profiles, and the mobile menu has the same links in a layout that's easier to tap. The photos and polaroids are cropped to fit so they don't run off the screen.
 

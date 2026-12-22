@@ -87,7 +87,6 @@ const projects = defineCollection({
       accent: z.string(),
       technologies: z.array(z.string()),
       cover: image().optional(),
-      homeCover: image().optional(),
       coverFit: z.enum(["cover", "contain"]).default("cover"),
       liveUrl: z.url().optional(),
       liveLabel: z.string().optional(),

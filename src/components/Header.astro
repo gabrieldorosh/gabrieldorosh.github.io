@@ -1,5 +1,8 @@
 ---
 import { siteConfig } from "../config/site";
+import { siGithub } from "simple-icons";
+import BrandIcon from "./BrandIcon.astro";
+import LinkedInIcon from "./LinkedInIcon.astro";
 
 interface Props {
   theme?: "default" | "gaming";
@@ -84,7 +87,10 @@ const socialLinks = [
       <nav class="site-header__socials" aria-label="Social links">
         {
           socialLinks.map((link) => (
-            <a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>
+            <a href={link.href} target="_blank" rel="noopener noreferrer">
+              {link.label === "LinkedIn" ? <LinkedInIcon size={17} /> : <BrandIcon icon={siGithub} size={17} />}
+              {link.label}
+            </a>
           ))
         }
       </nav>
@@ -112,7 +118,6 @@ const socialLinks = [
             aria-current={isActive(link.href) ? "page" : undefined}
             style={`--menu-index: ${index}`}
           >
-            <span aria-hidden="true">0{index + 1}</span>
             {link.label}
           </a>
         ))
@@ -125,7 +130,7 @@ const socialLinks = [
             rel="noopener noreferrer"
             style={`--menu-index: ${index + primaryLinks.length}`}
           >
-            <span aria-hidden="true">0{index + primaryLinks.length + 1}</span>
+            {link.label === "LinkedIn" ? <LinkedInIcon size={24} /> : <BrandIcon icon={siGithub} size={24} />}
             {link.label}
           </a>
         ))

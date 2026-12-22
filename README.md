@@ -45,6 +45,7 @@ Most changes only require editing one Astro or Markdown file.
 | Name, default description, email, social links, or CV path | `src/config/site.ts` |
 | Home-page headline, introduction, buttons, or personal section | `src/pages/index.astro` |
 | Home-page travel cards | `src/pages/index.astro` and `src/assets/travel/` |
+| Handwriting on the banner polaroid | `portraitCaption` in `src/pages/index.astro` |
 | About-page biography and travel stories | `src/pages/about.astro` |
 | Work-page introduction | `src/pages/projects/index.astro` |
 | Project title, summary, technologies, links, and case-study copy | `src/content/projects/*.md` |
@@ -66,7 +67,7 @@ Useful fields:
 
 - `title`, `shortTitle`, `summary`, and `seoDescription` control the visible and search-preview copy.
 - `year`, `type`, `role`, and `technologies` describe the work.
-- `cover` sets the main image. `homeCover` can provide a different image on Home.
+- `cover` sets the main image. The router, Zendesk, QR and Maidenhead Central tiles on Home and Work are drawn in `src/components/ProjectArt.astro` instead.
 - `coverFit` can be `cover` or `contain`.
 - `order` controls the order on Work and in next-project links.
 - `featured: true` makes the project eligible for Home. Home shows the first three featured projects by `order`.

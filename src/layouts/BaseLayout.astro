@@ -23,8 +23,8 @@ const {
   noindex = false,
   socialImage = "/og.png",
   socialImageAlt = "Gabriel Dorosh portfolio preview",
-  socialImageWidth = 1731,
-  socialImageHeight = 909,
+  socialImageWidth = 1200,
+  socialImageHeight = 630,
   socialImageType = "image/png",
 } = Astro.props;
 
@@ -40,7 +40,7 @@ const socialImageUrl = new URL(socialImage, siteConfig.url);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
-    <meta name="theme-color" content={theme === "gaming" ? "#08090a" : "#f4f2ed"} />
+    <meta name="theme-color" content={theme === "gaming" ? "#08090a" : "#ffffff"} />
     {noindex && <meta name="robots" content="noindex" />}
     {!noindex && <link rel="canonical" href={canonical} />}
 
@@ -54,7 +54,7 @@ const socialImageUrl = new URL(socialImage, siteConfig.url);
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Permanent+Marker&display=swap"
     />
 
     <meta property="og:type" content="website" />
