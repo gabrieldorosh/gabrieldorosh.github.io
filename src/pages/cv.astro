@@ -6,7 +6,7 @@ import { Download, ExternalLink } from "@lucide/astro";
 import background from "../assets/hero/hero-background.jpg";
 import portrait from "../assets/about/portrait-japan-selfie.jpeg";
 
-const polaroidCaption = "Japan";
+const polaroidCaption = ["Tomonoura", "4 May 2023"];
 const backgroundImage = await getImage({ src: background, width: 2016, format: "webp", quality: 82 });
 ---
 
@@ -71,12 +71,12 @@ const backgroundImage = await getImage({ src: background, width: 2016, format: "
           </svg>
           <Image
             src={portrait}
-            alt="Gabriel Dorosh travelling in Japan"
+            alt="Gabriel Dorosh by the harbour in Tomonoura, Japan"
             widths={[260, 520, 780]}
             sizes="(max-width: 760px) 42vw, 240px"
             loading="eager"
           />
-          <figcaption>{polaroidCaption}</figcaption>
+          <figcaption>{polaroidCaption.map((line) => <span>{line}</span>)}</figcaption>
         </figure>
       </div>
     </div>
