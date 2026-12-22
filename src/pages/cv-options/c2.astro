@@ -1,0 +1,65 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CvActions from "../../components/cv/CvActions.astro";
+import { siteConfig } from "../../config/site";
+import { profile } from "../../data/cv";
+import portrait from "../../assets/about/portrait-japan-selfie.jpeg";
+---
+
+<BaseLayout title="CV" noindex>
+  <section class="desk">
+    <div class="container inner">
+      <div class="copy">
+        <h1>A more professional look at me</h1>
+        <p>{profile}</p>
+        <p>I'm in Maidenhead, with a one week notice period.</p>
+        <CvActions />
+      </div>
+      <div class="stack">
+        <a class="sheets" href={siteConfig.cv.path} target="_blank" rel="noopener" aria-label="Open the two-page CV as a PDF">
+          <img class="back" src="/downloads/gabriel-dorosh-cv-page-2.png" alt="" width="1191" height="1684" />
+          <img class="front" src="/downloads/gabriel-dorosh-cv-page-1.png" alt="Page 1 of Gabriel Dorosh's CV" width="1191" height="1684" />
+        </a>
+        <figure>
+          <svg viewBox="0 0 30 78" aria-hidden="true"><path d="M8 22v38a7 7 0 0 0 14 0V14a10 10 0 0 0-20 0v48a13 13 0 0 0 26 0V24" fill="none" stroke="#5f6b7a" stroke-width="3.4" stroke-linecap="round" /><path d="M8 22v38a7 7 0 0 0 14 0V14a10 10 0 0 0-20 0v48a13 13 0 0 0 26 0V24" fill="none" stroke="#dfe5ec" stroke-width="1.6" stroke-linecap="round" /></svg>
+          <Image src={portrait} alt="Gabriel Dorosh in Japan" width={520} />
+          <figcaption>Japan</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .desk { position: relative; overflow: hidden; padding: calc(var(--header-height) + clamp(2.5rem, 5vw, 4.5rem)) 0 clamp(4rem, 7vw, 6.5rem); background: #143a63; }
+  .inner { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2.5rem, 7vw, 6.5rem); align-items: start; }
+  .copy { position: sticky; top: calc(var(--header-height) + 3rem); }
+  h1 { margin-bottom: 1.25rem; color: #fff; font-size: clamp(2.7rem, 4.6vw, 4.2rem); line-height: 0.98; }
+  .copy p { max-width: 46ch; margin-bottom: 0.9rem; color: #dbe7f4; }
+  .desk :global(.button--primary) { background: #fff; box-shadow: none; color: var(--ink); }
+  .desk :global(.button--secondary) { border-color: rgba(255, 255, 255, 0.6); color: #fff; }
+  .stack { position: relative; }
+  .sheets { position: relative; display: block; padding-right: 6%; }
+  .sheets img { width: 100%; border-radius: 0.15rem; background: #fff; box-shadow: 0 1.2rem 2.8rem rgba(8, 20, 38, 0.4); transition: transform 360ms var(--ease-out); }
+  .front { position: relative; transform: rotate(-0.8deg); }
+  .sheets .back { position: absolute; top: 1.5%; left: 0; width: 94%; transform: translateX(5%) rotate(3deg); }
+  .sheets:hover .front { transform: rotate(0); }
+  .inner { padding-top: 1rem; }
+  .sheets { padding-right: 0; padding-left: 10%; }
+  .sheets .back { left: 6%; transform: translateX(3%) rotate(3.2deg); }
+  figure { position: absolute; z-index: 2; bottom: 5%; left: -21%; width: 36%; margin: 0; padding: 0.7rem 0.7rem 0; border-radius: 0.15rem; background: #fffdf8; box-shadow: 0 1.1rem 2.4rem rgba(8, 20, 38, 0.42); transform: rotate(-6deg); }
+  figure :global(img) { width: 100%; aspect-ratio: 1 / 1.02; object-fit: cover; object-position: 48% 40%; }
+  figcaption { padding: 0.45rem 0 0.65rem; color: #20232b; font-family: "Permanent Marker", "Marker Felt", cursive; font-size: 1.6rem; line-height: 1.1; text-align: center; }
+  svg { position: absolute; z-index: 1; top: -1.9rem; left: 62%; width: 1.7rem; transform: rotate(8deg); }
+
+  @media (max-width: 760px) {
+    .inner { grid-template-columns: minmax(0, 1fr); }
+    .copy { position: static; }
+    .sheets { padding: 0 6% 0 0; }
+    .sheets .back { left: 0; transform: translateX(5%) rotate(3deg); }
+    .stack { padding-bottom: 5.5rem; }
+    figure { right: 0; bottom: 0; left: auto; width: 46%; transform: rotate(5deg); }
+    svg { left: 22%; }
+  }
+</style>
