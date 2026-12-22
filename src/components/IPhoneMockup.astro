@@ -10,14 +10,13 @@ interface Props {
   };
   accent?: string;
   index?: number;
-  short?: boolean;
 }
 
-const { screen, accent = "#667eea", index = 0, short = false } = Astro.props;
+const { screen, accent = "#667eea", index = 0 } = Astro.props;
 ---
 
 <figure class="phone-figure" style={`--phone-accent: ${accent}`} data-reveal>
-  <div class:list={["iphone", { "iphone--short": short }]}>
+  <div class="iphone">
     <span class="iphone__action" aria-hidden="true"></span>
     <span class="iphone__volume iphone__volume--up" aria-hidden="true"></span>
     <span class="iphone__volume iphone__volume--down" aria-hidden="true"></span>

@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
+import maidenheadHomeMobile from "../assets/projects/maidenhead-home-mobile.png";
 
 interface Props {
   project: CollectionEntry<"projects">;
@@ -190,9 +191,7 @@ const routers = Array.from({ length: 10 }, (_, index) => index);
 ) : id === "maidenhead-central" && data.cover ? (
   <div class="project-art project-art--devices" style="--art: #cfe0f3">
     <Image src={data.cover} alt={alt} widths={[480, 800, 1200]} sizes={sizes} loading={loading} />
-    {data.phoneScreens[0]?.image && (
-      <Image src={data.phoneScreens[0].image} alt="" widths={[180, 360, 540]} sizes="(max-width: 760px) 28vw, 11rem" loading={loading} />
-    )}
+    <Image src={maidenheadHomeMobile} alt="" widths={[180, 360, 540]} sizes="(max-width: 760px) 28vw, 11rem" loading={loading} />
   </div>
 ) : data.cover ? (
   <div class="project-art project-art--photo">

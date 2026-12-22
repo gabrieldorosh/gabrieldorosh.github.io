@@ -9,6 +9,12 @@ import IPhoneMockup from "../../components/IPhoneMockup.astro";
 import PredictiveEvidence from "../../components/PredictiveEvidence.astro";
 import ProjectArt from "../../components/ProjectArt.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
+import maidenheadListingDesktop from "../../assets/projects/maidenhead-listing-desktop.png";
+import maidenheadListingMobile from "../../assets/projects/maidenhead-listing-mobile.png";
+import maidenheadCalendarDesktop from "../../assets/projects/maidenhead-calendar-desktop.png";
+import maidenheadCalendarMobile from "../../assets/projects/maidenhead-calendar-mobile.png";
+import maidenheadEditDesktop from "../../assets/projects/maidenhead-edit-home-desktop.png";
+import maidenheadEditMobile from "../../assets/projects/maidenhead-edit-home-mobile.png";
 import portfolioHomeDesktop from "../../assets/projects/portfolio-original-home-desktop.png";
 import portfolioProjectsDesktop from "../../assets/projects/portfolio-original-projects-desktop.png";
 import portfolioHomeMobile from "../../assets/projects/portfolio-original-home-mobile.png";
@@ -43,6 +49,7 @@ const nextProject = projectIndex >= 0
   : projects[0];
 const year = String(data.year);
 const isPredictiveAnalysis = project.id === "predictive-analysis";
+const isMaidenhead = project.id === "maidenhead-central";
 const documentIsExternal = Boolean(data.documentUrl && /^https?:\/\//.test(data.documentUrl));
 const socialImage = data.cover
   ? await getImage({
@@ -60,7 +67,13 @@ interface Capture {
   alt: string;
 }
 
-const caseGallery: Array<{ label: string; caption: string; main: Capture; phone?: Capture }> =
+const caseGallery: Array<{
+  label: string;
+  caption: string;
+  main: Capture;
+  phone?: Capture;
+  phoneSide?: "left" | "right";
+}> =
   project.id === "portfolio-design-build"
     ? [
         {
@@ -106,13 +119,58 @@ const caseGallery: Array<{ label: string; caption: string; main: Capture; phone?
             main: { image: nikosNookChristmas, alt: "Players gathered in a festive area on the Niko's Nook Minecraft server" },
           },
         ]
-      : [];
+      : isMaidenhead
+        ? [
+            {
+              label: "Finding a home",
+              caption: "Each home shows its photos, size, minimum stay, price and current offers.",
+              main: {
+                image: maidenheadListingDesktop,
+                alt: "Desktop listing page for Stonefield Park, with photos, guest limit, bedrooms, bathrooms and nightly price",
+              },
+              phone: {
+                image: maidenheadListingMobile,
+                alt: "A house on High Town Road listed on a phone with its size, price and offers",
+              },
+            },
+            {
+              label: "Booking calendar",
+              caption: "Booked dates are blocked, and the total updates with any discounts.",
+              phoneSide: "left",
+              main: {
+                image: maidenheadCalendarDesktop,
+                alt: "Desktop booking calendar with 28 to 31 December selected and a price breakdown",
+              },
+              phone: {
+                image: maidenheadCalendarMobile,
+                alt: "The same booking calendar and price breakdown on a phone",
+              },
+            },
+            {
+              label: "Editing a home",
+              caption: "Owners can change the price, guest limit, extra guest fee and other details.",
+              main: {
+                image: maidenheadEditDesktop,
+                alt: "Owner's desktop form for a home's price, minimum stay, guest limit, rooms and fees",
+              },
+              phone: {
+                image: maidenheadEditMobile,
+                alt: "The same form on a phone",
+              },
+            },
+          ]
+        : [];
 const caseScreenshotCopy = project.id === "nikos-nook"
   ? {
       title: "Inside Niko's Nook",
       description: "A selection of in-game places and community moments from the server.",
     }
-  : {
+  : isMaidenhead
+    ? {
+        title: "On desktop and mobile",
+        description: "Guests can browse and book on either, and owners can edit their homes.",
+      }
+    : {
       title: "Before the redesign",
       description: "Full-page reference captures of the previous home and projects pages on desktop and mobile.",
     };
@@ -245,12 +303,12 @@ const pipelineSteps = [
           <div class="container">
             <SectionHeading
               title="On mobile"
-              description="Guests can browse and book on a phone, and owners can edit their homes."
+              description="The main screens on a phone."
               align="center"
             />
             <div class="phone-grid">
               {data.phoneScreens.map((screen, index) => (
-                <IPhoneMockup screen={screen} accent={data.accent} index={index} short={project.id === "maidenhead-central"} />
+                <IPhoneMockup screen={screen} accent={data.accent} index={index} />
               ))}
             </div>
           </div>
@@ -293,12 +351,12 @@ const pipelineSteps = [
 
     {
       caseGallery.length > 0 && (
-        <section class="case-gallery">
+        <section class:list={["case-gallery", { "case-gallery--app": isMaidenhead }]}>
           <div class="container">
             <SectionHeading title={caseScreenshotCopy.title} description={caseScreenshotCopy.description} />
             <div class="case-gallery__grid">
-              {caseGallery.map(({ label, caption, main, phone }) => (
-                <figure class:list={["case-shot", { "case-shot--paired": phone }]} data-reveal>
+              {caseGallery.map(({ label, caption, main, phone, phoneSide }) => (
+                <figure class:list={["case-shot", { "case-shot--paired": phone, "case-shot--phone-left": phoneSide === "left" }]} data-reveal>
                   <div class="case-shot__stage">
                     <div class="case-shot__main">
                       <Image
@@ -323,12 +381,12 @@ const pipelineSteps = [
                     <span>{caption}</span>
                     <p>
                       <a href={main.image.src} target="_blank" rel="noopener noreferrer">
-                        {phone ? "Full desktop page" : "Full image"}
+                        {isMaidenhead ? "Larger desktop image" : phone ? "Full desktop page" : "Full image"}
                         <span class="visually-hidden">: {label}</span>
                       </a>
                       {phone && (
                         <a href={phone.image.src} target="_blank" rel="noopener noreferrer">
-                          Full phone page
+                          {isMaidenhead ? "Larger phone image" : "Full phone page"}
                           <span class="visually-hidden">: {label}</span>
                         </a>
                       )}
@@ -447,6 +505,43 @@ const pipelineSteps = [
     display: none;
   }
 
+  .case-shot--phone-left .case-shot__stage {
+    padding: 0 0 3.5rem 3.2rem;
+  }
+
+  .case-shot--phone-left .iphone {
+    right: auto;
+    left: 0;
+  }
+
+  /* App screens: the captures already leave room for the camera. */
+  .case-gallery--app .case-shot__main {
+    aspect-ratio: 3 / 2;
+  }
+
+  .case-gallery--app .case-shot:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .case-gallery--app .case-shot:first-child .case-shot__main {
+    aspect-ratio: 16 / 9;
+  }
+
+  .case-gallery--app .iphone {
+    width: 9.4rem;
+    aspect-ratio: 9.4 / 16.9;
+  }
+
+  .case-gallery--app .case-shot:first-child .iphone {
+    width: 14rem;
+    aspect-ratio: 14 / 25.4;
+  }
+
+  .case-gallery--app .iphone__screen {
+    padding-top: 0;
+    background: #fff;
+  }
+
   .case-shot figcaption {
     display: grid;
     gap: 0.2rem;
@@ -489,8 +584,34 @@ const pipelineSteps = [
       padding: 0 1.6rem 2.5rem 0;
     }
 
+    .case-shot--phone-left .case-shot__stage {
+      padding: 0 0 2.5rem 1.6rem;
+    }
+
     .case-shot .iphone {
       width: 7.8rem;
+    }
+
+    .case-gallery--app .case-shot .iphone,
+    .case-gallery--app .case-shot:first-child .iphone {
+      width: 6.6rem;
+      aspect-ratio: 6.6 / 11.8;
+      padding: 0.2rem;
+      border-radius: 1.3rem;
+    }
+
+    .case-gallery--app .case-shot .iphone__screen {
+      border-radius: 1rem;
+    }
+
+    .case-gallery--app .case-shot .iphone__camera {
+      top: 0.42rem;
+      width: 1.9rem;
+      height: 0.5rem;
+    }
+
+    .case-gallery--app .case-shot .case-shot__stage {
+      padding-bottom: 4.5rem;
     }
   }
 </style>

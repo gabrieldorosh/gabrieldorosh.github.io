@@ -28,23 +28,7 @@ coverFit: cover
 liveUrl: https://maidenheadcentral.com/
 liveLabel: View site
 repoUrl: https://github.com/gabrieldorosh/maidenhead_central
-phoneScreens:
-  - image: ../../assets/projects/maidenhead-home-mobile.png
-    label: "Home page"
-    alt: Maidenhead Central home page on a phone, with a date and guest search above a photo of a kitchen
-    caption: "Guests can check dates and group size as soon as they arrive."
-  - image: ../../assets/projects/maidenhead-listing-mobile.png
-    label: "Homes"
-    alt: A house on High Town Road listed with its bedrooms, guest limit, minimum stay, price and offers
-    caption: "Each home shows its size, minimum stay, price and current offers."
-  - image: ../../assets/projects/maidenhead-calendar-mobile.png
-    label: "Booking calendar"
-    alt: December calendar with 28 to 31 selected, booked dates crossed out, and a price breakdown above a Reserve button
-    caption: "Booked dates are blocked, and the total updates with any discounts."
-  - image: ../../assets/projects/maidenhead-edit-home-mobile.png
-    label: "Editing a home"
-    alt: Owner's form with price per night, minimum stay, maximum guests, bedrooms, bathrooms and cleaning fee
-    caption: "Owners can change the price, guest limit and other details."
+phoneScreens: []
 ---
 
 ## Context
