@@ -22,32 +22,26 @@ phoneScreens: []
 
 ## Goal
 
-- **Purpose:** I built this small web tool to make a recursive backtracking algorithm visible through an interactive Sudoku board.
-- **Modes:** A puzzle can be solved immediately or replayed as a sequence of attempted placements.
-- **Audience:** The visual mode is intended for anyone learning how a depth-first search explores candidate values and builds a solution.
+I built this small web tool to show how a recursive backtracking algorithm works on a Sudoku board. You can solve a puzzle straight away or watch the attempted placements play back one at a time. The visual mode is meant for anyone learning how a depth-first search works.
 
 ## Algorithm
 
-- **Search order:** The solver scans the board row by row until it finds the next empty cell.
-- **Candidate testing:** It tries values from 1 to 9 and rejects any value already present in the same row, column, or 3×3 box.
-- **Recursion:** A valid candidate is placed before the solver recurses. If that branch reaches a dead end, the cell is reset and the next candidate is tried.
-- **Outcome:** The search returns the first solution it can complete or reports that no solution was found when every candidate branch is exhausted.
+The solver scans the board row by row until it finds an empty cell. It tries the values 1 to 9 and rejects any that already appear in the same row, column or 3×3 box.
+
+When a value fits, the solver places it and moves on to the next empty cell. If it reaches a dead end, it resets the cell and tries the next value. It returns the first solution it finds, or reports that there isn't one once every option has been tried.
 
 ## Interface
 
-- **Inputs:** Each controlled cell accepts a value from 1 to 9 or can be left blank.
-- **Controls:** Solve completes the puzzle, Clear resets the board, and Animate switches between immediate and visual solving. Editing is disabled during playback.
-- **Feedback:** During animation, the active row, column, 3×3 box, and newly placed cell are highlighted.
-- **Validation:** Stronger validation of duplicate or contradictory starting values remains necessary; a fully filled invalid board is not currently rejected reliably.
+Each cell takes a value from 1 to 9 or can be left blank. Solve completes the puzzle, Clear resets the board, and Animate switches between instant and visual solving. During an animation the board can't be edited, and the current row, column, box and new number are highlighted.
+
+It still needs better checks on the starting numbers. A full board with mistakes in it isn't always rejected.
 
 ## Animated solving
 
-- **What it shows:** The animation replays the number placements recorded while the recursive search runs.
-- **Important limitation:** Backtrack removals are not recorded, so the playback is an illustration of attempted placements rather than a complete trace of the algorithm's changing state.
-- **Future improvement:** Recording reversal steps would make failed branches and recovery much easier to follow.
+The animation replays the placements recorded while the solver runs. Backtrack removals are not recorded, so the playback is an illustration of attempted placements rather than a complete trace of the algorithm. Recording those removals would make the failed branches much easier to follow.
 
 ## Reflection
 
-- **Separation of concerns:** The recursive solver lives in `lib/sudokuSolver.ts`, separate from the React interface and animation state.
-- **State:** The project highlighted the difference between mutating a search board efficiently and presenting that search as a reliable visual sequence.
-- **Next steps:** Add puzzle pre-validation, automated solver tests, accessible cell labels, and adjustable animation timing.
+The solver lives in `lib/sudokuSolver.ts`, separate from the React interface and animation state. The tricky part was that the solver changes the board as it searches, while the animation needs a reliable sequence of steps to show.
+
+Next, I'd check puzzles before solving them, add automated tests and accessible cell labels, and let you change the animation speed.
