@@ -93,13 +93,6 @@ const qrPath = (rows: string[]) =>
     .join("");
 const qrLabels = { patterns: "Patterns", data: "Data", finished: "Masked" };
 
-const orderFields = [
-  { label: "Account", width: 92 },
-  { label: "Address", width: 116 },
-  { label: "Product", width: 78 },
-  { label: "Quantity", width: 44 },
-  { label: "Carrier", width: 66 },
-];
 // Part-way through solving: given numbers, then the ones placed so far.
 const sudokuGivens = [
   "53..7....", "6..195...", ".98....6.",
@@ -114,50 +107,18 @@ const sudokuPlaced = [
 const sudokuCells = sudokuGivens.flatMap((row, y) =>
   [...row].map((given, x) => ({ x, y, given: given !== ".", value: given !== "." ? given : sudokuPlaced[y][x] })),
 );
-const routers = Array.from({ length: 10 }, (_, index) => index);
+
+// Workplace tools with no public screenshots: a few words on a plain colour.
+const wordTiles: Record<string, { text: string; colour: string }> = {
+  "router-provisioning-tool": { text: "Batch router setup", colour: "#17324a" },
+  "zendesk-to-sage-extension": { text: "Zendesk orders into Sage", colour: "#1f5c40" },
+};
+const words = wordTiles[id];
 ---
 
-{id === "router-provisioning-tool" ? (
-  <div class="project-art" style="--art: #d5e6f2">
-    <svg viewBox="0 0 640 400" role={decorative ? undefined : "img"} aria-hidden={decorative ? "true" : undefined} aria-label={decorative ? undefined : alt}>
-      {routers.map((index) => {
-        const x = 50 + (index % 5) * 112;
-        const y = index < 5 ? 62 : 178;
-        return (
-          <g transform={`translate(${x} ${y})`}>
-            <path d="M16 34V2M76 34V2" stroke="#17405f" stroke-width="6" stroke-linecap="round" />
-            <rect y="32" width="92" height="46" rx="8" fill="#1c5687" />
-            <path d="M14 55h30" stroke="#8fc3ea" stroke-width="5" stroke-linecap="round" />
-            <circle cx="62" cy="55" r="5" fill="#6fe0a0" />
-            <circle cx="78" cy="55" r="5" fill="#6fe0a0" />
-          </g>
-        );
-      })}
-      <rect x="50" y="296" width="540" height="58" rx="10" fill="#fff" />
-      <circle cx="82" cy="325" r="14" fill="#1f7a52" />
-      <path d="M75 325l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
-      <text x="110" y="334" class="art-status">10 routers ready</text>
-      <text x="568" y="334" class="art-status" text-anchor="end">15 min</text>
-    </svg>
-  </div>
-) : id === "zendesk-to-sage-extension" ? (
-  <div class="project-art" style="--art: #1f7a52">
-    <svg viewBox="0 0 640 400" role={decorative ? undefined : "img"} aria-hidden={decorative ? "true" : undefined} aria-label={decorative ? undefined : alt}>
-      <rect x="40" y="50" width="250" height="300" rx="8" fill="#fff" />
-      <rect x="350" y="50" width="250" height="300" rx="8" fill="#fff" />
-      <text x="62" y="92" class="art-title">Zendesk ticket</text>
-      <text x="372" y="92" class="art-title">Sage order</text>
-      {orderFields.map((field, index) => (
-        <g transform={`translate(0 ${118 + index * 44})`}>
-          <text x="62" y="20" class="art-field">{field.label}</text>
-          <rect x="150" y="6" width={field.width} height="16" rx="3" fill="#c9d3da" />
-          <rect x="372" y="-2" width="206" height="33" rx="4" fill="#e9f6ef" stroke="#8fcdb0" />
-          <rect x="384" y="7" width={field.width} height="15" rx="3" fill="#1f7a52" />
-          <path d="M548 15l6 6 11-12" fill="none" stroke="#1f7a52" stroke-width="3" />
-        </g>
-      ))}
-      <path d="M302 200h30m-11-11l11 11-11 11" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-    </svg>
+{words ? (
+  <div class="project-art project-art--text" style={`--art: ${words.colour}`} aria-hidden={decorative ? "true" : undefined}>
+    <strong>{words.text}</strong>
   </div>
 ) : id === "qr-code-generator" ? (
   <div class="project-art" style="--art: #bfe3d6">
@@ -219,23 +180,6 @@ const routers = Array.from({ length: 10 }, (_, index) => index);
     font-family: var(--font-display);
   }
 
-  .art-status {
-    fill: #14283a;
-    font-size: 26px;
-    font-weight: 650;
-  }
-
-  .art-title {
-    fill: #14231c;
-    font-size: 24px;
-    font-weight: 700;
-  }
-
-  .art-field {
-    fill: #4a5a52;
-    font-size: 19px;
-  }
-
   .art-digit {
     font-size: 23px;
     font-weight: 600;
@@ -278,13 +222,17 @@ const routers = Array.from({ length: 10 }, (_, index) => index);
 
   .project-art--text {
     display: flex;
+    container-type: size;
     align-items: end;
-    padding: 1.6rem;
+    padding: clamp(1.2rem, 2.2vw, 1.9rem);
     color: #fff;
   }
 
   .project-art--text strong {
-    font-size: 1.8rem;
-    line-height: 1.1;
+    max-width: 14ch;
+    font-size: clamp(1.8rem, 11.5cqw, 3.2rem);
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    line-height: 1.04;
   }
 </style>
