@@ -25,34 +25,26 @@ phoneScreens: []
 
 ## Brief
 
-- **Coursework:** This was a three-person project for the Programming in Python module at the University of Reading.
-- **Team:** I worked with Joao Sousa and Jonathan Cronin. The project is presented as collaborative work rather than as a solo implementation.
-- **Technical ambition:** Instead of wrapping an existing QR-generation package, we implemented the encoding, matrix construction, masking, and format-information stages ourselves.
-- **Supported subset:** The implementation covers QR Versions 1 and 2, ISO-8859-1 Byte Mode, and Level-L error correction.
+This was coursework for the Programming in Python module at the University of Reading. It was a group project with Joao Sousa and Jonathan Cronin, and we share the credit.
 
-## Team delivery
-
-- **Shared implementation:** The encoder, matrix builder, mask scorer, image renderer, and Flask interface were integrated into one workflow.
-- **Attribution:** The repository credits all three authors. Because it does not preserve reliable per-module ownership, I describe the implementation as shared work.
+We wrote the encoding, matrix construction, masking and format information ourselves, without using an existing QR package. It supports QR Versions 1 and 2 in ISO-8859-1 Byte Mode, with Level-L error correction.
 
 ## Implementation
 
-- **Encoding:** Input is encoded in ISO-8859-1 Byte Mode. Versions 1-L and 2-L have 19 and 34 data codewords respectively; after encoding overhead, their input capacities are 17 and 32 bytes.
-- **Error correction:** Reed-Solomon error-correction codewords are generated through `reedsolo`.
-- **Matrix construction:** Python lists represent the QR matrix while finder, alignment, timing, dark, and format modules are placed around the encoded data.
-- **Mask selection:** All eight standard mask patterns are scored, and the lowest-penalty result is selected.
-- **Web interface:** Flask handles form submissions and Pillow renders the generated matrix as a PNG.
-- **Options:** Users can choose foreground and background colours, square or circular modules, pixel size, and an optional slideshow of the construction stages.
+Input is encoded in ISO-8859-1 Byte Mode. Versions 1-L and 2-L have 19 and 34 data codewords, which leaves room for 17 and 32 bytes of input once the encoding overhead is included. `reedsolo` generates the Reed-Solomon error-correction codewords.
+
+The QR matrix is stored as Python lists. We place the finder, alignment, timing, dark and format modules around the encoded data, score all eight standard mask patterns, and use the one with the lowest penalty.
+
+Flask handles the form and Pillow draws the finished code as a PNG. You can choose the foreground and background colours, square or circular modules and the pixel size, and there's an optional slideshow of each construction stage.
 
 ## Testing
 
-- **Demonstration:** The repository records a `Hello World` example and intermediate images for pattern placement, data placement, masking, and format information.
-- **Boundary handling:** The interface rejects unsupported characters and inputs over 34 bytes. Its version-selection checks currently confuse data-codeword capacity with input capacity, so boundary-length inputs need correction and regression tests.
-- **Evidence limit:** The repository has no automated test suite or recorded cross-device scan matrix, so I only claim the Version 1 and 2 workflow demonstrated there.
+The repository includes a `Hello World` example, with images showing pattern placement, data placement, masking and format information. It doesn't have automated tests yet.
+
+There's also a known bug at the size limits. The interface accepts up to 34 bytes, but it confuses the number of data codewords with the input capacity. Inputs of 18–19 bytes should use Version 2, and 33–34 bytes are too long for either version, and it doesn't handle those cases correctly.
 
 ## Outcome
 
-- **Result:** The project produced a working Flask demonstration of the QR-construction pipeline within its defined Version 1 and 2, Byte Mode, and Level-L boundaries.
-- **Limitations:** It does not support larger versions, other encoding modes, or additional error-correction levels. Inputs of 18–19 bytes need Version 2, and 33–34 bytes exceed the supported Byte Mode capacity; the current interface does not handle these boundaries correctly.
-- **Learning:** Building each stage showed how the bitstream, error-correction codewords, mask, and final matrix depend on one another.
-- **Next step:** Add automated reference-matrix tests and scanner checks before extending the supported standard.
+We finished with a working Flask demo that builds Version 1 and 2 QR codes from scratch. Building each stage taught me how the bitstream, error correction, mask and final matrix depend on each other.
+
+Before adding larger versions or other encoding modes, I'd fix the size limits, add automated tests against reference codes, and check the output with real scanners.

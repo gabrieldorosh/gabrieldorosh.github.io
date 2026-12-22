@@ -32,7 +32,7 @@ phoneScreens:
   - image: ../../assets/projects/maidenhead-home.jpeg
     label: "Home page"
     alt: Maidenhead Central mobile home page showing a property listing
-    caption: "The home page surfaces available properties with clear imagery and nightly prices."
+    caption: "The home page shows available properties with photos and nightly prices."
   - image: ../../assets/projects/maidenhead-booking-calendar.jpeg
     label: "Interactive booking calendar"
     alt: Maidenhead Central mobile booking calendar with selected dates and pricing
@@ -45,31 +45,28 @@ phoneScreens:
 
 ## Context
 
-- **Problem:** Maidenhead Central was created for a short-term lettings business that wanted to support direct relationships with returning guests and reduce its reliance on third-party booking platforms and their service fees.
-- **Audiences:** Guests can browse and favourite properties, request bookings, manage reservations, and contact hosts. Hosts can create listings, manage availability, and review reservation requests.
-- **Scope:** Authentication supports email and password alongside Google and GitHub OAuth. Each property can also import external availability through iCal feeds.
-- **Status:** The public development build demonstrates the current working flows. Payments and two-way calendar synchronisation remain in development.
+I built Maidenhead Central for a short-term lettings business that wanted to deal directly with returning guests and rely less on third-party booking platforms and their fees.
+
+Guests can browse and favourite properties, request bookings, manage their reservations and contact hosts. Hosts can create listings, manage availability and review requests. Payments and two-way calendar sync are still in development.
 
 ## Product decisions
 
-- **Booking model:** The platform uses booking requests rather than instant payment. This allows hosts to review a request before accepting it, but means a complete direct-booking flow still requires payment integration.
-- **Availability:** A scheduled import refreshes blocked dates from third-party iCal feeds, while hosts can also run a manual sync or force a complete reimport. Because synchronisation is currently inbound only, cancellations and accepted direct bookings still require careful reconciliation.
-- **Responsive journeys:** Guest browsing and host-management flows were designed for both desktop and mobile because either device may be used during a booking journey.
-- **Authentication:** Credential sign-in gives users an alternative to third-party accounts, while Google and GitHub OAuth reduce friction for users who prefer them.
-- **Property rules:** Hosts can configure minimum stays and guest capacities per property, giving each listing its own booking constraints.
+The platform uses booking requests rather than instant payment. Hosts can review a request before accepting it, but a complete direct booking still needs payment to be added.
+
+A scheduled import refreshes blocked dates from other platforms' iCal feeds, and hosts can also run a sync themselves or force a full reimport. Syncing only works inwards for now, so cancellations and accepted direct bookings still have to be checked by hand.
+
+Guests and hosts can sign in with an email and password, Google or GitHub. Each property has its own minimum stay and guest limit. I designed both the guest and host pages for desktop and mobile, since people might use either while booking.
 
 ## Build
 
-- **Architecture:** Next.js API routes handle application logic, with Prisma providing typed access to MongoDB.
-- **Authorisation:** NextAuth.js sessions protect account, listing, and reservation actions, with owner checks applied to host-only operations.
-- **Client and media:** Zustand manages shared interface state, Cloudinary stores listing media, and React Leaflet provides property-location maps.
-- **Notifications:** Resend sends transactional messages during the booking-request journey.
-- **Calendar integration:** `node-ical` parses Airbnb, Booking.com, Vrbo, and other ICS feeds so imported reservations can block unavailable dates.
-- **Automation:** An authenticated scheduled task refreshes imported calendars, while conflict checks prevent overlapping requests from being created.
+The application logic lives in Next.js API routes, with Prisma handling typed access to MongoDB. NextAuth.js sessions protect accounts, listings and reservations, and only a property's owner can carry out host actions on it.
+
+Zustand manages shared interface state, Cloudinary stores the listing photos, React Leaflet draws the property maps, and Resend sends the booking emails.
+
+`node-ical` reads feeds from Airbnb, Booking.com, Vrbo and other ICS sources so that imported reservations block the right dates. An authenticated scheduled task keeps those calendars up to date, and conflict checks stop overlapping requests from being created.
 
 ## Outcome
 
-- **Working flows:** The current build supports account creation, authentication, property browsing, favourites, booking requests, guest reservations, host listings, calendar imports, and email notifications.
-- **Evidence:** I have tested the deployed workflows and integrations, but the app has not yet been used in production, so I do not claim usage or conversion metrics.
-- **Lessons:** The hardest part was keeping local availability consistent with cancellations and partial updates from external calendars.
-- **Next milestone:** Add secure payments and outbound calendar updates so accepted direct bookings can propagate to external platforms.
+I have tested the deployed site and its integrations. Accounts, property browsing, favourites, booking requests, reservations, host listings, calendar imports and email notifications all work.
+
+The hardest part was keeping local availability consistent when an external calendar sent a cancellation or a partial update. Next, I want to add secure payments and outbound calendar updates, so an accepted direct booking also blocks the dates on other platforms.

@@ -111,7 +111,7 @@ const caseScreenshots = project.id === "portfolio-design-build"
         image: nikosNookChristmas,
         label: "Seasonal gathering",
         alt: "Players gathered in a festive area on the Niko's Nook Minecraft server",
-        caption: "A seasonal community moment captured on the server.",
+        caption: "Christmas on the Nook.",
         orientation: "landscape" as const,
         viewLabel: "View full image",
       },
@@ -124,8 +124,8 @@ const caseScreenshotCopy = project.id === "nikos-nook"
       description: "A selection of in-game places and community moments from the server.",
     }
   : {
-      eyebrow: "Project evidence",
-      title: "The original portfolio, before the redesign",
+      eyebrow: undefined,
+      title: "Before the redesign",
       description: "Full-page reference captures of the previous home and projects pages on desktop and mobile.",
     };
 
@@ -255,8 +255,7 @@ const pipelineSteps = [
         <section class="phone-gallery-section">
           <div class="container">
             <SectionHeading
-              eyebrow="Mobile experience"
-              title="A closer look at the responsive interface"
+              title="On mobile"
               description="The mobile views keep property browsing, date selection, and host-management tasks readable on a narrow screen."
               align="center"
             />

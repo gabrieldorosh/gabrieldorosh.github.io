@@ -2,8 +2,6 @@
 
 Source for [gabrieldorosh.com](https://gabrieldorosh.com), built with Astro and deployed to GitHub Pages.
 
-See [the release review](RELEASE-REVIEW.md) for the completed audit, remaining hosting checks, and steps for replacing the existing site while preserving its repository history.
-
 ## Quick start
 
 Use Node.js 24 LTS and npm, matching the publishing workflow. The minimum supported Node.js version is 22.19.
@@ -81,7 +79,7 @@ The case-study body uses ordinary Markdown:
 ```md
 ## Section heading
 
-- **Short label:** A concrete explanation of the decision or result.
+Short paragraphs in the first person. Save bullets for real lists, such as scores.
 ```
 
 Some visual evidence is defined outside Markdown:

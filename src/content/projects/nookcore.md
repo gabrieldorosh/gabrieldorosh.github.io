@@ -26,7 +26,7 @@ phoneScreens: []
 
 ## Context
 
-- **Problem:** As [Niko's Nook](/projects/nikos-nook/) grew past 200 members, a stack of separate third-party plugins became hard to keep consistent, secure, and easy for players to understand.
+- **Problem:** As [Niko's Nook](/projects/nikos-nook/) grew, a stack of separate third-party plugins became hard to keep consistent, secure, and easy for players to understand.
 - **Goal:** Replace those features with one plugin built for this community, so the rules, permissions, and messages all work the same way.
 
 ## What it does
@@ -52,5 +52,5 @@ phoneScreens: []
 
 ## Outcome
 
-- **In production:** NookCore runs on the live Niko's Nook server.
+- **In production:** NookCore ran on the live Niko's Nook server while it was active.
 - **Learning:** Owning the whole system, from data storage to the messages players see, showed me how much reliability depends on handling edge cases and failures clearly.
