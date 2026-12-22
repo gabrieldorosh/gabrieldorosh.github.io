@@ -673,10 +673,18 @@ h3 {
   padding: 0.55rem 0 0.75rem;
   color: #20232b;
   font-family: "Permanent Marker", "Marker Felt", cursive;
-  font-size: 1.75rem;
-  line-height: 1.2;
+  font-size: 1.55rem;
+  line-height: 1.15;
   text-align: center;
   transform: rotate(-1.5deg);
+}
+
+.home-hero__portrait figcaption span {
+  display: block;
+}
+
+.home-hero__portrait figcaption span + span {
+  font-size: 0.8em;
 }
 
 .home-hero .button--primary {

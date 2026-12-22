@@ -19,8 +19,8 @@ const featuredProjects = publishedProjects.filter(({ data }) => data.featured).s
 const leadProject = featuredProjects[0];
 const secondaryProjects = featuredProjects.slice(1);
 
-// Handwritten on the banner polaroid. Add the date as a second item, e.g. ["Legoland", "Oct 2025"].
-const portraitCaption = ["Legoland"];
+// Handwritten on the banner polaroid, one item per line.
+const portraitCaption = ["Legoland Windsor", "15 Oct 2023"];
 
 const homePolaroids = [
   {
@@ -84,7 +84,7 @@ const homePolaroids = [
               loading="eager"
             />
           </div>
-          <figcaption>{portraitCaption.join(" ")}</figcaption>
+          <figcaption>{portraitCaption.map((line) => <span>{line}</span>)}</figcaption>
         </figure>
       </aside>
     </div>
