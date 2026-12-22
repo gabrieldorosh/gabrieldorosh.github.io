@@ -46,6 +46,7 @@ Most changes only require editing one Astro or Markdown file.
 | Home-page headline, introduction, buttons, or personal section | `src/pages/index.astro` |
 | Home-page travel cards | `src/pages/index.astro` and `src/assets/travel/` |
 | Handwriting on the banner polaroid | `portraitCaption` in `src/pages/index.astro` |
+| Handwriting on the CV polaroid | `polaroidCaption` in `src/pages/cv.astro` |
 | About-page biography and travel stories | `src/pages/about.astro` |
 | Work-page introduction | `src/pages/projects/index.astro` |
 | Project title, summary, technologies, links, and case-study copy | `src/content/projects/*.md` |
