@@ -1,20 +1,16 @@
-% Public CV source for gabrieldorosh.com
+% Public CV source for gabrieldorosh.com (no phone number)
 % Based on the MIT-licensed resume template by Jake Gutierrez:
 % https://github.com/sb2nov/resume
 
 \documentclass[a4paper,10pt]{article}
 
-\usepackage[T1]{fontenc}
 \usepackage[english]{babel}
-\usepackage[a4paper,margin=1.45cm]{geometry}
+\usepackage[a4paper,left=1.27cm,right=1.27cm,top=1.2cm,bottom=1.2cm]{geometry}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
-\usepackage{lmodern}
-\usepackage{microtype}
 \usepackage{tabularx}
 \usepackage{titlesec}
 \usepackage{xcolor}
-\usepackage{fancyhdr}
 
 \hypersetup{
   pdftitle={Gabriel Dorosh - CV},
@@ -27,174 +23,141 @@
   \pdfgentounicode=1
 \fi
 
-\pagestyle{fancy}
-\fancyhf{}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
-\fancyfoot[C]{\footnotesize Gabriel Dorosh \textbar{} Page \thepage}
-\fancypagestyle{plain}{%
-  \fancyhf{}%
-  \renewcommand{\headrulewidth}{0pt}%
-  \renewcommand{\footrulewidth}{0pt}%
-  \fancyfoot[C]{\footnotesize Gabriel Dorosh \textbar{} Page \thepage}%
-}
-
+\pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\tabcolsep}{0pt}
 \raggedright
+\raggedbottom
 \urlstyle{same}
 
-\titleformat{\section}
-  {\vspace{2pt}\large\bfseries\scshape}
-  {}{0pt}{}
-  [\vspace{1pt}\color{black}\titlerule\vspace{2pt}]
+\titleformat{\section}{\scshape\large}{}{0pt}{}[\color{black}\titlerule]
+\titlespacing*{\section}{0pt}{9pt}{4pt}
 
 \newcommand{\entry}[4]{%
-  \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+  \hspace*{0.15in}\begin{tabular*}{\dimexpr\textwidth-0.23in}{@{}l@{\extracolsep{\fill}}r@{}}
     \textbf{#1} & #2 \\
     \textit{#3} & \textit{#4}
-  \end{tabular*}\vspace{-1pt}
+  \end{tabular*}\par
 }
 
 \newcommand{\project}[2]{%
-  \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+  \hspace*{0.15in}\begin{tabular*}{\dimexpr\textwidth-0.23in}{@{}l@{\extracolsep{\fill}}r@{}}
     #1 & #2
-  \end{tabular*}\vspace{-1pt}
+  \end{tabular*}\par
 }
 
 \newenvironment{cvitems}
-  {\begin{itemize}[leftmargin=1.25em,itemsep=1.5pt,topsep=2pt,parsep=0pt,partopsep=0pt]}
-  {\end{itemize}\vspace{2pt}}
+  {\begin{itemize}[leftmargin=0.48in,itemsep=1.5pt,topsep=1pt,parsep=0pt,partopsep=0pt,label=\small$\bullet$]}
+  {\end{itemize}\vspace{1pt}}
 
 \begin{document}
 
 \begin{center}
-  {\Huge\bfseries Gabriel Dorosh}\\[4pt]
+  {\Huge\bfseries Gabriel Dorosh}\\[3pt]
   \href{mailto:gabriel@dorosh.co.uk}{\underline{gabriel@dorosh.co.uk}}
-  \enspace\textbar\enspace Maidenhead, UK
-  \enspace\textbar\enspace Full UK driving licence
-  \enspace\textbar\enspace Unrestricted UK right to work\\[2pt]
-  \href{https://gabrieldorosh.com}{\underline{gabrieldorosh.com}}
-  \enspace\textbar\enspace
-  \href{https://linkedin.com/in/gabrieldorosh}{\underline{linkedin.com/in/gabrieldorosh}}
-  \enspace\textbar\enspace
+  $|$ Maidenhead, UK $|$ Full UK driving licence\\[2pt]
+  \href{https://linkedin.com/in/gabrieldorosh}{\underline{linkedin.com/in/gabrieldorosh}} $|$
+  \href{https://gabrieldorosh.com}{\underline{gabrieldorosh.com}} $|$
   \href{https://github.com/gabrieldorosh}{\underline{github.com/gabrieldorosh}}
 \end{center}
+\vspace{-4pt}
 
 \section{Profile}
-Computer Science graduate with experience across full-stack development,
-machine learning, infrastructure, IT support, and customer-facing roles. Built a
-property-booking platform and a leakage-aware machine-learning pipeline using 63,010
-player-map records. Seeking software engineering, full-stack, backend, and data/ML
-roles. Immediately available.
-
-\section{Technical Skills}
-\begin{tabularx}{\textwidth}{@{}>{\bfseries}l@{\hspace{0.65em}}X@{}}
-  Languages: & TypeScript, Python, SQL, JavaScript, HTML/CSS \\
-  Frameworks and Libraries: & React, Next.js, Astro, Node.js, Flask, pandas, NumPy, scikit-learn \\
-  Data, Tools and Integrations: & Prisma, MongoDB, Git, GitHub, Docker, OAuth, Resend, iCal/ICS, Cloudinary
-\end{tabularx}
+Computer science graduate with software development, ML, IT support, commercial automation, and
+customer-facing experience. Built Python automation tools with web interfaces used daily within
+commercial operations and a full-stack booking platform. Build and debug in Python and TypeScript
+using manual and AI assisted development alongside structured testing, version control, and reviews.
+Experienced in adapting quickly to unfamiliar systems or scenarios as well as explaining complex
+problems in plain language. One week notice period.
 
 \section{Education}
-\entry{University of Reading}{Reading, UK}{BSc Computer Science}{Sept. 2023 -- Jul. 2026}
+\entry{University of Reading}{Reading, UK}{BSc Computer Science}{Sept. 2023 -- Dec. 2026}
 \begin{cvitems}
-  \item Selected final module marks: Programming in C/C++ (87\%), Artificial
-    Intelligence and Machine Learning (83\%), Data Structures and Algorithms
-    (75\%), and Programming in Python (70\%).
+  \item \textbf{Relevant modules}: Programming in C/C++ (87\%), Artificial Intelligence and Machine
+    Learning (83\%), Data Structures and Algorithms (75\%), and Programming in Python (70\%).
 \end{cvitems}
-
 \entry{Sir William Borlase's Grammar School}{Marlow, UK}
   {A Levels: Computer Science, Mathematics, Further Mathematics and Physics}
   {Sept. 2014 -- Jun. 2021}
 
-\section{Experience}
-\entry{Rusutsu Resort International Ski School}{Rusutsu, Hokkaido, Japan}
-  {Certified Ski Instructor}{Nov. 2022 -- Apr. 2023}
-\begin{cvitems}
-  \item Delivered tailored lessons to international groups and to adults and
-    children, adapting plans to different abilities, goals, and learning styles.
-  \item Kept guests safe and explained technique clearly. Returning guests referred
-    others and asked for me by name.
-  \item Earned additional ski-instruction qualifications during the season,
-    including NZSIA Children's Level 1.
-\end{cvitems}
+\section{Technical Skills}
+\hspace*{0.15in}\begin{minipage}{\dimexpr\textwidth-0.15in}
+  \textbf{Languages}: Python, TypeScript/JavaScript, HTML/CSS, SQL, Java\\
+  \textbf{Web \& Backend}: Flask, Node.js, React, Next.js, REST APIs, MongoDB, Prisma, Chrome extensions\\
+  \textbf{AI \& Data}: pandas, NumPy, scikit-learn, model evaluation, Claude Code/ChatGPT Codex\\
+  \textbf{Tools \& Integrations}: Git, GitHub, Docker, Vercel, OAuth, Resend, iCal/ICS, Maven, JUnit, CLI administration
+\end{minipage}
 
+\section{Experience}
+\entry{Wireless Logic}{Maidenhead, UK}{Supply Chain \& Router Support}{Sept. 2026 -- Present}
+\begin{cvitems}
+  \item Built a Python tool with a web interface that configures routers in parallel, generates
+    configuration sheets, and automates other menial tasks, cutting end-to-end time for 10 routers
+    from 53 minutes to 15 (72\%).
+  \item Built a Chrome extension that extracts order information from Zendesk, fills required Zendesk
+    fields, and imports the data across to Sage X3, flagging invalid information.
+  \item Process IoT SIM \& router hardware orders in Zendesk and Sage X3, preparing and configuring
+    devices.
+\end{cvitems}
+\entry{Rusutsu Resort International Ski School}{Rusutsu, JP}
+  {International Ski Instructor}{Nov. 2022 -- Apr. 2023}
+\begin{cvitems}
+  \item Tailored lessons to students of all ages and abilities, from bunny slope to black diamonds,
+    adapting explanations whilst managing client safety and enjoyment in a fast paced and volatile
+    environment.
+  \item Was requested by name by returning guests. Gained new qualifications throughout the season.
+\end{cvitems}
 \entry{Quadranet Systems}{Stokenchurch, UK}{Support Analyst}{Jul. 2022 -- Sept. 2022}
 \begin{cvitems}
-  \item Provided first-line remote support for proprietary point-of-sale systems
-    used by hospitality clients, including The Ritz London.
-  \item Diagnosed networking, software, configuration, and printer-connectivity
-    issues; managed tickets, prioritised urgent incidents, and escalated them when
-    required.
-  \item Configured till layouts and connected devices to each client's operational
-    requirements, documenting a recurring printer issue and making repeat support
-    more efficient.
+  \item Provided first line remote support for proprietary point-of-sale systems in hospitality,
+    diagnosing networking, software, and printer issues.
+  \item Managed and prioritised tickets, configured till systems to client needs, documented repeat
+    errors, and communicated updates in clear non-technical language.
 \end{cvitems}
 
-\newpage
-\thispagestyle{fancy}
-
-\section{Selected Projects}
-\project{\textbf{\href{https://gabrieldorosh.com/projects/predictive-analysis/}{Counter-Strike Player Performance Prediction}}
-  \textbar{} \emph{Python, pandas, scikit-learn}}{2025 -- 2026}
-\begin{cvitems}
-  \item Built a reproducible machine-learning pipeline spanning collection,
-    cleaning, leakage-aware feature engineering, training, and evaluation across
-    63,010 player-map records from 1,795 players.
-  \item Engineered historical player, team, opponent, workload, and map-specific
-    features with chronological splitting and shifted histories to prevent data
-    leakage.
-  \item Compared classification and regression models; the selected ensemble
-    reached 0.630 test ROC-AUC, with methodology, results, and limitations
-    documented in the final technical report.
-\end{cvitems}
-
+\section{Projects}
 \project{\textbf{\href{https://gabrieldorosh.com/projects/maidenhead-central/}{Maidenhead Central}}
-  \textbar{} \emph{TypeScript, Next.js, React, Prisma, MongoDB}}{2024 -- Present}
+  $|$ \emph{TypeScript, Next.js, React, Prisma, MongoDB}}{2024 -- Present}
 \begin{cvitems}
-  \item Independently developed a property-booking platform designed to support
+  \item Built a full-stack property-booking platform from business requirements, created to support
     direct bookings and reduce reliance on third-party platforms.
-  \item Implemented credential and OAuth authentication, guest and host dashboards,
-    listing-management tools, booking requests, and conflict-aware reservation
-    workflows.
-  \item Automated Resend notifications and scheduled inbound iCal synchronisation;
-    integrated Prisma, MongoDB, and Cloudinary and deployed the development build
-    to Vercel.
+  \item Implemented credential and Google OAuth authentication, guest and host dashboards, listing
+    management, booking requests, and conflict-aware calendar synchronisations.
+  \item Integrated Resend email notifications, ICS/iCal booking synchronisation, Prisma, MongoDB,
+    Google OAuth, Vercel development deployment, and Cloudinary image hosting.
 \end{cvitems}
-
-\project{\textbf{\href{https://gabrieldorosh.com/projects/nikos-nook/}{Niko's Nook}}
-  \textbar{} \emph{Owner and Technical Administrator}}{Nov. 2025 -- Present}
+\project{\textbf{\href{https://gabrieldorosh.com/projects/nikos-nook/}{NookCore}}
+  $|$ \emph{Java, Paper API, Maven, JUnit, Git}}{2025 -- Present}
 \begin{cvitems}
-  \item Launched and run a public Minecraft server that typically hosted 5--20
-    concurrent players, with nine volunteer moderators and a Discord community of 250+
-    members.
-  \item Manage hosting, DNS, permissions, logs, security, plugin integrations,
-    performance, and capacity planning; maintain hourly offsite backups and
-    successfully restored the service after a hosting fault.
+  \item Own and run the infrastructure for a global gaming community of 200+ members with nine
+    volunteer staff, where I manage hosting, DNS, permissions, logs, security, and performance.
+  \item Develop and maintain a custom Java server plugin, handling event driven protection,
+    permissions, command behaviour, and user-facing error handling, with JUnit tests before each
+    deployment.
+  \item Maintain hourly off-site backups and successfully restored service after a host fault.
 \end{cvitems}
-
-\project{\textbf{\href{https://gabrieldorosh.com/projects/qr-code-generator/}{QR Code Generator}}
-  \textbar{} \emph{Python, Flask, Pillow}}{2025}
+\pagebreak[3]
+\project{\textbf{\href{https://gabrieldorosh.com/projects/predictive-analysis/}{Predictive Analysis of Counter-Strike Player Statistics}}
+  $|$ \emph{Python, pandas, scikit-learn}}{2025 -- 2026}
 \begin{cvitems}
-  \item Collaborated in a three-person coursework team to implement Version 1 and 2
-    QR encoding, Reed-Solomon error correction, matrix construction, all eight mask
-    patterns, and format information from the specification.
-  \item Integrated the shared pipeline into a Flask interface with custom colours,
-    module shapes, output sizing, construction-stage previews, and boundary
-    validation.
+  \item Built a reproducible ML data collection, cleansing, feature engineering, model training and
+    evaluation pipeline using 63,010 player-map records covering 1,795 players.
+  \item Used chronological splitting and shifted histories to prevent data leakage, compared
+    classification and regression, and documented the requirements, methodology, evaluation, and
+    limitations.
+  \item The selected ensemble reached 0.630 test ROC-AUC.
 \end{cvitems}
 
 \section{Volunteering}
 \entry{Maidenhead for Ukraine}{Maidenhead, UK and Ukraine}
   {Volunteer Driver and Logistics Support}{Feb. 2022 -- Present}
 \begin{cvitems}
-  \item Drove essential aid from England across Europe into Ukraine for onward
-    distribution and continue supporting UK loading and logistics when available.
+  \item Drove a van stocked with essential aid from England across Europe and into Ukraine,
+    transferring the supplies to local contacts for further distribution.
+  \item Continue to support UK loading and logistics.
 \end{cvitems}
 
 \section{Additional Information}
-Available immediately and able to commute to London, Reading, and nearby locations
-by train or car. Elementary German; NZSIA Level 1 Ski Instructor; NZSIA Children's
-Level 1; SAJ Grade 2; AST Level 1.
+Elementary German; NZSIA Level 1 Ski Instructor; NZSIA Children's Level 1; SAJ Grade 2; AST Level 1.
 
 \end{document}

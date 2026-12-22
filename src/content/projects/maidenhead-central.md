@@ -1,7 +1,7 @@
 ---
 title: Maidenhead Central
 shortTitle: Maidenhead Central
-summary: "A full-stack property-booking platform for a short-term lettings business, supporting property listings, booking requests, reservation management, and iCal synchronisation with external platforms. The public development build is still being refined."
+summary: "A full-stack property-booking platform for a short-term lettings business, supporting property listings, booking requests, reservation management, and iCal synchronisation with external platforms. Real customers use it today, and I'm still adding to it."
 seoDescription: "A full-stack property-booking platform with authentication, booking requests, host tools, email notifications, and inbound iCal availability synchronisation."
 year: "2024–Present"
 type: "Full-Stack Web App"
@@ -26,7 +26,7 @@ technologies:
 cover: ../../assets/projects/project_one.png
 coverFit: contain
 liveUrl: https://maidenhead-central.vercel.app/
-liveLabel: View development demo
+liveLabel: View site
 repoUrl: https://github.com/gabrieldorosh/maidenhead_central
 phoneScreens:
   - image: ../../assets/projects/maidenhead-home.jpeg
@@ -67,6 +67,6 @@ Zustand manages shared interface state, Cloudinary stores the listing photos, Re
 
 ## Outcome
 
-I have tested the deployed site and its integrations. Accounts, property browsing, favourites, booking requests, reservations, host listings, calendar imports and email notifications all work.
+Real customers are using the platform. Accounts, property browsing, favourites, booking requests, reservations, host listings, calendar imports and email notifications all work.
 
 The hardest part was keeping local availability consistent when an external calendar sent a cancellation or a partial update. Next, I want to add secure payments and outbound calendar updates, so an accepted direct booking also blocks the dates on other platforms.
