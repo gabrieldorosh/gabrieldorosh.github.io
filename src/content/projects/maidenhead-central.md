@@ -7,7 +7,7 @@ year: "2024–Present"
 type: "Full-Stack Web App"
 role: "Sole Developer"
 featured: true
-order: 2
+order: 3
 draft: false
 accent: "#6875d9"
 technologies:

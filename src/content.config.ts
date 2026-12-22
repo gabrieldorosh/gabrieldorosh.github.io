@@ -14,6 +14,9 @@ const projectFiles = [
   "sudoku-solver.md",
   "portfolio-design-build.md",
   "nikos-nook.md",
+  "router-provisioning-tool.md",
+  "zendesk-to-sage-extension.md",
+  "nookcore.md",
 ] as const;
 
 const projects = defineCollection({
