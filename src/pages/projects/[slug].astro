@@ -118,7 +118,7 @@ const caseScreenshotCopy = project.id === "nikos-nook"
     };
 
 const artAlt: Record<string, string> = {
-  "router-provisioning-tool": "Setting up ten routers took 53 minutes one at a time, and takes 15 minutes when they run together.",
+  "router-provisioning-tool": "Ten routers set up together in 15 minutes.",
   "zendesk-to-sage-extension": "The account, address, product, quantity and carrier on a Zendesk ticket are filled into a Sage order.",
   "sudoku-solver": "A Sudoku board part-way through being solved, with the given numbers in black and the placed numbers in pink.",
 };
@@ -245,12 +245,12 @@ const pipelineSteps = [
           <div class="container">
             <SectionHeading
               title="On mobile"
-              description="The mobile views keep property browsing, date selection, and host-management tasks readable on a narrow screen."
+              description="Guests can browse and book on a phone, and owners can edit their homes."
               align="center"
             />
             <div class="phone-grid">
               {data.phoneScreens.map((screen, index) => (
-                <IPhoneMockup screen={screen} accent={data.accent} index={index} />
+                <IPhoneMockup screen={screen} accent={data.accent} index={index} short={project.id === "maidenhead-central"} />
               ))}
             </div>
           </div>

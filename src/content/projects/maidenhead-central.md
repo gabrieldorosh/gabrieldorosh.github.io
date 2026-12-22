@@ -23,24 +23,28 @@ technologies:
   - Resend
   - node-ical
   - React Leaflet
-cover: ../../assets/projects/project_one.png
-coverFit: contain
-liveUrl: https://maidenhead-central.vercel.app/
+cover: ../../assets/projects/maidenhead-home-desktop.png
+coverFit: cover
+liveUrl: https://maidenheadcentral.com/
 liveLabel: View site
 repoUrl: https://github.com/gabrieldorosh/maidenhead_central
 phoneScreens:
-  - image: ../../assets/projects/maidenhead-home.jpeg
+  - image: ../../assets/projects/maidenhead-home-mobile.png
     label: "Home page"
-    alt: Maidenhead Central mobile home page showing a property listing
-    caption: "The home page shows available properties with photos and nightly prices."
-  - image: ../../assets/projects/maidenhead-booking-calendar.jpeg
-    label: "Interactive booking calendar"
-    alt: Maidenhead Central mobile booking calendar with selected dates and pricing
-    caption: "The booking calendar combines date selection, live pricing, and blocked availability."
-  - image: ../../assets/projects/maidenhead-manage-property.jpeg
-    label: "Host management"
-    alt: Maidenhead Central mobile property-management form
-    caption: "Each property has a host dashboard for editing listing details and availability."
+    alt: Maidenhead Central home page on a phone, with a date and guest search above a photo of a kitchen
+    caption: "Guests can check dates and group size as soon as they arrive."
+  - image: ../../assets/projects/maidenhead-listing-mobile.png
+    label: "Homes"
+    alt: A house on High Town Road listed with its bedrooms, guest limit, minimum stay, price and offers
+    caption: "Each home shows its size, minimum stay, price and current offers."
+  - image: ../../assets/projects/maidenhead-calendar-mobile.png
+    label: "Booking calendar"
+    alt: December calendar with 28 to 31 selected, booked dates crossed out, and a price breakdown above a Reserve button
+    caption: "Booked dates are blocked, and the total updates with any discounts."
+  - image: ../../assets/projects/maidenhead-edit-home-mobile.png
+    label: "Editing a home"
+    alt: Owner's form with price per night, minimum stay, maximum guests, bedrooms, bathrooms and cleaning fee
+    caption: "Owners can change the price, guest limit and other details."
 ---
 
 ## Context
