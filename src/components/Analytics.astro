@@ -1,0 +1,68 @@
+---
+import { siteConfig } from "../config/site";
+
+const code = siteConfig.analytics.goatcounterCode;
+const endpoint = `https://${code}.goatcounter.com/count`;
+const hostname = new URL(siteConfig.url).hostname;
+---
+
+{code && <div data-analytics data-endpoint={endpoint} data-hostname={hostname} hidden />}
+
+<script>
+  interface GoatCounter {
+    count(options: { path: string; title: string; event: boolean }): void;
+  }
+
+  const config = document.querySelector<HTMLElement>("[data-analytics]");
+  const endpoint = config?.dataset.endpoint;
+
+  // Name each tracked link before GoatCounter binds its click events.
+  const eventName = (link: HTMLAnchorElement) => {
+    if (link.protocol === "mailto:") return "email";
+    if (link.pathname.startsWith("/downloads/") && link.host === location.host) {
+      const file = link.pathname.split("/").pop();
+      return `${link.hasAttribute("download") ? "download" : "open"}-${file}`;
+    }
+    if (link.protocol.startsWith("http") && link.host !== location.host) {
+      return `link-${link.host.replace(/^www\./, "")}${link.pathname.replace(/\/$/, "")}`;
+    }
+  };
+
+  const showVisits = async () => {
+    const target = document.querySelector<HTMLElement>("[data-visit-count]");
+    if (!target) return;
+
+    try {
+      const response = await fetch(`${endpoint}er/visit.json`);
+      if (!response.ok) return;
+      const { count } = await response.json();
+      if (!count || count === "0") return;
+      target.textContent = `${count} ${count === "1" ? "visit" : "visits"}`;
+      target.hidden = false;
+    } catch {
+      // The footer simply leaves the number out if GoatCounter cannot be reached.
+    }
+  };
+
+  if (endpoint && location.hostname === config?.dataset.hostname) {
+    document.querySelectorAll<HTMLAnchorElement>("a[href]").forEach((link) => {
+      const name = eventName(link);
+      if (!name) return;
+      link.dataset.goatcounterClick = name;
+      link.dataset.goatcounterTitle = `Clicked on ${location.pathname}`;
+    });
+
+    const script = document.createElement("script");
+    script.src = "/goatcounter.v5.js";
+    script.dataset.goatcounter = endpoint;
+    script.addEventListener("load", () => {
+      // GoatCounter ignores repeats of an event from one person for about eight
+      // hours, so this counts visits, where its site total would count every page.
+      const { goatcounter } = window as unknown as { goatcounter?: GoatCounter };
+      goatcounter?.count({ path: "visit", title: "Visits to the site", event: true });
+    });
+    document.body.append(script);
+
+    void showVisits();
+  }
+</script>

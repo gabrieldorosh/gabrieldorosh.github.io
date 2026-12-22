@@ -1,0 +1,80 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Privacy"
+  description="What gabrieldorosh.com counts when you visit, and how to opt out."
+>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Privacy</h1>
+      <div class="prose privacy-copy">
+        <p>
+          I count visits to this site so I can see which pages people read and improve them. I use{" "}
+          <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a> to do it, and there are no
+          cookies or adverts.
+        </p>
+        <p>
+          GoatCounter gives me totals for each page: how many visits it had, which site people came
+          from, and their browser, operating system, screen width, language and rough location. It also counts
+          clicks on downloads, email and links to other sites. It uses your IP address to tell a new
+          visit from a repeat one, keeps it in memory for up to eight hours, and doesn't save it.
+        </p>
+        <p>
+          The fonts on this site load from Google, so Google receives your IP address when a page opens.
+        </p>
+        <p>
+          You can opt out of being counted. Your choice is saved in this browser only.
+        </p>
+        <button class="button button--primary" type="button" data-opt-out>Don't count my visits</button>
+        <p role="status" data-opt-out-status></p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .privacy-copy {
+    max-width: 42rem;
+    margin-top: 1.5rem;
+  }
+
+  .privacy-copy [role="status"] {
+    margin-top: 1rem;
+  }
+</style>
+
+<script>
+  // GoatCounter's own script checks this key before it sends anything.
+  const key = "skipgc";
+  const button = document.querySelector<HTMLButtonElement>("[data-opt-out]");
+  const status = document.querySelector<HTMLElement>("[data-opt-out-status]");
+
+  const render = () => {
+    const optedOut = localStorage.getItem(key) === "t";
+    if (button) button.textContent = optedOut ? "Count my visits again" : "Don't count my visits";
+    return optedOut;
+  };
+
+  button?.addEventListener("click", () => {
+    try {
+      if (render()) localStorage.removeItem(key);
+      else localStorage.setItem(key, "t");
+      const optedOut = render();
+      if (status) {
+        status.textContent = optedOut
+          ? "Your visits from this browser won't be counted."
+          : "Your visits from this browser will be counted.";
+      }
+    } catch {
+      if (status) status.textContent = "Your browser is blocking storage, so this couldn't be saved.";
+    }
+  });
+
+  try {
+    render();
+  } catch {
+    // Storage is blocked; the click handler explains it.
+  }
+</script>

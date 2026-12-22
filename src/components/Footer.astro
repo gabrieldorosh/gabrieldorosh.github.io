@@ -127,7 +127,17 @@ const footerGroups: Array<{ label: string; links: FooterLink[] }> = [
   </nav>
 
   <div class="container site-footer__bottom">
-    <p>© {year} {siteConfig.name}</p>
+    <div class="site-footer__meta">
+      <p>© {year} {siteConfig.name}</p>
+      {
+        siteConfig.analytics.goatcounterCode && (
+          <>
+            <a href="/privacy/">Privacy</a>
+            <p data-visit-count hidden />
+          </>
+        )
+      }
+    </div>
     <a class="site-footer__secret" href="/gaming/" aria-label="Gaming">Gaming</a>
   </div>
 </footer>

@@ -53,6 +53,8 @@ Most changes only require editing one Astro or Markdown file.
 | CV-page introduction, preview images, or polaroid | `src/pages/cv.astro` |
 | Navigation | `src/components/Header.astro` |
 | Footer wording and links | `src/components/Footer.astro` |
+| Visit counter and private stats | `src/components/Analytics.astro` and `analytics` in `src/config/site.ts` |
+| Privacy page | `src/pages/privacy.astro` |
 | Shared page metadata | `src/layouts/BaseLayout.astro` |
 | Colours, spacing, type, and responsive rules | `src/styles/global.css` |
 | Hidden Gaming page | `src/pages/gaming.astro` |
@@ -127,6 +129,16 @@ The degree report works similarly: its PDF and preview images live in `public/do
 The sitemap is maintained manually in `public/sitemap.xml`. Add or remove URLs whenever the public route list changes.
 
 Changing the domain requires updates to `astro.config.mjs`, `src/config/site.ts`, `public/CNAME`, `public/robots.txt`, `public/sitemap.xml`, and the canonical URLs in the legacy HTML redirects under `public/`.
+
+## Visit counter and stats
+
+The site uses [GoatCounter](https://www.goatcounter.com). The private dashboard is at `https://<code>.goatcounter.com`, where `<code>` is `goatcounterCode` in `src/config/site.ts`. Setting that to an empty string turns everything off.
+
+- Only pages on `gabrieldorosh.com` are counted, so local previews are not.
+- The footer number is the `visit` event, which counts one person once in about eight hours. It needs **Allow adding visitor counts on your website** switched on in GoatCounter's settings, stays hidden until there is a number to show, and can be up to four hours behind.
+- PDF, email and external link clicks appear on the dashboard as events such as `download-gabriel-dorosh-cv.pdf` and `link-github.com/gabrieldorosh`.
+- To leave out your own visits, use the button on `/privacy/` in each browser you use.
+- `public/goatcounter.v5.js` is GoatCounter's own script, unmodified (ISC licence).
 
 ## Deploying to GitHub Pages
 
