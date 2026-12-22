@@ -7,7 +7,7 @@ year: "2025–2026"
 type: "Portfolio website"
 role: "Designer and developer"
 featured: false
-order: 5
+order: 7
 draft: false
 accent: "#6675d9"
 technologies:

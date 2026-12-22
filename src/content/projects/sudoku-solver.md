@@ -7,7 +7,7 @@ year: "2024"
 type: "Interactive algorithm visualisation"
 role: "Sole developer"
 featured: false
-order: 4
+order: 9
 draft: false
 listed: false
 accent: "#b86fa6"
