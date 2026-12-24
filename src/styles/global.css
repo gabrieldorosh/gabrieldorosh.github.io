@@ -681,9 +681,9 @@ h3 {
 .home-hero__portrait figcaption {
   padding: 0.55rem 0 0.75rem;
   color: #20232b;
-  font-family: "Permanent Marker", "Marker Felt", cursive;
-  font-size: 1.75rem;
-  line-height: 1.1;
+  font-family: "Nanum Pen Script", "Bradley Hand", cursive;
+  font-size: 2.4rem;
+  line-height: 0.95;
   text-align: center;
   transform: rotate(-1.5deg);
 }
@@ -693,7 +693,7 @@ h3 {
 }
 
 .home-hero__portrait figcaption span + span {
-  font-size: 0.72em;
+  font-size: 0.8em;
 }
 
 .home-hero .button--primary {
@@ -1204,9 +1204,9 @@ h3 {
 .cv-polaroid figcaption {
   padding: 0.45rem 0 0.65rem;
   color: #20232b;
-  font-family: "Permanent Marker", "Marker Felt", cursive;
-  font-size: clamp(1.2rem, 2vw, 1.6rem);
-  line-height: 1.1;
+  font-family: "Nanum Pen Script", "Bradley Hand", cursive;
+  font-size: clamp(1.75rem, 2.7vw, 2.2rem);
+  line-height: 0.95;
   text-align: center;
 }
 
@@ -1215,7 +1215,7 @@ h3 {
 }
 
 .cv-polaroid figcaption span + span {
-  font-size: 0.72em;
+  font-size: 0.8em;
 }
 
 .cv-polaroid svg {
@@ -2165,7 +2165,9 @@ h3 {
   }
 
   .home-hero__actions .button {
-    flex: 1 1 9rem;
+    flex: 1 1 auto;
+    padding-inline: 0.8rem;
+    white-space: nowrap;
   }
 
   .project-showcase__pair .project-card {

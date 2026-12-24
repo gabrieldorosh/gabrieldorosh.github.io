@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
-import { ArrowRight } from "@lucide/astro";
+import { ArrowRight, FileText, LayoutGrid } from "@lucide/astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import SectionHeading from "../components/SectionHeading.astro";
@@ -68,8 +68,14 @@ const homePolaroids = [
         </p>
         <p class="home-hero__location">Based in Maidenhead, UK · Open to relocation</p>
         <div class="home-hero__actions">
-          <a class="button button--primary" href="/projects/">Explore my work</a>
-          <a class="button button--secondary" href="/cv/">View my CV</a>
+          <a class="button button--primary" href="/projects/">
+            <LayoutGrid aria-hidden="true" size={17} stroke-width={2} />
+            Explore my work
+          </a>
+          <a class="button button--secondary" href="/cv/">
+            <FileText aria-hidden="true" size={17} stroke-width={2} />
+            View my CV
+          </a>
         </div>
       </div>
 
