@@ -707,14 +707,13 @@ h3 {
 }
 
 .home-hero .button--secondary {
-  border-color: rgba(255, 255, 255, 0.72);
-  background: rgba(10, 20, 34, 0.28);
+  border-color: transparent;
+  background: rgba(255, 255, 255, 0.16) border-box;
   color: #fff;
 }
 
 .home-hero .button--secondary:hover {
-  border-color: #fff;
-  background: rgba(255, 255, 255, 0.13);
+  background-color: rgba(255, 255, 255, 0.26);
 }
 
 .home-work {
@@ -1134,14 +1133,13 @@ h3 {
 }
 
 .cv-hero .button--secondary {
-  border-color: rgba(255, 255, 255, 0.72);
-  background: rgba(10, 20, 34, 0.28);
+  border-color: transparent;
+  background: rgba(255, 255, 255, 0.16) border-box;
   color: #fff;
 }
 
 .cv-hero .button--secondary:hover {
-  border-color: #fff;
-  background: rgba(255, 255, 255, 0.13);
+  background-color: rgba(255, 255, 255, 0.26);
 }
 
 .cv-hero :focus-visible {
