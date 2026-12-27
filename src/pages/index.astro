@@ -148,3 +148,34 @@ const homePolaroids = [
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const polaroids = document.querySelector<HTMLElement>(".home-polaroids");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (polaroids && !reducedMotion && "IntersectionObserver" in window) {
+    const cards = [...polaroids.querySelectorAll<HTMLElement>(".travel-card")];
+
+    // Offsets ignore transforms, so they give each photo's final place in either layout.
+    cards.forEach((card) => {
+      const x = polaroids.clientWidth / 2 - (card.offsetLeft + card.offsetWidth / 2);
+      const y = polaroids.clientHeight / 2 - (card.offsetTop + card.offsetHeight / 2);
+      card.style.setProperty("--pile-x", `${x}px`);
+      card.style.setProperty("--pile-y", `${y}px`);
+    });
+    polaroids.classList.add("is-piled");
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        polaroids.classList.add("is-fanning");
+        polaroids.classList.remove("is-piled");
+        // Hovering a photo afterwards should feel as quick as it did before.
+        window.setTimeout(() => polaroids.classList.remove("is-fanning"), 1100);
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(polaroids);
+  }
+</script>

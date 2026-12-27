@@ -985,6 +985,33 @@ a > .lucide,
   right: 0;
 }
 
+/* The photos wait in a pile, then fan out to their places when they come into view. */
+.home-polaroids.is-fanning .travel-card {
+  transition-duration: 850ms, 420ms;
+  transition-timing-function: cubic-bezier(0.22, 1.25, 0.36, 1), ease;
+  transition-delay: calc(var(--card-index) * 70ms), 0ms;
+}
+
+.home-polaroids.is-piled .travel-card {
+  z-index: 1;
+  transform: translate(var(--pile-x, 0), var(--pile-y, 0)) rotate(var(--pile-rotation, 0deg));
+  transition: none;
+}
+
+.home-polaroids.is-piled .travel-card:nth-child(1) {
+  --pile-rotation: -7deg;
+}
+
+.home-polaroids.is-piled .travel-card:nth-child(2) {
+  --pile-rotation: 2.4deg;
+
+  z-index: 2;
+}
+
+.home-polaroids.is-piled .travel-card:nth-child(3) {
+  --pile-rotation: 8deg;
+}
+
 /* Work and shared page heroes */
 
 .page-hero {
