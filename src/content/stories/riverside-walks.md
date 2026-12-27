@@ -3,6 +3,7 @@ title: "Riverside walks at home"
 summary: "Walking my dog along the river and through the countryside."
 year: "2024"
 order: 2
+draft: true
 cover: ../../assets/travel/england.jpg
 coverAlt: "The church by the river near Marlow"
 coverPosition: "50% 62%"

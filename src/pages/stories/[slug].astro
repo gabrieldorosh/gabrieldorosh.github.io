@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, X } from "@lucide/astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProjectItem from "../../components/ProjectItem.astro";
 import StoryItem from "../../components/StoryItem.astro";
+import StoryMap from "../../components/StoryMap.astro";
 import StoryPhoto from "../../components/StoryPhoto.astro";
 import "../../styles/stories.css";
 
@@ -29,6 +30,9 @@ const social = await getImage({ src: data.cover, width: 1200, height: 630, fit: 
 const projects = (await getCollection("projects", ({ data }) => data.featured && data.listed && !data.draft))
   .sort((a, b) => a.data.order - b.data.order)
   .slice(0, 3 - others.length);
+const places = data.chapters.flatMap(({ id, title, coordinates, mapLabel, mapLabelSide }) =>
+  coordinates ? [{ id, title: mapLabel ?? title, coordinates, labelSide: mapLabelSide }] : [],
+);
 const paragraphs = (text: string) => text.trim().split(/\n\s*\n/);
 ---
 
@@ -53,14 +57,17 @@ const paragraphs = (text: string) => text.trim().split(/\n\s*\n/);
   <div class:list={["container", "story", { "story--single": data.chapters.length === 1 }]}>
     {
       data.chapters.length > 1 && (
-        <nav class="story-nav" aria-label="Places in this story">
-          {data.chapters.map(({ id, title, date }) => (
-            <a href={`#${id}`}>
-              {title}
-              <span>{date}</span>
-            </a>
-          ))}
-        </nav>
+        <div class="story-guide">
+          {places.length > 1 && <StoryMap places={places} />}
+          <nav class="story-nav" aria-label="Places in this story">
+            {data.chapters.map(({ id, title, date }) => (
+              <a href={`#${id}`}>
+                {title}
+                <span>{date}</span>
+              </a>
+            ))}
+          </nav>
+        </div>
       )
     }
 
@@ -125,6 +132,7 @@ const paragraphs = (text: string) => text.trim().split(/\n\s*\n/);
 
 <script>
   const links = [...document.querySelectorAll<HTMLAnchorElement>(".story-nav a")];
+  const pins = [...document.querySelectorAll<SVGAElement>(".story-map a")];
 
   if (links.length > 0) {
     const chapters = links.map((link) => document.querySelector<HTMLElement>(link.hash));
@@ -135,6 +143,7 @@ const paragraphs = (text: string) => text.trim().split(/\n\s*\n/);
         if (index === current) link.setAttribute("aria-current", "location");
         else link.removeAttribute("aria-current");
       });
+      pins.forEach((pin) => pin.classList.toggle("is-current", pin.href.baseVal === links[current].hash));
     };
     addEventListener("scroll", markCurrent, { passive: true });
     markCurrent();

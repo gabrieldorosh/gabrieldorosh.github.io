@@ -3,6 +3,7 @@ title: "The canals of Amsterdam"
 summary: "Really fun to explore. So many cyclists though, maybe too many."
 year: "2025"
 order: 3
+draft: true
 cover: ../../assets/travel/amsterdam.jpg
 coverAlt: "A canal in Amsterdam"
 banner: ../../assets/travel/amsterdam.jpg

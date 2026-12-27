@@ -268,6 +268,10 @@
     grid-column: span 6;
     align-self: start;
   }
+  .showcase[data-showing="project"] .item h3 {
+    font-size: 1.3rem;
+  }
+
   .showcase[data-showing="story"] .item {
     grid-column: span 4;
     align-self: start;
@@ -358,18 +362,67 @@
 }
 .story {
   display: grid;
-  grid-template-columns: 12rem minmax(0, 1fr);
+  grid-template-columns: 17rem minmax(0, 1fr);
   gap: clamp(2rem, 6vw, 6rem);
   padding-block: clamp(3.5rem, 7vw, 6.5rem);
 }
 .story--single {
   grid-template-columns: minmax(0, 1fr);
 }
-.story-nav {
+.story-guide {
   position: sticky;
-  top: calc(var(--header-height) + 2rem);
+  top: calc(var(--header-height) + 1.5rem);
   display: grid;
+  gap: 1.2rem;
   align-self: start;
+}
+
+.story-nav {
+  display: grid;
+}
+
+.story-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.story-map path {
+  fill: #d5dfea;
+}
+
+.story-map a {
+  text-decoration: none;
+}
+
+.story-map circle {
+  fill: var(--accent-deep);
+  stroke: var(--surface);
+  stroke-width: 5;
+  transition: r 260ms var(--ease-out);
+}
+
+.story-map .story-map__target {
+  fill: transparent;
+  stroke: none;
+}
+
+.story-map text {
+  fill: var(--muted);
+  font: 500 46px var(--font-body);
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 10px;
+}
+
+.story-map a:is(:hover, :focus-visible, .is-current) text {
+  fill: var(--ink);
+  font-weight: 700;
+}
+
+.story-map .is-current circle:not(.story-map__target) {
+  r: 22px;
 }
 .story-nav a {
   display: flex;
@@ -545,8 +598,15 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 2.4rem;
   }
-  .story-nav {
+  .story-guide {
     position: static;
+  }
+
+  .story-map {
+    max-width: 30rem;
+  }
+
+  .story-nav {
     display: flex;
     flex-wrap: wrap;
     gap: 0.2rem 1.3rem;

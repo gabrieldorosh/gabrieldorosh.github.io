@@ -1,0 +1,32 @@
+---
+import japan from "../data/japan-map.json";
+
+interface Props {
+  places: { id: string; title: string; coordinates: [number, number]; labelSide: "left" | "right" }[];
+}
+
+// Coastlines are from Natural Earth (public domain), in the same Mercator projection used here for the pins.
+const mercator = (latitude: number) =>
+  (Math.log(Math.tan(Math.PI / 4 + (latitude * Math.PI) / 360)) * 180) / Math.PI;
+const scale = japan.width / (japan.east - japan.west);
+const pins = Astro.props.places.map(({ coordinates: [latitude, longitude], ...place }) => ({
+  ...place,
+  x: (longitude - japan.west) * scale,
+  y: (mercator(japan.north) - mercator(latitude)) * scale,
+}));
+---
+
+<svg class="story-map" viewBox={`0 0 ${japan.width} ${japan.height}`} role="group" aria-label="Map of the places in this story">
+  <path d={japan.path}></path>
+  {
+    pins.map(({ id, title, x, y, labelSide }) => (
+      <a href={`#${id}`} data-place>
+        <circle class="story-map__target" cx={x} cy={y} r="46" />
+        <circle cx={x} cy={y} r="13" />
+        <text x={labelSide === "left" ? x - 28 : x + 28} y={y + 16} text-anchor={labelSide === "left" ? "end" : "start"}>
+          {title}
+        </text>
+      </a>
+    ))
+  }
+</svg>
