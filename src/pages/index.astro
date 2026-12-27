@@ -153,29 +153,53 @@ const homePolaroids = [
   const polaroids = document.querySelector<HTMLElement>(".home-polaroids");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (polaroids && !reducedMotion && "IntersectionObserver" in window) {
-    const cards = [...polaroids.querySelectorAll<HTMLElement>(".travel-card")];
-
-    // Offsets ignore transforms, so they give each photo's final place in either layout.
+  /** Desktop: the photos wait in a pile, then fan out together. */
+  const fanOut = (container: HTMLElement, cards: HTMLElement[]) => {
+    // Offsets ignore transforms, so they give each photo's final place.
     cards.forEach((card) => {
-      const x = polaroids.clientWidth / 2 - (card.offsetLeft + card.offsetWidth / 2);
-      const y = polaroids.clientHeight / 2 - (card.offsetTop + card.offsetHeight / 2);
+      const x = container.clientWidth / 2 - (card.offsetLeft + card.offsetWidth / 2);
+      const y = container.clientHeight / 2 - (card.offsetTop + card.offsetHeight / 2);
       card.style.setProperty("--pile-x", `${x}px`);
       card.style.setProperty("--pile-y", `${y}px`);
     });
-    polaroids.classList.add("is-piled");
+    container.classList.add("is-piled");
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
-        polaroids.classList.add("is-fanning");
-        polaroids.classList.remove("is-piled");
+        container.classList.add("is-fanning");
+        container.classList.remove("is-piled");
         // Hovering a photo afterwards should feel as quick as it did before.
-        window.setTimeout(() => polaroids.classList.remove("is-fanning"), 1100);
+        window.setTimeout(() => container.classList.remove("is-fanning"), 1100);
       },
       { threshold: 0.5 },
     );
-    observer.observe(polaroids);
+    observer.observe(container);
+  };
+
+  /** Phones: each photo is set down as it scrolls into view. */
+  const setDown = (container: HTMLElement, cards: HTMLElement[]) => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          observer.unobserve(entry.target);
+          entry.target.classList.remove("is-lifted");
+        });
+      },
+      { threshold: 0.3 },
+    );
+    cards.forEach((card) => {
+      card.classList.add("is-lifted");
+      observer.observe(card);
+    });
+    container.classList.add("is-dealt");
+  };
+
+  if (polaroids && !reducedMotion && "IntersectionObserver" in window) {
+    const cards = [...polaroids.querySelectorAll<HTMLElement>(".travel-card")];
+    const isPhone = window.matchMedia("(max-width: 560px)").matches;
+    (isPhone ? setDown : fanOut)(polaroids, cards);
   }
 </script>
