@@ -593,11 +593,11 @@
   .item--row .item__picture {
     aspect-ratio: 1;
   }
-  .item--row .project-art--text {
+  .item.item--row .item__picture .project-art--text {
     padding: 0.7rem;
   }
 
-  .item--row .project-art--text strong {
+  .item.item--row .item__picture .project-art--text strong {
     font-size: 1.12rem;
   }
 
