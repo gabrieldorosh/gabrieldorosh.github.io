@@ -1,0 +1,15 @@
+---
+import { getImage, Image, type ImageMetadata } from "astro:assets";
+
+interface Props {
+  photo: { image: ImageMetadata; alt: string; caption: string };
+  sizes: string;
+}
+
+const { photo, sizes } = Astro.props;
+const full = await getImage({ src: photo.image, width: Math.min(1800, photo.image.width) });
+---
+
+<button type="button" class="story-photo" data-full={full.src} data-caption={photo.caption} aria-label={`Enlarge photo: ${photo.caption}`}>
+  <Image src={photo.image} alt={photo.alt} widths={[480, 800, 1300]} sizes={sizes} />
+</button>

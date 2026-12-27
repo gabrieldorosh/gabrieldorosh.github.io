@@ -3,21 +3,30 @@ import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
 import { ArrowRight, FileText, LayoutGrid } from "@lucide/astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ProjectCard from "../components/ProjectCard.astro";
+import ProjectItem from "../components/ProjectItem.astro";
 import SectionHeading from "../components/SectionHeading.astro";
+import StoryItem from "../components/StoryItem.astro";
 import TravelCard from "../components/TravelCard.astro";
 import portrait from "../assets/about/portrait-lego.jpeg";
 import heroBackground from "../assets/hero/hero-background.jpg";
 import japanVan from "../assets/travel/japan_van.png";
 import austrianAlps from "../assets/travel/austrian-alps.jpg";
 import nara from "../assets/travel/nara.jpg";
+import japanView from "../assets/travel/japan_view.jpg";
+import "../styles/stories.css";
 
-const publishedProjects = (await getCollection("projects", ({ data }) => !data.draft && data.listed)).sort(
-  (a, b) => a.data.order - b.data.order,
-);
-const featuredProjects = publishedProjects.filter(({ data }) => data.featured).slice(0, 3);
-const leadProject = featuredProjects[0];
-const secondaryProjects = featuredProjects.slice(1);
+const projects = new Map((await getCollection("projects")).map((project) => [project.id, project]));
+const stories = new Map((await getCollection("stories", ({ data }) => !data.draft)).map((story) => [story.id, story]));
+
+// Projects and stories on Home, in reading order. `span` is out of 12 columns on wider screens.
+const showcase = [
+  { project: projects.get("predictive-analysis"), span: 8 },
+  { story: stories.get("riverside-walks"), span: 4, rotation: 2 },
+  { project: projects.get("router-provisioning-tool"), span: 6 },
+  { project: projects.get("maidenhead-central"), span: 6 },
+  { story: stories.get("canals-of-amsterdam"), span: 4, rotation: -2.2 },
+  { project: projects.get("nikos-nook"), span: 8 },
+];
 
 // Handwritten on the banner polaroid, one item per line.
 const portraitCaption = ["Legoland", "15 Oct 2023"];
@@ -80,7 +89,7 @@ const homePolaroids = [
       </div>
 
       <aside class="home-hero__profile" data-reveal style="--card-index: 1">
-        <figure class="home-hero__portrait">
+        <figure class="home-hero__portrait taped">
           <div class="home-hero__portrait-frame">
             <Image
               src={portrait}
@@ -99,28 +108,32 @@ const homePolaroids = [
   <section class="section home-work">
     <div class="container">
       <SectionHeading
-        title="A few of my favourite projects"
-        description="Featured here are my predictive analysis dissertation, a tool that sets up routers in batches, and a full-stack property-booking platform."
+        title="Projects and stories"
+        description="Things I've built, and places I've been along the way."
         href="/projects/"
         linkLabel={<>View all my projects <ArrowRight class="text-link__icon" aria-hidden="true" size={15} stroke-width={2} /></>}
       />
 
-      <div class="project-showcase">
-        {leadProject && <ProjectCard project={leadProject} layout="wide" eager />}
+      <div class="showcase-filter" role="group" aria-label="Choose what to show" hidden>
+        <button type="button" data-show="all" aria-pressed="true">All</button>
+        <button type="button" data-show="project" aria-pressed="false">Projects</button>
+        <button type="button" data-show="story" aria-pressed="false">Stories</button>
+      </div>
+
+      <div class="showcase" data-showing="all">
         {
-          secondaryProjects.length > 0 && (
-            <div class="project-showcase__pair">
-              {secondaryProjects.map((project, index) => (
-                <ProjectCard project={project} index={index + 1} />
-              ))}
-            </div>
-          )
+          showcase.map(({ project, story, span, rotation }) => (
+            <>
+              {project && <ProjectItem project={project} class={`span-${span}`} />}
+              {story && <StoryItem story={story} class={`span-${span}`} rotation={rotation} polaroid />}
+            </>
+          ))
         }
       </div>
     </div>
   </section>
 
-  <section class="section home-personal">
+  <section class="section home-personal photo-section" style={`--photo: url("${japanView.src}")`}>
     <div class="container home-personal__grid">
       <div class="home-personal__copy" data-reveal>
         <h2>Travelling, mountains, and more</h2>
@@ -135,7 +148,7 @@ const homePolaroids = [
       </div>
 
       <div
-        class="home-polaroids"
+        class="home-polaroids taped-group"
         role="group"
         aria-label="A small selection of travel photographs"
       >
@@ -150,6 +163,20 @@ const homePolaroids = [
 </BaseLayout>
 
 <script>
+  const filter = document.querySelector<HTMLElement>(".showcase-filter");
+  const showcase = document.querySelector<HTMLElement>(".showcase");
+
+  if (filter && showcase) {
+    const buttons = [...filter.querySelectorAll<HTMLButtonElement>("button")];
+    filter.hidden = false;
+    buttons.forEach((button) =>
+      button.addEventListener("click", () => {
+        showcase.dataset.showing = button.dataset.show;
+        buttons.forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+      }),
+    );
+  }
+
   const polaroids = document.querySelector<HTMLElement>(".home-polaroids");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

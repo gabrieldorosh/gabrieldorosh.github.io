@@ -47,6 +47,8 @@ Most changes only require editing one Astro or Markdown file.
 | Home-page travel cards | `src/pages/index.astro` and `src/assets/travel/` |
 | Handwriting on the banner polaroid | `portraitCaption` in `src/pages/index.astro` |
 | Handwriting on the CV polaroid | `polaroidCaption` in `src/pages/cv.astro` |
+| Which projects and stories appear on Home | `showcase` in `src/pages/index.astro` |
+| Travel stories: words, places, and photos | `src/content/stories/*.md` |
 | About-page biography and travel stories | `src/pages/about.astro` |
 | Work-page introduction | `src/pages/projects/index.astro` |
 | Project title, summary, technologies, links, and case-study copy | `src/content/projects/*.md` |
@@ -57,6 +59,7 @@ Most changes only require editing one Astro or Markdown file.
 | Privacy page | `src/pages/privacy.astro` |
 | Shared page metadata | `src/layouts/BaseLayout.astro` |
 | Colours, spacing, type, and responsive rules | `src/styles/global.css` |
+| Tape, photo backgrounds, project and story cards, and story pages | `src/styles/stories.css` |
 | Hidden Gaming page | `src/pages/gaming.astro` |
 | Predictive-analysis report page | `src/pages/projects/predictive-analysis/report.astro` |
 
@@ -69,11 +72,13 @@ Each case study is a Markdown file in `src/content/projects/`. The YAML block be
 Useful fields:
 
 - `title`, `shortTitle`, `summary`, and `seoDescription` control the visible and search-preview copy.
+- `cardText` is an optional shorter line for the cards on Home and Work. Without it they show `summary`.
 - `year`, `type`, `role`, and `technologies` describe the work.
 - `cover` sets the main image. The router and Zendesk wording, and the QR and Maidenhead Central pictures, on Home and Work are set in `src/components/ProjectArt.astro` instead.
 - `coverFit` can be `cover` or `contain`.
 - `order` controls the order on Work and in next-project links.
-- `featured: true` makes the project eligible for Home. Home shows the first three featured projects by `order`.
+- `featured: true` lets the project appear under a story. Home is set by `showcase` in `src/pages/index.astro`.
+- Work groups projects by `year`: the year they started if it ends in "Present", otherwise the year they finished.
 - `listed: false` keeps the direct URL working, removes the project from Home, Work, and next-project links, and adds `noindex`. Also remove its URL from `public/sitemap.xml`.
 - `draft: true` prevents the route from being built at all.
 - `liveUrl`, `repoUrl`, `documentUrl`, and `phoneScreens` are optional.
@@ -102,6 +107,19 @@ Some visual evidence is defined outside Markdown:
 7. Run `npm run build`.
 
 When deleting a project, also remove its filename from `projectFiles`. Check `astro.config.mjs` for redirects that would otherwise point to a missing page.
+
+## Editing a story
+
+Each story is a Markdown file in `src/content/stories/`, made of chapters. A chapter has a `title`, a `date`, `text` with a blank line between paragraphs, and as many `photos` as you like. Put photos in `src/assets/travel/`.
+
+- One photo sits beside the text as a taped polaroid.
+- Two or more photos fill rows below the text without being cropped.
+- `wide: true` gives a photo the full width.
+- `cover` is the picture on cards, and `banner` is the photo behind the title.
+
+`draft: true` keeps a story off the site and hides every link to it on Home and About.
+
+To add a story, copy an existing file, add its filename to `storyFiles` in `src/content.config.ts`, add it to `showcase` in `src/pages/index.astro`, and add its URL to `public/sitemap.xml`. Photos on About link to stories through `href` in `src/pages/about.astro`.
 
 ## Updating the CV
 

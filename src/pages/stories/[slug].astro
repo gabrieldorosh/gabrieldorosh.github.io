@@ -1,0 +1,186 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import { getImage } from "astro:assets";
+import { ChevronLeft, ChevronRight, X } from "@lucide/astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectItem from "../../components/ProjectItem.astro";
+import StoryItem from "../../components/StoryItem.astro";
+import StoryPhoto from "../../components/StoryPhoto.astro";
+import "../../styles/stories.css";
+
+export async function getStaticPaths() {
+  const stories = (await getCollection("stories", ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+  return stories.map((story) => ({
+    params: { slug: story.id },
+    props: { story, others: stories.filter(({ id }) => id !== story.id).slice(0, 2) },
+  }));
+}
+
+interface Props {
+  story: CollectionEntry<"stories">;
+  others: CollectionEntry<"stories">[];
+}
+
+const { story, others } = Astro.props;
+const { data } = story;
+const banner = await getImage({ src: data.banner, width: Math.min(2000, data.banner.width) });
+const social = await getImage({ src: data.cover, width: 1200, height: 630, fit: "cover", format: "jpg", quality: 82 });
+// Fill the row of three with projects when there are few other stories.
+const projects = (await getCollection("projects", ({ data }) => data.featured && data.listed && !data.draft))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3 - others.length);
+const paragraphs = (text: string) => text.trim().split(/\n\s*\n/);
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.summary}
+  socialImage={social.src}
+  socialImageAlt={data.coverAlt}
+  socialImageType="image/jpeg"
+>
+  <section
+    class="photo-section story-hero"
+    data-header-threshold
+    style={`--photo: url("${banner.src}"); --photo-position: ${data.bannerPosition}`}
+  >
+    <div class="container">
+      <h1>{data.title}</h1>
+      <p>{data.intro ?? data.summary}</p>
+    </div>
+  </section>
+
+  <div class:list={["container", "story", { "story--single": data.chapters.length === 1 }]}>
+    {
+      data.chapters.length > 1 && (
+        <nav class="story-nav" aria-label="Places in this story">
+          {data.chapters.map(({ id, title, date }) => (
+            <a href={`#${id}`}>
+              {title}
+              <span>{date}</span>
+            </a>
+          ))}
+        </nav>
+      )
+    }
+
+    <div class="story-chapters">
+      {
+        data.chapters.map(({ id, title, text, photos }, index) => {
+          const beside = photos.length === 1 && !photos[0].wide;
+          return (
+            <section class:list={["story-chapter", { "story-chapter--beside": beside }]} id={id}>
+              <div class="story-chapter__copy">
+                <h2>{title}</h2>
+                {paragraphs(text).map((paragraph) => (
+                  <p>{paragraph}</p>
+                ))}
+              </div>
+              {beside && (
+                <figure class="story-polaroid taped" style={`--rotation: ${index % 2 ? -1.8 : 1.8}deg`}>
+                  <StoryPhoto photo={photos[0]} sizes="(max-width: 760px) 80vw, 20rem" />
+                  <figcaption>{photos[0].caption}</figcaption>
+                </figure>
+              )}
+              {!beside && photos.length > 0 && (
+                <div class="story-gallery">
+                  {photos.map((photo) => (
+                    <figure
+                      class:list={{ "is-wide": photo.wide }}
+                      style={`--ratio: ${(photo.image.width / photo.image.height).toFixed(3)}`}
+                    >
+                      <StoryPhoto photo={photo} sizes={photo.wide ? "(max-width: 760px) 100vw, 70vw" : "(max-width: 760px) 92vw, 36vw"} />
+                      <figcaption>{photo.caption}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              )}
+            </section>
+          );
+        })
+      }
+    </div>
+  </div>
+
+  <section class="story-more">
+    <div class="container">
+      <h2>More stories and projects</h2>
+      <div class="item-grid">
+        {others.map((other) => <StoryItem story={other} />)}
+        {projects.map((project) => <ProjectItem project={project} />)}
+      </div>
+    </div>
+  </section>
+
+  <dialog class="photo-viewer" aria-label="Photo">
+    <figure>
+      <img alt="" />
+      <figcaption></figcaption>
+    </figure>
+    <button type="button" class="photo-viewer__close" data-step="0" aria-label="Close photo"><X aria-hidden="true" size={22} /></button>
+    <button type="button" class="photo-viewer__previous" data-step="-1" aria-label="Previous photo"><ChevronLeft aria-hidden="true" size={26} /></button>
+    <button type="button" class="photo-viewer__next" data-step="1" aria-label="Next photo"><ChevronRight aria-hidden="true" size={26} /></button>
+  </dialog>
+</BaseLayout>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>(".story-nav a")];
+
+  if (links.length > 0) {
+    const chapters = links.map((link) => document.querySelector<HTMLElement>(link.hash));
+    const markCurrent = () => {
+      const passed = chapters.filter((chapter) => chapter && chapter.getBoundingClientRect().top < innerHeight * 0.45);
+      const current = Math.max(passed.length - 1, 0);
+      links.forEach((link, index) => {
+        if (index === current) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    };
+    addEventListener("scroll", markCurrent, { passive: true });
+    markCurrent();
+  }
+
+  const viewer = document.querySelector<HTMLDialogElement>(".photo-viewer")!;
+  const viewerImage = viewer.querySelector("img")!;
+  const viewerCaption = viewer.querySelector("figcaption")!;
+  const photos = [...document.querySelectorAll<HTMLButtonElement>(".story-photo")];
+  let current = 0;
+
+  const showPhoto = (index: number) => {
+    current = (index + photos.length) % photos.length;
+    const photo = photos[current];
+    viewerImage.src = photo.dataset.full!;
+    viewerImage.alt = photo.querySelector("img")!.alt;
+    viewerCaption.textContent = photo.dataset.caption!;
+  };
+
+  viewer.classList.toggle("has-one", photos.length < 2);
+  photos.forEach((photo, index) =>
+    photo.addEventListener("click", () => {
+      showPhoto(index);
+      viewer.showModal();
+    }),
+  );
+  viewer.addEventListener("click", (event) => {
+    const button = (event.target as Element).closest<HTMLButtonElement>("button");
+    const step = Number(button?.dataset.step ?? 0);
+    if (step) showPhoto(current + step);
+    else if (event.target !== viewerImage) viewer.close();
+  });
+  viewer.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight") showPhoto(current + 1);
+    if (event.key === "ArrowLeft") showPhoto(current - 1);
+  });
+
+  // Swipe between photos on phones.
+  let startX = 0;
+  viewer.addEventListener("touchstart", (event) => (startX = event.touches[0].clientX), { passive: true });
+  viewer.addEventListener(
+    "touchend",
+    (event) => {
+      const distance = event.changedTouches[0].clientX - startX;
+      if (Math.abs(distance) > 50) showPhoto(current + (distance < 0 ? 1 : -1));
+    },
+    { passive: true },
+  );
+</script>
