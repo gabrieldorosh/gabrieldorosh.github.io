@@ -15,6 +15,20 @@ const stats = [
   { value: '51.5%', label: 'Headshot rate' },
 ];
 
+// Each digit becomes a reel that spins once through 0 to 9 and stops on its value.
+const rollCharacters = (value: string) => {
+  let index = 0;
+  return [...value].map((character) =>
+    /\d/.test(character)
+      ? {
+          character,
+          digits: Array.from({ length: 11 + Number(character) }, (_, step) => step % 10),
+          index: index++,
+        }
+      : { character, digits: null, index: 0 }
+  );
+};
+
 const clips = [
   {
     category: 'ACE Mid Rush',
@@ -120,11 +134,46 @@ const clips = [
         <ul class="stat-grid" aria-label="Counter-Strike statistics">
           {stats.map((stat) => (
             <li>
-              <strong>{stat.value}</strong>
+              <strong role="img" aria-label={stat.value}>
+                {rollCharacters(stat.value).map(({ character, digits, index }) =>
+                  digits ? (
+                    <span class="stat-digit" style={`--digit-index: ${index}`}>
+                      <span class="stat-digit__reel">
+                        {digits.map((digit) => <span>{digit}</span>)}
+                      </span>
+                    </span>
+                  ) : (
+                    <span>{character}</span>
+                  )
+                )}
+              </strong>
               <span>{stat.label}</span>
             </li>
           ))}
         </ul>
+        <script is:inline>
+          // Runs before the first paint, so the final numbers don't flash before they roll.
+          (() => {
+            const stats = document.querySelector(".stat-grid");
+            if (
+              !stats ||
+              !("IntersectionObserver" in window) ||
+              window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ) {
+              return;
+            }
+            stats.classList.add("is-waiting");
+            const observer = new IntersectionObserver(
+              ([entry]) => {
+                if (!entry.isIntersecting) return;
+                observer.disconnect();
+                stats.classList.replace("is-waiting", "is-rolling");
+              },
+              { threshold: 0.4 },
+            );
+            observer.observe(stats);
+          })();
+        </script>
       </div>
     </section>
 
@@ -499,6 +548,41 @@ const clips = [
     font-size: clamp(2rem, 4vw, 3.3rem);
     line-height: 1;
     letter-spacing: -0.03em;
+  }
+
+  .stat-grid strong {
+    display: flex;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-grid .stat-digit {
+    display: flex;
+    align-items: flex-end;
+    height: 1.3em;
+    margin-block: -0.15em;
+    padding-block: 0.15em;
+    overflow: hidden;
+    mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
+  }
+
+  .stat-digit__reel > span {
+    height: 1em;
+  }
+
+  .stat-grid.is-waiting .stat-digit__reel,
+  .stat-grid.is-rolling .stat-digit__reel {
+    animation: stat-roll 1.5s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--digit-index) * 80ms) backwards;
+  }
+
+  .stat-grid.is-waiting .stat-digit__reel {
+    animation-play-state: paused;
+  }
+
+  /* The reel rests on its last digit, so it starts one digit's height short of fully lowered. */
+  @keyframes stat-roll {
+    from {
+      transform: translateY(calc(100% - 1em));
+    }
   }
 
   .stat-grid li > span:last-child {
