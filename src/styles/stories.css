@@ -268,6 +268,10 @@
     grid-column: span 6;
     align-self: start;
   }
+  .showcase[data-showing="project"] .item h3 {
+    font-size: 1.3rem;
+  }
+
   .showcase[data-showing="story"] .item {
     grid-column: span 4;
     align-self: start;

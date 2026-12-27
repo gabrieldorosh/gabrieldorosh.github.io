@@ -18,6 +18,9 @@ import "../styles/stories.css";
 const projects = new Map((await getCollection("projects")).map((project) => [project.id, project]));
 const stories = new Map((await getCollection("stories", ({ data }) => !data.draft)).map((story) => [story.id, story]));
 
+// With every story in draft, Home shows projects only and hides the buttons.
+const hasStories = stories.size > 0;
+
 // Projects and stories on Home, in reading order. `span` is out of 12 columns on wider screens.
 const showcase = [
   { project: projects.get("predictive-analysis"), span: 8 },
@@ -108,19 +111,25 @@ const homePolaroids = [
   <section class="section home-work">
     <div class="container">
       <SectionHeading
-        title="Projects and stories"
-        description="Things I've built, and places I've been along the way."
+        title={hasStories ? "Projects and stories" : "A few of my favourite projects"}
+        description={
+          hasStories
+            ? "Things I've built, and places I've been along the way."
+            : "Featured here are my predictive analysis dissertation, a tool that sets up routers in batches, a full-stack property-booking platform, and a public Minecraft server."
+        }
         href="/projects/"
         linkLabel={<>View all my projects <ArrowRight class="text-link__icon" aria-hidden="true" size={15} stroke-width={2} /></>}
       />
 
-      <div class="showcase-filter" role="group" aria-label="Choose what to show" hidden>
-        <button type="button" data-show="all" aria-pressed="true">All</button>
-        <button type="button" data-show="project" aria-pressed="false">Projects</button>
-        <button type="button" data-show="story" aria-pressed="false">Stories</button>
-      </div>
+      {hasStories && (
+        <div class="showcase-filter" role="group" aria-label="Choose what to show" hidden>
+          <button type="button" data-show="all" aria-pressed="true">All</button>
+          <button type="button" data-show="project" aria-pressed="false">Projects</button>
+          <button type="button" data-show="story" aria-pressed="false">Stories</button>
+        </div>
+      )}
 
-      <div class="showcase" data-showing="all">
+      <div class="showcase" data-showing={hasStories ? "all" : "project"}>
         {
           showcase.map(({ project, story, span, rotation }) => (
             <>
