@@ -2266,22 +2266,54 @@ a > .lucide,
     padding-top: 1rem;
   }
 
+  /* A loose trail down the page. The second tucks under the first; the third stays clear so the deer shows. */
   .home-polaroids {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
+    display: flex;
+    flex-direction: column;
     min-height: 0;
   }
 
   .home-polaroids .travel-card {
-    position: static;
-    width: 100%;
+    position: relative;
+    width: min(64%, 17rem);
+  }
+
+  .home-polaroids .travel-card:nth-child(n) {
+    top: auto;
+    right: auto;
+    left: auto;
+  }
+
+  .home-polaroids .travel-card:nth-child(1) {
+    z-index: 3;
+  }
+
+  .home-polaroids .travel-card:nth-child(2) {
+    z-index: 2;
+    align-self: flex-end;
+    margin-top: -3rem;
   }
 
   .home-polaroids .travel-card:nth-child(3) {
-    grid-column: 1 / -1;
-    width: calc(50% - 0.5rem);
-    justify-self: center;
+    z-index: 1;
+    margin-top: 0.25rem;
+  }
+
+  /* Phones set each photo down as it scrolls into view, because a pile leaves a gap here. */
+  .home-polaroids .travel-card.is-lifted {
+    transform: translate(-1.5rem, 1.5rem) rotate(-9deg) scale(1.05);
+    opacity: 0;
+  }
+
+  .home-polaroids .travel-card.is-lifted:nth-child(2) {
+    transform: translate(1.5rem, 1.5rem) rotate(9deg) scale(1.05);
+  }
+
+  .home-polaroids.is-dealt .travel-card {
+    transition:
+      transform 700ms var(--ease-out),
+      box-shadow 420ms ease,
+      opacity 350ms ease;
   }
 
   .travel-grid {
