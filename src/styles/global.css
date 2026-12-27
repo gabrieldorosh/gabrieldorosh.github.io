@@ -178,10 +178,55 @@ a > svg,
   translate: 0 -0.065em;
 }
 
+/*
+ * Lucide icons have empty space inside their 24-unit box, and the amount varies by icon.
+ * Trim it at the sides so gaps and button padding are measured from the drawing itself.
+ */
+.lucide {
+  --icon-size: 15px;
+  --icon-space: 0;
+}
+
+.home-hero__actions .lucide {
+  --icon-size: 17px;
+}
+
+.site-footer__icon .lucide {
+  --icon-size: 18px;
+}
+
+.lucide-mail {
+  --icon-space: 1;
+}
+
+.lucide-external-link,
+.lucide-download,
+.lucide-layout-grid {
+  --icon-space: 2;
+}
+
+.lucide-file-text {
+  --icon-space: 3;
+}
+
+.lucide-arrow-left,
+.lucide-arrow-right {
+  --icon-space: 4;
+}
+
+.lucide-arrow-up-right {
+  --icon-space: 6;
+}
+
+a > .lucide,
+.site-footer__icon .lucide {
+  margin-inline: calc(var(--icon-size) * var(--icon-space) / -24);
+}
+
 .button,
 .text-link {
   display: inline-flex;
-  gap: 0.4rem;
+  gap: 0.5rem;
   align-items: center;
   justify-content: center;
   font-weight: 700;
@@ -359,7 +404,7 @@ a > svg,
 
 .site-header__socials a {
   display: inline-flex;
-  gap: 0.45rem;
+  gap: 0.5rem;
   align-items: center;
 }
 
