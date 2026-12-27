@@ -1,0 +1,36 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  story: CollectionEntry<"stories">;
+  /** A taped polaroid on wider screens. Phones always get the plain card. */
+  polaroid?: boolean;
+  rotation?: number;
+  class?: string;
+}
+
+const { story, polaroid = false, rotation = 0, class: className } = Astro.props;
+const { data, id } = story;
+---
+
+<article
+  class:list={["item", "item--card", { "item--polaroid": polaroid }, className]}
+  style={`--rotation: ${rotation}deg`}
+  data-kind="story"
+>
+  <div class="item__picture">
+    <Image
+      src={data.cover}
+      alt={data.coverAlt}
+      widths={[480, 800]}
+      sizes="(max-width: 760px) 92vw, 34vw"
+      style={`object-position: ${data.coverPosition}`}
+    />
+  </div>
+  <div class="item__copy">
+    <h3><a href={`/stories/${id}/`}>{data.title}</a></h3>
+    <p>{data.summary}</p>
+    <span>Story · {data.year}</span>
+  </div>
+</article>

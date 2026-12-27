@@ -1,0 +1,33 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ProjectArt from "./ProjectArt.astro";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  sizes?: string;
+  eager?: boolean;
+  /** A card on Home, or a row in the Work list. */
+  layout?: "card" | "row";
+  class?: string;
+}
+
+const {
+  project,
+  sizes = "(max-width: 760px) 92vw, 50vw",
+  eager = false,
+  layout = "card",
+  class: className,
+} = Astro.props;
+const { data, id } = project;
+---
+
+<article class:list={["item", `item--${layout}`, className]} data-kind="project">
+  <div class="item__picture">
+    <ProjectArt project={project} sizes={sizes} eager={eager} />
+  </div>
+  <div class="item__copy">
+    <h3><a href={`/projects/${id}/`}>{data.title}</a></h3>
+    <p>{data.cardText ?? data.summary}</p>
+    <span>{data.type} · {data.year}</span>
+  </div>
+</article>

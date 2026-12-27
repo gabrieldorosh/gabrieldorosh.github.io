@@ -2,6 +2,7 @@ import { promises as fs } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { defineCollection } from "astro:content";
+import type { Loader } from "astro/loaders";
 import { z } from "astro/zod";
 
 const require = createRequire(import.meta.url);
@@ -19,63 +20,72 @@ const projectFiles = [
   "nookcore.md",
 ] as const;
 
-const projects = defineCollection({
-  // Astro 7.1 currently has a Windows module-runner regression when the built-in
-  // glob loader evaluates picomatch. The explicit file list keeps Markdown
-  // authoring intact and is deterministic on both Windows and GitHub Actions.
-  loader: {
-    name: "explicit-project-markdown-loader",
-    async load({
-      config,
-      generateDigest,
-      logger,
-      parseData,
-      renderMarkdown,
-      store,
-      watcher,
-    }) {
-      store.clear();
+const storyFiles = [
+  "living-in-japan.md",
+  "riverside-walks.md",
+  "canals-of-amsterdam.md",
+] as const;
 
-      for (const fileName of projectFiles) {
-        const fileUrl = new URL(`./content/projects/${fileName}`, import.meta.url);
-        const absolutePath = fileURLToPath(fileUrl);
-        const relativePath = `src/content/projects/${fileName}`;
-        const source = await fs.readFile(fileUrl, "utf8");
-        const frontmatterMatch = source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+// Astro 7.1 currently has a Windows module-runner regression when the built-in
+// glob loader evaluates picomatch. The explicit file list keeps Markdown
+// authoring intact and is deterministic on both Windows and GitHub Actions.
+const markdownFiles = (folder: string, fileNames: readonly string[]): Loader => ({
+  name: `explicit-${folder}-markdown-loader`,
+  async load({
+    config,
+    generateDigest,
+    logger,
+    parseData,
+    renderMarkdown,
+    store,
+    watcher,
+  }) {
+    store.clear();
 
-        if (!frontmatterMatch) {
-          logger.error(`${relativePath} is missing valid YAML frontmatter.`);
-          continue;
-        }
+    for (const fileName of fileNames) {
+      const fileUrl = new URL(`./content/${folder}/${fileName}`, import.meta.url);
+      const absolutePath = fileURLToPath(fileUrl);
+      const relativePath = `src/content/${folder}/${fileName}`;
+      const source = await fs.readFile(fileUrl, "utf8");
+      const frontmatterMatch = source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
 
-        const [, rawFrontmatter, body] = frontmatterMatch;
-        const id = fileName.replace(/\.md$/, "");
-        const rawData = yaml.load(rawFrontmatter);
-        const data = await parseData({
-          id,
-          data: rawData,
-          filePath: absolutePath,
-        });
-        const rendered = await renderMarkdown(body, { fileURL: fileUrl });
-
-        store.set({
-          id,
-          data,
-          body,
-          rendered,
-          digest: generateDigest(source),
-          filePath: relativePath,
-          assetImports: rendered.metadata?.imagePaths,
-        });
-        watcher?.add(absolutePath);
+      if (!frontmatterMatch) {
+        logger.error(`${relativePath} is missing valid YAML frontmatter.`);
+        continue;
       }
-    },
+
+      const [, rawFrontmatter, body] = frontmatterMatch;
+      const id = fileName.replace(/\.md$/, "");
+      const rawData = yaml.load(rawFrontmatter);
+      const data = await parseData({
+        id,
+        data: rawData,
+        filePath: absolutePath,
+      });
+      const rendered = await renderMarkdown(body, { fileURL: fileUrl });
+
+      store.set({
+        id,
+        data,
+        body,
+        rendered,
+        digest: generateDigest(source),
+        filePath: relativePath,
+        assetImports: rendered.metadata?.imagePaths,
+      });
+      watcher?.add(absolutePath);
+    }
   },
+});
+
+const projects = defineCollection({
+  loader: markdownFiles("projects", projectFiles),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
       shortTitle: z.string(),
       summary: z.string(),
+      cardText: z.string().optional(),
       seoDescription: z.string().max(160).optional(),
       year: z.union([z.number().int(), z.string()]),
       type: z.string(),
@@ -106,4 +116,39 @@ const projects = defineCollection({
     }),
 });
 
-export const collections = { projects };
+const stories = defineCollection({
+  loader: markdownFiles("stories", storyFiles),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      summary: z.string(),
+      intro: z.string().optional(),
+      year: z.string(),
+      order: z.number().int(),
+      cover: image(),
+      coverAlt: z.string(),
+      coverPosition: z.string().default("50% 50%"),
+      banner: image(),
+      bannerPosition: z.string().default("50% 50%"),
+      chapters: z.array(
+        z.object({
+          id: z.string(),
+          title: z.string(),
+          date: z.string(),
+          text: z.string(),
+          photos: z
+            .array(
+              z.object({
+                image: image(),
+                alt: z.string(),
+                caption: z.string(),
+                wide: z.boolean().default(false),
+              }),
+            )
+            .default([]),
+        }),
+      ),
+    }),
+});
+
+export const collections = { projects, stories };

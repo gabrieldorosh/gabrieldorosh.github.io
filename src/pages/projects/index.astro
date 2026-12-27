@@ -1,11 +1,21 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import ProjectTiles from "../../components/ProjectTiles.astro";
+import ProjectItem from "../../components/ProjectItem.astro";
+import "../../styles/stories.css";
 
 const projects = (await getCollection("projects", ({ data }) => !data.draft && data.listed)).sort(
   (a, b) => a.data.order - b.data.order,
 );
+
+// Ongoing projects sit under the year they started, finished ones under the year they ended.
+const yearOf = (year: string | number) => {
+  const years = String(year).match(/\d{4}/g) ?? [];
+  return Number(/present/i.test(String(year)) ? years[0] : years.at(-1));
+};
+const years = [...new Set(projects.map(({ data }) => yearOf(data.year)))]
+  .sort((a, b) => b - a)
+  .map((year) => ({ year, projects: projects.filter(({ data }) => yearOf(data.year) === year) }));
 ---
 
 <BaseLayout
@@ -25,7 +35,18 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft && d
 
   <section class="work-index" aria-label="Project case studies">
     <div class="container">
-      <ProjectTiles projects={projects} />
+      {
+        years.map(({ year, projects }, index) => (
+          <section class="work-year" aria-labelledby={`year-${year}`}>
+            <h2 id={`year-${year}`}>{year}</h2>
+            <div class="work-year__projects">
+              {projects.map((project) => (
+                <ProjectItem project={project} layout="row" sizes="(max-width: 760px) 30vw, 20rem" eager={index === 0} />
+              ))}
+            </div>
+          </section>
+        ))
+      }
     </div>
   </section>
 </BaseLayout>
