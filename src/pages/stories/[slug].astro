@@ -33,7 +33,7 @@ const projects = (await getCollection("projects", ({ data }) => data.featured &&
 const places = data.chapters.flatMap(({ id, title, coordinates, mapLabel, mapLabelSide }) =>
   coordinates ? [{ id, title: mapLabel ?? title, coordinates, labelSide: mapLabelSide }] : [],
 );
-const paragraphs = (text: string) => text.trim().split(/\n\s*\n/);
+const paragraphs = (text: string) => text.trim().split(/\n\s*\n/).filter(Boolean);
 ---
 
 <BaseLayout
@@ -63,7 +63,7 @@ const paragraphs = (text: string) => text.trim().split(/\n\s*\n/);
             {data.chapters.map(({ id, title, date }) => (
               <a href={`#${id}`}>
                 {title}
-                <span>{date}</span>
+                {date && <span>{date}</span>}
               </a>
             ))}
           </nav>
