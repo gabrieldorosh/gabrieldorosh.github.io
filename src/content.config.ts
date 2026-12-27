@@ -135,8 +135,8 @@ const stories = defineCollection({
         z.object({
           id: z.string(),
           title: z.string(),
-          date: z.string(),
-          text: z.string(),
+          date: z.string().optional(),
+          text: z.string().default(""),
           // Latitude and longitude. Adds a pin to the map of Japan.
           coordinates: z.tuple([z.number(), z.number()]).optional(),
           mapLabel: z.string().optional(),
