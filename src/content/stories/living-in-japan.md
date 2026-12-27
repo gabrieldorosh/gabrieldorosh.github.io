@@ -4,6 +4,7 @@ summary: "A season teaching skiing, then the length of the country in a tiny kei
 intro: "A season teaching skiing in Rusutsu, then the length of the country in a tiny kei van. November 2022 to July 2023."
 year: "2022–2023"
 order: 1
+draft: true
 cover: ../../assets/travel/kyoto.jpg
 coverAlt: "A street in Kyoto"
 coverPosition: "50% 60%"

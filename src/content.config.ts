@@ -125,6 +125,7 @@ const stories = defineCollection({
       intro: z.string().optional(),
       year: z.string(),
       order: z.number().int(),
+      draft: z.boolean().default(false),
       cover: image(),
       coverAlt: z.string(),
       coverPosition: z.string().default("50% 50%"),

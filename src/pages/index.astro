@@ -16,17 +16,16 @@ import japanView from "../assets/travel/japan_view.jpg";
 import "../styles/stories.css";
 
 const projects = new Map((await getCollection("projects")).map((project) => [project.id, project]));
-const stories = new Map((await getCollection("stories")).map((story) => [story.id, story]));
+const stories = new Map((await getCollection("stories", ({ data }) => !data.draft)).map((story) => [story.id, story]));
 
 // Projects and stories on Home, in reading order. `span` is out of 12 columns on wider screens.
 const showcase = [
   { project: projects.get("predictive-analysis"), span: 8 },
-  { story: stories.get("living-in-japan"), span: 4, rotation: 2 },
+  { story: stories.get("riverside-walks"), span: 4, rotation: 2 },
   { project: projects.get("router-provisioning-tool"), span: 6 },
   { project: projects.get("maidenhead-central"), span: 6 },
-  { story: stories.get("riverside-walks"), span: 3, rotation: -2.2 },
-  { project: projects.get("nikos-nook"), span: 6 },
-  { story: stories.get("canals-of-amsterdam"), span: 3, rotation: 1.8 },
+  { story: stories.get("canals-of-amsterdam"), span: 4, rotation: -2.2 },
+  { project: projects.get("nikos-nook"), span: 8 },
 ];
 
 // Handwritten on the banner polaroid, one item per line.

@@ -9,7 +9,7 @@ import StoryPhoto from "../../components/StoryPhoto.astro";
 import "../../styles/stories.css";
 
 export async function getStaticPaths() {
-  const stories = (await getCollection("stories")).sort((a, b) => a.data.order - b.data.order);
+  const stories = (await getCollection("stories", ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
   return stories.map((story) => ({
     params: { slug: story.id },
     props: { story, others: stories.filter(({ id }) => id !== story.id).slice(0, 2) },
@@ -25,9 +25,10 @@ const { story, others } = Astro.props;
 const { data } = story;
 const banner = await getImage({ src: data.banner, width: Math.min(2000, data.banner.width) });
 const social = await getImage({ src: data.cover, width: 1200, height: 630, fit: "cover", format: "jpg", quality: 82 });
-const leadProject = (await getCollection("projects", ({ data }) => data.featured && data.listed && !data.draft)).sort(
-  (a, b) => a.data.order - b.data.order,
-)[0];
+// Fill the row of three with projects when there are few other stories.
+const projects = (await getCollection("projects", ({ data }) => data.featured && data.listed && !data.draft))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3 - others.length);
 const paragraphs = (text: string) => text.trim().split(/\n\s*\n/);
 ---
 
@@ -106,7 +107,7 @@ const paragraphs = (text: string) => text.trim().split(/\n\s*\n/);
       <h2>More stories and projects</h2>
       <div class="item-grid">
         {others.map((other) => <StoryItem story={other} />)}
-        {leadProject && <ProjectItem project={leadProject} />}
+        {projects.map((project) => <ProjectItem project={project} />)}
       </div>
     </div>
   </section>

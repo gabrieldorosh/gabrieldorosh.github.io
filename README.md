@@ -117,6 +117,8 @@ Each story is a Markdown file in `src/content/stories/`, made of chapters. A cha
 - `wide: true` gives a photo the full width.
 - `cover` is the picture on cards, and `banner` is the photo behind the title.
 
+`draft: true` keeps a story off the site and hides every link to it on Home and About.
+
 To add a story, copy an existing file, add its filename to `storyFiles` in `src/content.config.ts`, add it to `showcase` in `src/pages/index.astro`, and add its URL to `public/sitemap.xml`. Photos on About link to stories through `href` in `src/pages/about.astro`.
 
 ## Updating the CV
