@@ -14,6 +14,8 @@ chapters:
   - id: rusutsu
     title: Rusutsu
     date: "2022"
+    coordinates: [42.749, 140.904]
+    mapLabelSide: left
     text: |
       I spent a season in Japan as a ski instructor. I taught international guests at temperatures as low as -20°C, often in heavy snow.
 
@@ -30,6 +32,8 @@ chapters:
   - id: sapporo
     title: Sapporo
     date: "2023"
+    coordinates: [43.023, 141.322]
+    mapLabelSide: right
     text: |
       My girlfriend and I were visiting Sapporo for the weekend to commemorate the anniversary of our first year together. This bell is at the top of Mt. Moiwa.
     photos:
@@ -39,6 +43,9 @@ chapters:
   - id: kei-van
     title: The kei van
     date: "2023"
+    coordinates: [34.383, 133.383]
+    mapLabelSide: left
+    mapLabel: Tomonoura
     text: |
       After the season, my girlfriend and I travelled from Hokkaido to the bottom of Honshu and back in a tiny kei van. It's a good thing she's so short.
 
@@ -53,6 +60,8 @@ chapters:
   - id: kyoto
     title: Kyoto
     date: "2023"
+    coordinates: [35.012, 135.768]
+    mapLabelSide: left
     text: |
       Kyoto was one of the most beautiful cities we visited, there was a lot to see and do around here.
     photos:
@@ -63,6 +72,8 @@ chapters:
   - id: nara
     title: Nara
     date: "2023"
+    coordinates: [34.685, 135.843]
+    mapLabelSide: right
     text: |
       The deer in Nara Park were normally respectful and even bowed, but some of them could sense the weakness in my girlfriend and would chase and nip at her until she gave over her food.
     photos:
