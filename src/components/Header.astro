@@ -108,7 +108,7 @@ const socialLinks = [
     </div>
   </div>
 
-  <div class="mobile-nav" id="mobile-navigation" hidden>
+  <div class="mobile-nav" id="mobile-navigation">
     <nav aria-label="Mobile navigation">
       {
         primaryLinks.map((link, index) => (
@@ -151,7 +151,7 @@ const socialLinks = [
     if (!toggle || !mobileNavigation) return;
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Open menu");
-    mobileNavigation.hidden = true;
+    mobileNavigation.classList.remove("is-open");
     document.body.classList.remove("menu-open");
     if (restoreFocus) toggle.focus();
   };
@@ -161,7 +161,12 @@ const socialLinks = [
     const willOpen = toggle.getAttribute("aria-expanded") !== "true";
     toggle.setAttribute("aria-expanded", String(willOpen));
     toggle.setAttribute("aria-label", willOpen ? "Close menu" : "Open menu");
-    mobileNavigation.hidden = !willOpen;
+    if (willOpen) {
+      // The menu opens out of the button, wherever the button sits at this width.
+      const { left, width } = toggle.getBoundingClientRect();
+      mobileNavigation.style.setProperty("--menu-origin", `${left + width / 2}px`);
+    }
+    mobileNavigation.classList.toggle("is-open", willOpen);
     document.body.classList.toggle("menu-open", willOpen);
 
     if (willOpen) {
