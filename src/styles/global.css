@@ -2409,7 +2409,7 @@ a > .lucide,
 
   /* No transition at all, so the first link can take focus as soon as the menu opens. */
   .mobile-nav,
-  .mobile-nav a {
+  .mobile-nav * {
     transition: none !important;
   }
 
