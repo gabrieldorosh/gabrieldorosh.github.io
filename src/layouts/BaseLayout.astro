@@ -78,6 +78,46 @@ const socialImageUrl = new URL(socialImage, siteConfig.url);
     <script is:inline>
       document.documentElement.classList.add("has-js");
     </script>
+    <link rel="expect" href="#page-end" blocking="render" />
+    <script is:inline>
+      // Links a project's picture on Home or Work with the cover of its case study, so the browser
+      // can move one into the other. Must run in the head, before the new page first renders.
+      (() => {
+        const isProject = (path) => /^\/projects\/[^/]+\/$/.test(path);
+        const isList = (path) => path === "/" || path === "/projects/";
+
+        const findPicture = (here, there) => {
+          if (isProject(here)) return document.querySelector(".case-cover");
+          return document.querySelector(`.item a[href="${there}"]`)?.closest(".item")?.querySelector(".item__picture");
+        };
+
+        const connect = (transition, otherUrl) => {
+          if (!transition) return;
+          const here = location.pathname;
+          const there = otherUrl ? new URL(otherUrl).pathname : "";
+          if (!((isProject(here) && isList(there)) || (isList(here) && isProject(there)))) {
+            transition.skipTransition();
+            return;
+          }
+
+          const named = [
+            [findPicture(here, there), "project-picture"],
+            [document.querySelector(".site-header"), "site-header"],
+          ].filter(([element]) => element);
+          named.forEach(([element, name]) => {
+            element.style.viewTransitionName = name;
+            element.removeAttribute("data-reveal");
+          });
+          const clear = () => named.forEach(([element]) => (element.style.viewTransitionName = ""));
+          transition.finished.then(clear, clear);
+        };
+
+        addEventListener("pageswap", (event) => connect(event.viewTransition, event.activation?.entry?.url));
+        addEventListener("pagereveal", (event) =>
+          connect(event.viewTransition, window.navigation?.activation?.from?.url),
+        );
+      })();
+    </script>
   </head>
   <body class:list={{ "gaming-body": theme === "gaming" }}>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -87,6 +127,7 @@ const socialImageUrl = new URL(socialImage, siteConfig.url);
     </main>
     <Footer theme={theme} />
     <Analytics />
+    <span id="page-end" hidden></span>
 
     <script>
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

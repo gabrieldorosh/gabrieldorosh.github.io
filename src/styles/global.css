@@ -542,10 +542,26 @@ a > .lucide,
   padding: 2rem 1rem;
   border-top: 1px solid var(--line);
   background: var(--paper);
+  /* Closed, it is a point behind the menu button. Transitions let a second tap reverse it. */
+  visibility: hidden;
+  clip-path: circle(0 at var(--menu-origin, 100%) calc(var(--header-height) / -2));
+  transition:
+    clip-path 380ms var(--ease-out),
+    visibility 0s 380ms;
 }
 
-.mobile-nav[hidden] {
-  display: none;
+.mobile-nav.is-open {
+  visibility: visible;
+  clip-path: circle(155% at var(--menu-origin, 100%) calc(var(--header-height) / -2));
+  transition:
+    clip-path 600ms var(--ease-out),
+    visibility 0s;
+}
+
+@media (min-width: 761px) {
+  .mobile-nav {
+    display: none;
+  }
 }
 
 .mobile-nav nav {
@@ -564,6 +580,20 @@ a > .lucide,
   font-size: clamp(1.65rem, 8vw, 2.6rem);
   font-weight: 650;
   text-decoration: none;
+  opacity: 0;
+  transform: translateY(-0.9rem);
+  transition:
+    opacity 150ms ease,
+    transform 200ms ease;
+}
+
+.mobile-nav.is-open a {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 350ms ease,
+    transform 500ms var(--ease-out);
+  transition-delay: calc(90ms + var(--menu-index) * 45ms);
 }
 
 .site-header--gaming {
@@ -722,6 +752,30 @@ a > .lucide,
   overflow: hidden;
   aspect-ratio: 1 / 1.08;
   background: var(--paper-deep);
+}
+
+/* Set by the pointer on Home. The photo leans as the mouse moves, with a little shine. */
+.home-hero__portrait.is-tiltable {
+  transform: perspective(62rem) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) rotate(2.2deg);
+  transition: transform 500ms var(--ease-out);
+}
+
+.is-tiltable .home-hero__portrait-frame {
+  position: relative;
+}
+
+.is-tiltable .home-hero__portrait-frame::after {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--shine-x, 50%) var(--shine-y, 50%),
+    rgba(255, 255, 255, 0.3),
+    transparent 55%
+  );
+  content: "";
+  opacity: var(--shine, 0);
+  pointer-events: none;
+  transition: opacity 400ms ease;
 }
 
 .home-hero__portrait-frame img {
@@ -2318,6 +2372,27 @@ a > .lucide,
   }
 }
 
+/* Opening a project moves its picture into the case study. BaseLayout names the picture. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+::view-transition-group(project-picture) {
+  overflow: clip;
+  border-radius: 0.45rem;
+  animation-duration: 550ms;
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-old(project-picture),
+::view-transition-new(project-picture) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -2330,6 +2405,12 @@ a > .lucide,
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+
+  /* No transition at all, so the first link can take focus as soon as the menu opens. */
+  .mobile-nav,
+  .mobile-nav a {
+    transition: none !important;
   }
 
   .reveal-ready [data-reveal] {
