@@ -2075,12 +2075,14 @@ a > .lucide,
     font-size: min(12.7vw, 4.85rem);
   }
 
-  .home-hero__profile {
-    justify-self: center;
+  /* The polaroid needs more room than a phone has. The mountains fill the space instead. */
+  .home-hero {
+    align-items: start;
+    min-height: min(724px, calc(100svh - 3.5rem));
   }
 
-  .home-hero__portrait {
-    width: 17rem;
+  .home-hero__profile {
+    display: none;
   }
 
   .page-hero {
