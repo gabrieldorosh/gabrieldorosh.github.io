@@ -1,5 +1,5 @@
 ---
-import { getCollection, type CollectionEntry } from "astro:content";
+import type { CollectionEntry } from "astro:content";
 import { getImage } from "astro:assets";
 import { ChevronLeft, ChevronRight, X } from "@lucide/astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -7,10 +7,11 @@ import ProjectItem from "../../components/ProjectItem.astro";
 import StoryItem from "../../components/StoryItem.astro";
 import StoryMap from "../../components/StoryMap.astro";
 import StoryPhoto from "../../components/StoryPhoto.astro";
+import { getListedProjects, getLiveStories } from "../../utils/content";
 import "../../styles/stories.css";
 
 export async function getStaticPaths() {
-  const stories = (await getCollection("stories", ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+  const stories = await getLiveStories();
   return stories.map((story) => ({
     params: { slug: story.id },
     props: { story, others: stories.filter(({ id }) => id !== story.id).slice(0, 2) },
@@ -27,8 +28,8 @@ const { data } = story;
 const banner = await getImage({ src: data.banner, width: Math.min(2000, data.banner.width) });
 const social = await getImage({ src: data.cover, width: 1200, height: 630, fit: "cover", format: "jpg", quality: 82 });
 // Fill the row of three with projects when there are few other stories.
-const projects = (await getCollection("projects", ({ data }) => data.featured && data.listed && !data.draft))
-  .sort((a, b) => a.data.order - b.data.order)
+const projects = (await getListedProjects())
+  .filter(({ data }) => data.featured)
   .slice(0, 3 - others.length);
 const places = data.chapters.flatMap(({ id, title, coordinates, mapLabel, mapLabelSide }) =>
   coordinates ? [{ id, title: mapLabel ?? title, coordinates, labelSide: mapLabelSide }] : [],

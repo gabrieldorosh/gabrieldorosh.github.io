@@ -14,11 +14,12 @@ import japanVan from "../assets/travel/japan_van.png";
 import austrianAlps from "../assets/travel/austrian-alps.jpg";
 import nara from "../assets/travel/nara.jpg";
 import japanView from "../assets/travel/japan_view.jpg";
+import { getLiveStories } from "../utils/content";
 import { personSchema, websiteSchema } from "../utils/structured-data";
 import "../styles/stories.css";
 
 const projects = new Map((await getCollection("projects")).map((project) => [project.id, project]));
-const stories = new Map((await getCollection("stories", ({ data }) => !data.draft)).map((story) => [story.id, story]));
+const stories = new Map((await getLiveStories()).map((story) => [story.id, story]));
 
 // With every story in draft, Home shows projects only and hides the buttons.
 const hasStories = stories.size > 0;

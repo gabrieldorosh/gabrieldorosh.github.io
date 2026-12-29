@@ -12,9 +12,6 @@
   --line-strong: rgba(24, 24, 32, 0.24);
   --accent: #2b6cb0;
   --accent-deep: #1f5590;
-  --accent-soft: #e4eef8;
-  --orange: #dd7648;
-  --green: #2f8064;
   --shadow-sm: 0 12px 30px rgba(35, 34, 48, 0.08);
   --shadow-md: 0 24px 65px rgba(35, 34, 48, 0.13);
   --container: 1180px;
@@ -34,7 +31,6 @@ html.theme-gaming {
   --line-strong: rgba(255, 255, 255, 0.24);
   --accent: #ff6a2b;
   --accent-deep: #ff9b40;
-  --accent-soft: rgba(255, 106, 43, 0.12);
 }
 
 *,
@@ -168,10 +164,6 @@ h3 {
   padding-block: clamp(4.5rem, 8vw, 7.25rem);
 }
 
-.section--tight {
-  padding-block: clamp(3.5rem, 6vw, 5.75rem);
-}
-
 /* Archivo's capitals sit slightly above the middle of the line, so lift icons to match. */
 a > svg,
 .site-footer__icon svg {
@@ -278,12 +270,6 @@ a > .lucide,
 .button--secondary:hover {
   border-color: var(--ink);
   background: var(--surface);
-}
-
-.button.is-disabled {
-  cursor: not-allowed;
-  opacity: 0.45;
-  pointer-events: none;
 }
 
 .text-link {
@@ -641,24 +627,6 @@ a > .lucide,
   margin-top: 0.8rem;
 }
 
-.section-heading--center {
-  display: block;
-  max-width: 760px;
-  margin-right: auto;
-  margin-left: auto;
-  text-align: center;
-}
-
-.section-heading--center .section-heading__copy {
-  margin-inline: auto;
-}
-
-.section-heading--center h2,
-.section-heading--center .section-heading__copy > p:last-child {
-  margin-right: auto;
-  margin-left: auto;
-}
-
 /* Home */
 
 .home-hero {
@@ -798,23 +766,23 @@ a > .lucide,
   font-size: 0.8em;
 }
 
-.home-hero .button--primary {
+:is(.home-hero, .cv-hero) .button--primary {
   background: #fff;
   box-shadow: none;
   color: #181820;
 }
 
-.home-hero .button--primary:hover {
+:is(.home-hero, .cv-hero) .button--primary:hover {
   background: #e4eef8;
 }
 
-.home-hero .button--secondary {
+:is(.home-hero, .cv-hero) .button--secondary {
   border-color: transparent;
   background: rgba(255, 255, 255, 0.16) border-box;
   color: #fff;
 }
 
-.home-hero .button--secondary:hover {
+:is(.home-hero, .cv-hero) .button--secondary:hover {
   background-color: rgba(255, 255, 255, 0.26);
 }
 
@@ -1167,26 +1135,6 @@ a > .lucide,
 .cv-hero__copy > p {
   max-width: 46ch;
   margin-bottom: 0.9rem;
-}
-
-.cv-hero .button--primary {
-  background: #fff;
-  box-shadow: none;
-  color: #181820;
-}
-
-.cv-hero .button--primary:hover {
-  background: #e4eef8;
-}
-
-.cv-hero .button--secondary {
-  border-color: transparent;
-  background: rgba(255, 255, 255, 0.16) border-box;
-  color: #fff;
-}
-
-.cv-hero .button--secondary:hover {
-  background-color: rgba(255, 255, 255, 0.26);
 }
 
 .cv-hero :focus-visible {
@@ -1568,30 +1516,6 @@ a > .lucide,
   font-weight: 700;
 }
 
-.phone-gallery-section {
-  overflow: hidden;
-  padding-block: clamp(4.5rem, 8vw, 7rem);
-  border-top: 1px solid var(--line);
-}
-
-.phone-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.5rem, 4vw, 3.5rem);
-  align-items: start;
-  max-width: 860px;
-  margin-inline: auto;
-}
-
-.phone-figure {
-  min-width: 0;
-  margin: 0;
-}
-
-.phone-figure:nth-child(2) {
-  margin-top: 2.5rem;
-}
-
 .iphone {
   position: relative;
   width: min(100%, 15.5rem);
@@ -1653,85 +1577,6 @@ a > .lucide,
   border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #243c6f, #080912 65%);
   content: "";
-}
-
-.iphone__action,
-.iphone__volume {
-  position: absolute;
-  left: -0.3rem;
-  width: 0.15rem;
-  border-radius: 0.15rem 0 0 0.15rem;
-  background: #3e3e42;
-}
-
-.iphone__action {
-  top: 5rem;
-  height: 1.1rem;
-}
-
-.iphone__volume {
-  height: 1.8rem;
-}
-
-.iphone__volume--up {
-  top: 7rem;
-}
-
-.iphone__volume--down {
-  top: 9.3rem;
-}
-
-.iphone__placeholder {
-  display: flex;
-  height: 100%;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 2rem 1rem;
-  background:
-    radial-gradient(circle at 50% 25%, color-mix(in srgb, var(--phone-accent) 32%, transparent), transparent 36%),
-    linear-gradient(155deg, #f7f8fc, color-mix(in srgb, var(--phone-accent) 14%, #fff));
-  color: #1c1c27;
-}
-
-.iphone__placeholder > span {
-  position: absolute;
-  top: 4rem;
-  left: 50%;
-  transform: translateX(-50%);
-  color: color-mix(in srgb, var(--phone-accent) 52%, #fff);
-  font-family: var(--font-display);
-  font-size: 4rem;
-  font-weight: 800;
-}
-
-.iphone__placeholder strong {
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  line-height: 1.2;
-}
-
-.iphone__placeholder small {
-  margin-top: 0.2rem;
-  color: #777986;
-  font-size: 0.7rem;
-}
-
-.phone-figure figcaption {
-  display: grid;
-  gap: 0.15rem;
-  margin-top: 1.1rem;
-  text-align: center;
-}
-
-.phone-figure figcaption strong {
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-size: 0.9rem;
-}
-
-.phone-figure figcaption span {
-  color: var(--muted);
-  font-size: 0.72rem;
 }
 
 .next-project {
@@ -2138,27 +1983,6 @@ a > .lucide,
 
   .case-body__aside .tag-list {
     display: flex;
-  }
-
-  .phone-grid {
-    display: flex;
-    width: calc(100% + 1rem);
-    max-width: none;
-    margin-right: -1rem;
-    padding: 0.5rem 1rem 2rem 0;
-    overflow-x: auto;
-    scroll-padding-inline: 1rem;
-    scroll-snap-type: x mandatory;
-  }
-
-  .phone-figure {
-    width: min(75vw, 17rem);
-    flex: 0 0 min(75vw, 17rem);
-    scroll-snap-align: start;
-  }
-
-  .phone-figure:nth-child(2) {
-    margin-top: 0;
   }
 
   .site-footer__groups {

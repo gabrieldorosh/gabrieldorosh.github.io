@@ -1,5 +1,4 @@
 ---
-import { getCollection } from "astro:content";
 import { Image, getImage } from "astro:assets";
 import Backdrop from "../components/Backdrop.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -17,11 +16,12 @@ import amsterdam from "../assets/travel/amsterdam.jpg";
 import sapporo from "../assets/travel/sapporo.jpg";
 import dorms from "../assets/travel/dorms.jpg";
 import nara from "../assets/travel/nara.jpg";
+import { getLiveStories } from "../utils/content";
 import { breadcrumbSchema, pageSchema, person, personSchema, websiteSchema } from "../utils/structured-data";
 import "../styles/stories.css";
 
 // Links to a draft story stay hidden until it is ready.
-const liveStories = new Set((await getCollection("stories", ({ data }) => !data.draft)).map(({ id }) => id));
+const liveStories = new Set((await getLiveStories()).map(({ id }) => id));
 const storyLink = (story: string, chapter?: string) =>
   liveStories.has(story) ? `/stories/${story}/${chapter ? `#${chapter}` : ""}` : undefined;
 const japanStory = storyLink("living-in-japan");

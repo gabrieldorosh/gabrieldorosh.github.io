@@ -21,6 +21,5 @@ export const siteConfig = {
   },
   cv: {
     path: "/downloads/gabriel-dorosh-cv.pdf",
-    available: true,
   },
 } as const;

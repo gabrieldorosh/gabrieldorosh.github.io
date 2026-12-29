@@ -23,7 +23,24 @@ cover: ../../assets/projects/portfolio-home-desktop.png
 coverFit: cover
 liveUrl: https://gabrieldorosh.com/
 repoUrl: https://github.com/gabrieldorosh/gabrieldorosh.github.io
-phoneScreens: []
+gallery:
+  title: "Before the redesign"
+  description: "Full-page reference captures of the previous home and projects pages on desktop and mobile."
+  shots:
+    - label: Original home
+      caption: "Hero, biography, travel gallery and personal links before the redesign."
+      image: ../../assets/projects/portfolio-original-home-desktop.png
+      alt: "Full-page desktop capture of Gabriel Dorosh's original portfolio home page"
+      phone:
+        image: ../../assets/projects/portfolio-original-home-mobile.png
+        alt: "Full-page mobile capture of Gabriel Dorosh's original portfolio home page"
+    - label: Original projects
+      caption: "Featured project and card grid before the detailed case studies were added."
+      image: ../../assets/projects/portfolio-original-projects-desktop.png
+      alt: "Full-page desktop capture of Gabriel Dorosh's original projects page"
+      phone:
+        image: ../../assets/projects/portfolio-original-projects-mobile.png
+        alt: "Full-page mobile capture of Gabriel Dorosh's original projects page"
 ---
 
 ## Brief

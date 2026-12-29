@@ -22,7 +22,6 @@ technologies:
 cover: ../../assets/projects/nikos-nook-christmas.png
 coverFit: cover
 repoUrl: https://github.com/gabrieldorosh/NookCore
-phoneScreens: []
 ---
 
 ## Context

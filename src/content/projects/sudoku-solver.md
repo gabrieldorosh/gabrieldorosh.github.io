@@ -17,7 +17,7 @@ technologies:
   - TypeScript
   - Tailwind CSS
 repoUrl: https://github.com/gabrieldorosh/sudoku_solver
-phoneScreens: []
+coverAlt: "A Sudoku board part-way through being solved, with the given numbers in black and the placed numbers in pink."
 ---
 
 ## Goal

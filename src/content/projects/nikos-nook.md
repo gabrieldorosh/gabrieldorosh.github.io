@@ -24,7 +24,22 @@ cover: ../../assets/projects/nikos-nook-spawn-shops.png
 coverFit: cover
 liveUrl: https://map.nikosnook.net/
 liveLabel: Explore interactive map
-phoneScreens: []
+gallery:
+  title: "Inside Niko's Nook"
+  description: "A selection of in-game places and community moments from the server."
+  shots:
+    - label: Landscape
+      caption: "Lakes, forests, snowy terrain, and beacon markers across the live world."
+      image: ../../assets/projects/nikos-nook-landscape.png
+      alt: "Wide in-game landscape on the Niko's Nook Minecraft server"
+    - label: Community gathering
+      caption: "Six community members posing together beneath a cherry tree."
+      image: ../../assets/projects/nikos-nook-community.png
+      alt: "Players gathered together on the Niko's Nook Minecraft server"
+    - label: Seasonal gathering
+      caption: "Christmas on the Nook."
+      image: ../../assets/projects/nikos-nook-christmas.png
+      alt: "Players gathered in a festive area on the Niko's Nook Minecraft server"
 ---
 
 ## Project

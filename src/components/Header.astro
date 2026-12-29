@@ -77,8 +77,6 @@ const socialLinks = [
       aria-label="Gabriel Dorosh, home"
       aria-hidden={currentPath === "/" ? "true" : "false"}
       tabindex={currentPath === "/" ? "-1" : undefined}
-      data-header-name
-      data-secret-trigger
     >
       Gabriel Dorosh
     </a>
@@ -140,74 +138,49 @@ const socialLinks = [
 </header>
 
 <script>
-  const header = document.querySelector<HTMLElement>(".site-header");
-  const headerName = header?.querySelector<HTMLAnchorElement>("[data-header-name]");
-  const toggle = header?.querySelector<HTMLButtonElement>(".menu-toggle");
-  const mobileNavigation = header?.querySelector<HTMLElement>(".mobile-nav");
+  const header = document.querySelector<HTMLElement>(".site-header")!;
+  const headerName = header.querySelector<HTMLAnchorElement>(".site-header__name")!;
+  const toggle = header.querySelector<HTMLButtonElement>(".menu-toggle")!;
+  const menu = header.querySelector<HTMLElement>(".mobile-nav")!;
+  const menuLinks = [...menu.querySelectorAll("a")];
   const headerThreshold = document.querySelector<HTMLElement>("[data-header-threshold]");
-  const mobileHeader = window.matchMedia("(max-width: 760px)");
+  const phone = window.matchMedia("(max-width: 760px)");
 
-  const closeMenu = (restoreFocus = false) => {
-    if (!toggle || !mobileNavigation) return;
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-label", "Open menu");
-    mobileNavigation.classList.remove("is-open");
-    document.body.classList.remove("menu-open");
-    if (restoreFocus) toggle.focus();
+  const isMenuOpen = () => toggle.getAttribute("aria-expanded") === "true";
+  const setMenu = (open: boolean) => {
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    menu.classList.toggle("is-open", open);
+    document.body.classList.toggle("menu-open", open);
   };
 
-  toggle?.addEventListener("click", () => {
-    if (!mobileNavigation) return;
-    const willOpen = toggle.getAttribute("aria-expanded") !== "true";
-    toggle.setAttribute("aria-expanded", String(willOpen));
-    toggle.setAttribute("aria-label", willOpen ? "Close menu" : "Open menu");
-    if (willOpen) {
-      // The menu opens out of the button, wherever the button sits at this width.
-      const { left, width } = toggle.getBoundingClientRect();
-      mobileNavigation.style.setProperty("--menu-origin", `${left + width / 2}px`);
+  toggle.addEventListener("click", () => {
+    if (isMenuOpen()) {
+      setMenu(false);
+      return;
     }
-    mobileNavigation.classList.toggle("is-open", willOpen);
-    document.body.classList.toggle("menu-open", willOpen);
-
-    if (willOpen) {
-      mobileNavigation.querySelector<HTMLAnchorElement>("a")?.focus();
-    }
+    // The menu opens out of the button, wherever the button sits at this width.
+    const { left, width } = toggle.getBoundingClientRect();
+    menu.style.setProperty("--menu-origin", `${left + width / 2}px`);
+    setMenu(true);
+    menuLinks[0].focus();
   });
 
-  mobileNavigation?.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => closeMenu());
-  });
+  menuLinks.forEach((link) => link.addEventListener("click", () => setMenu(false)));
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && toggle?.getAttribute("aria-expanded") === "true") {
-      closeMenu(true);
-      return;
-    }
+    if (!isMenuOpen()) return;
 
-    if (
-      event.key !== "Tab" ||
-      toggle?.getAttribute("aria-expanded") !== "true" ||
-      !mobileNavigation
-    ) {
-      return;
-    }
-
-    const focusable = [
-      toggle,
-      ...mobileNavigation.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
-      ),
-    ].filter((element): element is HTMLElement => Boolean(element));
-
-    const firstFocusable = focusable[0];
-    const lastFocusable = focusable[focusable.length - 1];
-
-    if (event.shiftKey && document.activeElement === firstFocusable) {
+    if (event.key === "Escape") {
+      setMenu(false);
+      toggle.focus();
+    } else if (event.key === "Tab") {
+      // Keep the focus going round the button and the links.
+      const lastLink = menuLinks[menuLinks.length - 1];
+      const [end, start] = event.shiftKey ? [toggle, lastLink] : [lastLink, toggle];
+      if (document.activeElement !== end) return;
       event.preventDefault();
-      lastFocusable?.focus();
-    } else if (!event.shiftKey && document.activeElement === lastFocusable) {
-      event.preventDefault();
-      firstFocusable?.focus();
+      start.focus();
     }
   });
 
@@ -215,45 +188,34 @@ const socialLinks = [
 
   const updateNameVisibility = () => {
     nameFrame = undefined;
-    if (!header) return;
-
     const isVisible =
-      mobileHeader.matches ||
+      phone.matches ||
       !headerThreshold ||
       headerThreshold.getBoundingClientRect().bottom <= header.getBoundingClientRect().bottom;
 
     header.classList.toggle("is-name-visible", isVisible);
-    headerName?.setAttribute("aria-hidden", String(!isVisible));
-
-    if (isVisible) {
-      headerName?.removeAttribute("tabindex");
-    } else {
-      headerName?.setAttribute("tabindex", "-1");
-    }
+    headerName.setAttribute("aria-hidden", String(!isVisible));
+    if (isVisible) headerName.removeAttribute("tabindex");
+    else headerName.setAttribute("tabindex", "-1");
   };
 
   const queueNameVisibilityUpdate = () => {
-    if (nameFrame !== undefined) return;
-    nameFrame = window.requestAnimationFrame(updateNameVisibility);
+    nameFrame ??= window.requestAnimationFrame(updateNameVisibility);
   };
 
   queueNameVisibilityUpdate();
   window.addEventListener("scroll", queueNameVisibilityUpdate, { passive: true });
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 760) closeMenu();
+    if (!phone.matches) setMenu(false);
     queueNameVisibilityUpdate();
   });
 
-  const secretTrigger = header?.querySelector<HTMLElement>("[data-secret-trigger]");
+  // Holding the name on a phone opens the hidden Gaming page.
   let secretTimer: number | undefined;
+  const cancelSecret = () => window.clearTimeout(secretTimer);
 
-  const cancelSecret = () => {
-    if (secretTimer !== undefined) window.clearTimeout(secretTimer);
-    secretTimer = undefined;
-  };
-
-  secretTrigger?.addEventListener("pointerdown", (event) => {
-    if (event.pointerType === "mouse" || !window.matchMedia("(max-width: 760px)").matches) return;
+  headerName.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "mouse" || !phone.matches) return;
     cancelSecret();
     secretTimer = window.setTimeout(() => {
       window.location.href = "/gaming/";
@@ -261,10 +223,10 @@ const socialLinks = [
   });
 
   ["pointerup", "pointercancel", "pointerleave"].forEach((eventName) => {
-    secretTrigger?.addEventListener(eventName, cancelSecret);
+    headerName.addEventListener(eventName, cancelSecret);
   });
 
-  secretTrigger?.addEventListener("contextmenu", (event) => {
-    if (window.matchMedia("(max-width: 760px)").matches) event.preventDefault();
+  headerName.addEventListener("contextmenu", (event) => {
+    if (phone.matches) event.preventDefault();
   });
 </script>

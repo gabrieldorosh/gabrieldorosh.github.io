@@ -271,7 +271,6 @@ const clips = [
   .gaming-page {
     --gaming-bg: #080a0b;
     --gaming-panel: #101315;
-    --gaming-panel-raised: #15191b;
     --gaming-border: #2a2f32;
     --gaming-text: #f4f1eb;
     --gaming-muted: #a5aaad;
@@ -548,9 +547,6 @@ const clips = [
     font-size: clamp(2rem, 4vw, 3.3rem);
     line-height: 1;
     letter-spacing: -0.03em;
-  }
-
-  .stat-grid strong {
     display: flex;
     font-variant-numeric: tabular-nums;
   }
@@ -621,7 +617,7 @@ const clips = [
     text-wrap: balance;
   }
 
-  .story-copy > p:not(.section-kicker) {
+  .story-copy > p {
     margin: 1.5rem 0 0;
     color: var(--gaming-muted);
     font-size: 1rem;
@@ -759,13 +755,6 @@ const clips = [
     font-size: clamp(1.25rem, 2.2vw, 1.65rem);
     line-height: 1.15;
     letter-spacing: -0.025em;
-  }
-
-  .clip-card__body > p {
-    margin: 0.7rem 0 0;
-    color: var(--gaming-muted);
-    font-size: 0.92rem;
-    line-height: 1.65;
   }
 
   .player-links {
