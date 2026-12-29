@@ -18,9 +18,9 @@ technologies:
   - scikit-learn
 cover: ../../assets/projects/counter-strike-2-hd.jpg
 coverFit: cover
+coverAlt: "Counter-Strike 2 banner featuring two in-game character models"
 documentUrl: /projects/predictive-analysis/report/
 documentLabel: View degree report
-phoneScreens: []
 ---
 
 ## Context

@@ -21,7 +21,6 @@ technologies:
 cover: ../../assets/projects/project_two.png
 coverFit: contain
 repoUrl: https://github.com/gabrieldorosh/QR-Code-Generator
-phoneScreens: []
 ---
 
 ## Brief

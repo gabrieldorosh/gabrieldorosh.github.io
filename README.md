@@ -81,7 +81,9 @@ Useful fields:
 - Work groups projects by `year`: the year they started if it ends in "Present", otherwise the year they finished.
 - `listed: false` keeps the direct URL working, removes the project from Home, Work, and next-project links, and adds `noindex`. It leaves the sitemap by itself.
 - `draft: true` prevents the route from being built at all.
-- `liveUrl`, `repoUrl`, `documentUrl`, and `phoneScreens` are optional.
+- `coverAlt` describes the cover for people who can't see it.
+- `gallery` adds screenshots below the case study, each with an optional phone capture. Add `app: true` when they show a working app rather than whole pages.
+- `liveUrl`, `repoUrl`, and `documentUrl` are optional.
 
 The case-study body uses ordinary Markdown:
 
@@ -91,10 +93,7 @@ The case-study body uses ordinary Markdown:
 Short paragraphs in the first person. Save bullets for real lists, such as scores.
 ```
 
-Some visual evidence is defined outside Markdown:
-
-- Predictive-analysis diagrams and pipeline labels are in `src/pages/projects/[slug].astro` and `src/components/PredictiveEvidence.astro`.
-- The Portfolio, Maidenhead Central and Niko's Nook galleries are configured in `src/pages/projects/[slug].astro`.
+Predictive-analysis diagrams and pipeline labels are defined outside Markdown, in `src/pages/projects/[slug].astro` and `src/components/PredictiveEvidence.astro`.
 
 ### Adding a project
 

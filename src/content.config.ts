@@ -99,21 +99,30 @@ const projects = defineCollection({
       technologies: z.array(z.string()),
       cover: image().optional(),
       coverFit: z.enum(["cover", "contain"]).default("cover"),
+      coverAlt: z.string().optional(),
       liveUrl: z.url().optional(),
       liveLabel: z.string().optional(),
       repoUrl: z.url().optional(),
       documentUrl: z.string().optional(),
       documentLabel: z.string().optional(),
-      phoneScreens: z
-        .array(
-          z.object({
-            image: image().optional(),
-            label: z.string(),
-            alt: z.string(),
-            caption: z.string(),
-          }),
-        )
-        .default([]),
+      gallery: z
+        .object({
+          title: z.string(),
+          description: z.string(),
+          // Screenshots of a working app rather than whole pages, which changes the crop and link wording.
+          app: z.boolean().default(false),
+          shots: z.array(
+            z.object({
+              label: z.string(),
+              caption: z.string(),
+              image: image(),
+              alt: z.string(),
+              phone: z.object({ image: image(), alt: z.string() }).optional(),
+              phoneSide: z.enum(["left", "right"]).default("right"),
+            }),
+          ),
+        })
+        .optional(),
     }),
 });
 

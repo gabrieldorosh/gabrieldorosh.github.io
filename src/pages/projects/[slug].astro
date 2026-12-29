@@ -5,35 +5,19 @@ import { ArrowLeft, ArrowRight, ExternalLink } from "@lucide/astro";
 import { siGithub } from "simple-icons";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import BrandIcon from "../../components/BrandIcon.astro";
-import IPhoneMockup from "../../components/IPhoneMockup.astro";
 import PredictiveEvidence from "../../components/PredictiveEvidence.astro";
 import ProjectArt from "../../components/ProjectArt.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
-import maidenheadListingDesktop from "../../assets/projects/maidenhead-listing-desktop.png";
-import maidenheadListingMobile from "../../assets/projects/maidenhead-listing-mobile.png";
-import maidenheadCalendarDesktop from "../../assets/projects/maidenhead-calendar-desktop.png";
-import maidenheadCalendarMobile from "../../assets/projects/maidenhead-calendar-mobile.png";
-import maidenheadEditDesktop from "../../assets/projects/maidenhead-edit-home-desktop.png";
-import maidenheadEditMobile from "../../assets/projects/maidenhead-edit-home-mobile.png";
-import portfolioHomeDesktop from "../../assets/projects/portfolio-original-home-desktop.png";
-import portfolioProjectsDesktop from "../../assets/projects/portfolio-original-projects-desktop.png";
-import portfolioHomeMobile from "../../assets/projects/portfolio-original-home-mobile.png";
-import portfolioProjectsMobile from "../../assets/projects/portfolio-original-projects-mobile.png";
-import nikosNookLandscape from "../../assets/projects/nikos-nook-landscape.png";
-import nikosNookCommunity from "../../assets/projects/nikos-nook-community.png";
-import nikosNookChristmas from "../../assets/projects/nikos-nook-christmas.png";
-
+import { getListedProjects } from "../../utils/content";
 import { absolute, breadcrumbSchema, person, websiteSchema } from "../../utils/structured-data";
 
 export async function getStaticPaths() {
-  const publishedProjects = (await getCollection("projects", ({ data }) => !data.draft)).sort(
-    (a, b) => a.data.order - b.data.order,
-  );
-  const listedProjects = publishedProjects.filter(({ data }) => data.listed);
+  const projects = await getListedProjects();
+  const published = await getCollection("projects", ({ data }) => !data.draft);
 
-  return publishedProjects.map((project) => ({
+  return published.map((project) => ({
     params: { slug: project.id },
-    props: { project, projects: listedProjects },
+    props: { project, projects },
   }));
 }
 
@@ -46,12 +30,10 @@ const { project, projects } = Astro.props;
 const { data } = project;
 const { Content } = await render(project);
 const projectIndex = projects.findIndex(({ id }) => id === project.id);
-const nextProject = projectIndex >= 0
-  ? projects[(projectIndex + 1) % projects.length]
-  : projects[0];
+// An unlisted project has no place in the order, so it links to the first one.
+const nextProject = projects[(projectIndex + 1) % projects.length];
 const year = String(data.year);
 const isPredictiveAnalysis = project.id === "predictive-analysis";
-const isMaidenhead = project.id === "maidenhead-central";
 const documentIsExternal = Boolean(data.documentUrl && /^https?:\/\//.test(data.documentUrl));
 const socialImage = data.cover
   ? await getImage({
@@ -80,136 +62,15 @@ const projectSchema = {
   ...(data.liveUrl && { sameAs: data.liveUrl }),
 };
 
-interface Capture {
-  image: ImageMetadata;
-  alt: string;
-}
-
-const caseGallery: Array<{
-  label: string;
-  caption: string;
-  main: Capture;
-  phone?: Capture;
-  phoneSide?: "left" | "right";
-}> =
-  project.id === "portfolio-design-build"
-    ? [
-        {
-          label: "Original home",
-          caption: "Hero, biography, travel gallery and personal links before the redesign.",
-          main: {
-            image: portfolioHomeDesktop,
-            alt: "Full-page desktop capture of Gabriel Dorosh's original portfolio home page",
-          },
-          phone: {
-            image: portfolioHomeMobile,
-            alt: "Full-page mobile capture of Gabriel Dorosh's original portfolio home page",
-          },
-        },
-        {
-          label: "Original projects",
-          caption: "Featured project and card grid before the detailed case studies were added.",
-          main: {
-            image: portfolioProjectsDesktop,
-            alt: "Full-page desktop capture of Gabriel Dorosh's original projects page",
-          },
-          phone: {
-            image: portfolioProjectsMobile,
-            alt: "Full-page mobile capture of Gabriel Dorosh's original projects page",
-          },
-        },
-      ]
-    : project.id === "nikos-nook"
-      ? [
-          {
-            label: "Landscape",
-            caption: "Lakes, forests, snowy terrain, and beacon markers across the live world.",
-            main: { image: nikosNookLandscape, alt: "Wide in-game landscape on the Niko's Nook Minecraft server" },
-          },
-          {
-            label: "Community gathering",
-            caption: "Six community members posing together beneath a cherry tree.",
-            main: { image: nikosNookCommunity, alt: "Players gathered together on the Niko's Nook Minecraft server" },
-          },
-          {
-            label: "Seasonal gathering",
-            caption: "Christmas on the Nook.",
-            main: { image: nikosNookChristmas, alt: "Players gathered in a festive area on the Niko's Nook Minecraft server" },
-          },
-        ]
-      : isMaidenhead
-        ? [
-            {
-              label: "Finding a home",
-              caption: "Each home shows its photos, size, minimum stay, price and current offers.",
-              main: {
-                image: maidenheadListingDesktop,
-                alt: "Desktop listing page for Stonefield Park, with photos, guest limit, bedrooms, bathrooms and nightly price",
-              },
-              phone: {
-                image: maidenheadListingMobile,
-                alt: "A house on High Town Road listed on a phone with its size, price and offers",
-              },
-            },
-            {
-              label: "Booking calendar",
-              caption: "Booked dates are blocked, and the total updates with any discounts.",
-              phoneSide: "left",
-              main: {
-                image: maidenheadCalendarDesktop,
-                alt: "Desktop booking calendar with 28 to 31 December selected and a price breakdown",
-              },
-              phone: {
-                image: maidenheadCalendarMobile,
-                alt: "The same booking calendar and price breakdown on a phone",
-              },
-            },
-            {
-              label: "Editing a home",
-              caption: "Owners can change the price, guest limit, extra guest fee and other details.",
-              main: {
-                image: maidenheadEditDesktop,
-                alt: "Owner's desktop form for a home's price, minimum stay, guest limit, rooms and fees",
-              },
-              phone: {
-                image: maidenheadEditMobile,
-                alt: "The same form on a phone",
-              },
-            },
-          ]
-        : [];
 // Full-size copies for the "Full image" links. The original PNGs are up to 9 MB.
-const withFull = async (capture: Capture) => ({
-  ...capture,
-  full: (await getImage({ src: capture.image, format: "webp", quality: 90 })).src,
-});
-const gallery = await Promise.all(
-  caseGallery.map(async ({ main, phone, ...rest }) => ({
-    ...rest,
-    main: await withFull(main),
-    phone: phone && (await withFull(phone)),
+const fullSize = async (image: ImageMetadata) => (await getImage({ src: image, format: "webp", quality: 90 })).src;
+const shots = await Promise.all(
+  (data.gallery?.shots ?? []).map(async (shot) => ({
+    ...shot,
+    full: await fullSize(shot.image),
+    phone: shot.phone && { ...shot.phone, full: await fullSize(shot.phone.image) },
   })),
 );
-const caseScreenshotCopy = project.id === "nikos-nook"
-  ? {
-      title: "Inside Niko's Nook",
-      description: "A selection of in-game places and community moments from the server.",
-    }
-  : isMaidenhead
-    ? {
-        title: "On desktop and mobile",
-        description: "Guests can browse and book on either, and owners can edit their homes.",
-      }
-    : {
-      title: "Before the redesign",
-      description: "Full-page reference captures of the previous home and projects pages on desktop and mobile.",
-    };
-
-// Listed projects without a picture skip the cover; their Work tile is only words.
-const artAlt: Record<string, string> = {
-  "sudoku-solver": "A Sudoku board part-way through being solved, with the given numbers in black and the placed numbers in pink.",
-};
-const hasCover = Boolean(data.cover || artAlt[project.id]);
 
 const pipelineSteps = [
   "HLTV player-map pages",
@@ -280,21 +141,27 @@ const pipelineSteps = [
     </header>
 
     {
-      isPredictiveAnalysis && data.cover && (
-        <div class="case-cover case-cover--cover" data-reveal>
-          <Image
-            src={data.cover}
-            alt="Counter-Strike 2 banner featuring two in-game character models"
-            widths={[720, 1000, 1400, 1800]}
-            sizes="(max-width: 1320px) calc(100vw - 2rem), 1240px"
-            priority
-          />
+      (data.cover || data.coverAlt) && (
+        <div class:list={["case-cover", `case-cover--${data.coverFit}`]} data-reveal>
+          {
+            data.cover ? (
+              <Image
+                src={data.cover}
+                alt={data.coverAlt ?? `${data.title} project preview`}
+                widths={[720, 1000, 1400, 1800]}
+                sizes="(max-width: 1320px) calc(100vw - 2rem), 1240px"
+                priority
+              />
+            ) : (
+              <ProjectArt project={project} alt={data.coverAlt} sizes="1240px" eager />
+            )
+          }
         </div>
       )
     }
 
     {
-      isPredictiveAnalysis ? (
+      isPredictiveAnalysis && (
         <>
           <section class="case-diagram" aria-label="Predictive analysis workflow" data-reveal>
             <div class="case-diagram__heading">
@@ -311,41 +178,6 @@ const pipelineSteps = [
           </section>
           <PredictiveEvidence />
         </>
-      ) : hasCover && (
-        <div class:list={["case-cover", `case-cover--${data.coverFit}`]} data-reveal>
-          {
-            data.cover ? (
-              <Image
-                src={data.cover}
-                alt={`${data.title} project preview`}
-                widths={[720, 1000, 1400, 1800]}
-                sizes="(max-width: 1320px) calc(100vw - 2rem), 1240px"
-                priority
-              />
-            ) : (
-              <ProjectArt project={project} alt={artAlt[project.id]} sizes="1240px" eager />
-            )
-          }
-        </div>
-      )
-    }
-
-    {
-      data.phoneScreens.length > 0 && (
-        <section class="phone-gallery-section">
-          <div class="container">
-            <SectionHeading
-              title="On mobile"
-              description="The main screens on a phone."
-              align="center"
-            />
-            <div class="phone-grid">
-              {data.phoneScreens.map((screen, index) => (
-                <IPhoneMockup screen={screen} accent={data.accent} index={index} />
-              ))}
-            </div>
-          </div>
-        </section>
       )
     }
 
@@ -383,18 +215,18 @@ const pipelineSteps = [
     </div>
 
     {
-      caseGallery.length > 0 && (
-        <section class:list={["case-gallery", { "case-gallery--app": isMaidenhead }]}>
+      data.gallery && (
+        <section class:list={["case-gallery", { "case-gallery--app": data.gallery.app }]}>
           <div class="container">
-            <SectionHeading title={caseScreenshotCopy.title} description={caseScreenshotCopy.description} />
+            <SectionHeading title={data.gallery.title} description={data.gallery.description} />
             <div class="case-gallery__grid">
-              {gallery.map(({ label, caption, main, phone, phoneSide }) => (
+              {shots.map(({ label, caption, image, alt, full, phone, phoneSide }) => (
                 <figure class:list={["case-shot", { "case-shot--paired": phone, "case-shot--phone-left": phoneSide === "left" }]} data-reveal>
                   <div class="case-shot__stage">
                     <div class="case-shot__main">
                       <Image
-                        src={main.image}
-                        alt={main.alt}
+                        src={image}
+                        alt={alt}
                         widths={[720, 1200, 1800]}
                         sizes="(max-width: 760px) calc(100vw - 2rem), 1180px"
                         loading="lazy"
@@ -413,13 +245,13 @@ const pipelineSteps = [
                     <strong>{label}</strong>
                     <span>{caption}</span>
                     <p>
-                      <a href={main.full} target="_blank" rel="noopener noreferrer">
-                        {isMaidenhead ? "Larger desktop image" : phone ? "Full desktop page" : "Full image"}
+                      <a href={full} target="_blank" rel="noopener noreferrer">
+                        {data.gallery?.app ? "Larger desktop image" : phone ? "Full desktop page" : "Full image"}
                         <span class="visually-hidden">: {label}</span>
                       </a>
                       {phone && (
                         <a href={phone.full} target="_blank" rel="noopener noreferrer">
-                          {isMaidenhead ? "Larger phone image" : "Full phone page"}
+                          {data.gallery?.app ? "Larger phone image" : "Full phone page"}
                           <span class="visually-hidden">: {label}</span>
                         </a>
                       )}

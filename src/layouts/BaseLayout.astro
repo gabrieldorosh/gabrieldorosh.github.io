@@ -161,12 +161,7 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": sche
         document.querySelectorAll("[data-reveal]").forEach((element) => {
           revealObserver.observe(element);
         });
-      } else {
-        document.querySelectorAll("[data-reveal]").forEach((element) => {
-          element.classList.add("is-visible");
-        });
       }
-
     </script>
   </body>
 </html>

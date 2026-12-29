@@ -1,12 +1,10 @@
-import { getCollection } from "astro:content";
 import { siteConfig } from "../config/site";
+import { getListedProjects, getLiveStories } from "../utils/content";
 
 // Drafts and unlisted projects are left out, so publishing something adds it here by itself.
 export async function GET() {
-  const projects = (await getCollection("projects", ({ data }) => !data.draft && data.listed)).sort(
-    (a, b) => a.data.order - b.data.order,
-  );
-  const stories = await getCollection("stories", ({ data }) => !data.draft);
+  const projects = await getListedProjects();
+  const stories = await getLiveStories();
   const paths = [
     "/",
     "/about/",

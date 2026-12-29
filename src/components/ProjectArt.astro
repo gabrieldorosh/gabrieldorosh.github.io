@@ -14,6 +14,7 @@ const { project, sizes, eager = false, alt = "" } = Astro.props;
 const { data, id } = project;
 const loading = eager ? "eager" : "lazy";
 const decorative = alt === "";
+const drawing = decorative ? { "aria-hidden": "true" as const } : { role: "img" as const, "aria-label": alt };
 
 // "Hello World" as a Version 1-L code, at three points in the build.
 const qrStages = {
@@ -122,7 +123,7 @@ const words = wordTiles[id];
   </div>
 ) : id === "qr-code-generator" ? (
   <div class="project-art" style="--art: #bfe3d6">
-    <svg viewBox="0 0 640 400" role={decorative ? undefined : "img"} aria-hidden={decorative ? "true" : undefined} aria-label={decorative ? undefined : alt}>
+    <svg viewBox="0 0 640 400" {...drawing}>
       {Object.entries(qrStages).map(([stage, rows], index) => (
         <g transform={`translate(${26 + index * 202} 84)`}>
           <rect width="184" height="184" rx="6" fill="#fff" />
@@ -134,7 +135,7 @@ const words = wordTiles[id];
   </div>
 ) : id === "sudoku-solver" ? (
   <div class="project-art" style="--art: #f0dcea">
-    <svg viewBox="0 0 640 400" role={decorative ? undefined : "img"} aria-hidden={decorative ? "true" : undefined} aria-label={decorative ? undefined : alt}>
+    <svg viewBox="0 0 640 400" {...drawing}>
       <g transform="translate(149 29)">
         <rect width="342" height="342" fill="#fff" />
         {sudokuCells.map((cell) => cell.value !== "." && (

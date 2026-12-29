@@ -30,7 +30,33 @@ coverFit: cover
 liveUrl: https://maidenheadcentral.com/
 liveLabel: View site
 repoUrl: https://github.com/gabrieldorosh/maidenhead_central
-phoneScreens: []
+gallery:
+  title: "On desktop and mobile"
+  description: "Guests can browse and book on either, and owners can edit their homes."
+  app: true
+  shots:
+    - label: Finding a home
+      caption: "Each home shows its photos, size, minimum stay, price and current offers."
+      image: ../../assets/projects/maidenhead-listing-desktop.png
+      alt: "Desktop listing page for Stonefield Park, with photos, guest limit, bedrooms, bathrooms and nightly price"
+      phone:
+        image: ../../assets/projects/maidenhead-listing-mobile.png
+        alt: "A house on High Town Road listed on a phone with its size, price and offers"
+    - label: Booking calendar
+      caption: "Booked dates are blocked, and the total updates with any discounts."
+      image: ../../assets/projects/maidenhead-calendar-desktop.png
+      alt: "Desktop booking calendar with 28 to 31 December selected and a price breakdown"
+      phone:
+        image: ../../assets/projects/maidenhead-calendar-mobile.png
+        alt: "The same booking calendar and price breakdown on a phone"
+      phoneSide: left
+    - label: Editing a home
+      caption: "Owners can change the price, guest limit, extra guest fee and other details."
+      image: ../../assets/projects/maidenhead-edit-home-desktop.png
+      alt: "Owner's desktop form for a home's price, minimum stay, guest limit, rooms and fees"
+      phone:
+        image: ../../assets/projects/maidenhead-edit-home-mobile.png
+        alt: "The same form on a phone"
 ---
 
 ## Context

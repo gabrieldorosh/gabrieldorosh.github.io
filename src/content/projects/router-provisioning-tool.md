@@ -22,7 +22,6 @@ technologies:
   - CSS
   - JavaScript
   - unittest
-phoneScreens: []
 ---
 
 ## Context

@@ -18,7 +18,6 @@ technologies:
   - Chrome DevTools Protocol
   - HTML
   - CSS
-phoneScreens: []
 ---
 
 ## Context

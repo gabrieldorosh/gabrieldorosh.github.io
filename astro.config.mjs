@@ -58,6 +58,7 @@ export default defineConfig({
     },
   },
   redirects: {
+    '/work': '/projects/',
     '/predictive-analysis': '/projects/predictive-analysis/',
     '/maidenhead-central': '/projects/maidenhead-central/',
     '/qr-code-generator': '/projects/qr-code-generator/',
