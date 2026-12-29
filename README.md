@@ -79,7 +79,7 @@ Useful fields:
 - `order` controls the order on Work and in next-project links.
 - `featured: true` lets the project appear under a story. Home is set by `showcase` in `src/pages/index.astro`.
 - Work groups projects by `year`: the year they started if it ends in "Present", otherwise the year they finished.
-- `listed: false` keeps the direct URL working, removes the project from Home, Work, and next-project links, and adds `noindex`. Also remove its URL from `public/sitemap.xml`.
+- `listed: false` keeps the direct URL working, removes the project from Home, Work, and next-project links, and adds `noindex`. It leaves the sitemap by itself.
 - `draft: true` prevents the route from being built at all.
 - `liveUrl`, `repoUrl`, `documentUrl`, and `phoneScreens` are optional.
 
@@ -102,9 +102,8 @@ Some visual evidence is defined outside Markdown:
 2. Copy an existing file in `src/content/projects/` and rename it to the new URL slug.
 3. Add that filename to `projectFiles` in `src/content.config.ts`. Project discovery is intentionally explicit.
 4. Give it a unique `order` and update its links and metadata.
-5. Add the public URL to `public/sitemap.xml` if the project is listed.
-6. Add a legacy redirect in `astro.config.mjs` only if an old URL needs to keep working.
-7. Run `npm run build`.
+5. Add a legacy redirect in `astro.config.mjs` only if an old URL needs to keep working.
+6. Run `npm run build` and `npm run check`.
 
 When deleting a project, also remove its filename from `projectFiles`. Check `astro.config.mjs` for redirects that would otherwise point to a missing page.
 
@@ -119,36 +118,41 @@ Each story is a Markdown file in `src/content/stories/`, made of chapters. A cha
 
 Give a chapter `coordinates` (latitude, longitude) to pin it on the map beside the story. The map only covers Japan so far, and appears once two chapters have pins. `mapLabel` changes the wording on the pin, and `mapLabelSide` moves it to the left.
 
-`draft: true` keeps a story off the site and hides every link to it on Home and About. While every story is a draft, Home shows projects only, without the buttons. Add a story to `public/sitemap.xml` when it goes live.
+`draft: true` keeps a story off the site and hides every link to it on Home and About. While every story is a draft, Home shows projects only, without the buttons. The sitemap picks up a story when it goes live.
 
 To add a story, copy an existing file, add its filename to `storyFiles` in `src/content.config.ts`, and add it to `showcase` in `src/pages/index.astro`. Photos on About link to stories through `href` in `src/pages/about.astro`.
 
 ## Updating the CV
 
-The editable source is `cv/gabriel-dorosh-cv.tex`. The website uses the compiled PDF and two PNG previews, so all three public files must stay in sync.
+The editable source is `cv/gabriel-dorosh-cv.tex`. The website uses the compiled PDF and two PNG previews, so all three files must stay in sync.
 
 1. Edit `cv/gabriel-dorosh-cv.tex`.
 2. Compile it with Overleaf, Tectonic, TeX Live, or another LaTeX setup.
 3. Replace `public/downloads/gabriel-dorosh-cv.pdf`.
 4. Export each page at roughly 144 DPI and replace:
-   - `public/downloads/gabriel-dorosh-cv-page-1.png`
-   - `public/downloads/gabriel-dorosh-cv-page-2.png`
+   - `src/assets/cv/gabriel-dorosh-cv-page-1.png`
+   - `src/assets/cv/gabriel-dorosh-cv-page-2.png`
 5. Keep the current 1191×1684 preview dimensions where practical. If the dimensions or page count change, update the image elements, introductory copy, and accessibility labels in `src/pages/cv.astro`.
 6. Confirm the public PDF contains no phone number or other private information.
 7. Run `npm run build`, then test both **Open PDF** and **Download PDF**.
 
-The degree report works similarly: its PDF and preview images live in `public/downloads/`, while `src/pages/projects/predictive-analysis/report.astro` defines their order and dimensions.
+The degree report works similarly: its PDF is in `public/downloads/`, its preview images are in `src/assets/report/`, and `src/pages/projects/predictive-analysis/report.astro` defines their order.
 
 ## Images and public files
 
 - Put images that Astro should optimise in `src/assets/` and import or reference them from source.
-- Put files that must keep an exact filename in `public/`, including PDFs, preview PNGs, favicons, `CNAME`, and `og.png`.
+- Put files that must keep an exact filename in `public/`, including PDFs, favicons, `CNAME`, and `og.png`.
 - `src/assets/unused/` is deliberately ignored by Git. It contains private working photographs that are not needed by the deployed site.
 - Update image alt text whenever an image changes.
 
-The sitemap is maintained manually in `public/sitemap.xml`. Add or remove URLs whenever the public route list changes.
+## Search engines
 
-Changing the domain requires updates to `astro.config.mjs`, `src/config/site.ts`, `public/CNAME`, `public/robots.txt`, `public/sitemap.xml`, and the canonical URLs in the legacy HTML redirects under `public/`.
+- `src/pages/sitemap.xml.ts` builds the sitemap from the project and story files. Drafts and `listed: false` projects are left out. Only a new standalone page has to be added by hand.
+- `seoTitle` and `seoDescription` in a project file set its title and description in search results, without changing the page.
+- `src/utils/structured-data.ts` holds the facts search engines read about you, such as your employer and university. Update it if those change.
+- `npm run check` tests the last build for broken links, missing or overlong titles and descriptions, invalid structured data, and drafts that have slipped into the sitemap.
+
+Changing the domain requires updates to `astro.config.mjs`, `src/config/site.ts`, `public/CNAME`, `public/robots.txt`, and the canonical URLs in the legacy HTML redirects under `public/`.
 
 ## Visit counter and stats
 
@@ -188,7 +192,7 @@ Do not commit generated or private working files:
 2. Check Home, Work, About, CV, every listed case study, and the degree report on desktop and mobile.
 3. Check the real site in iOS Safari when changing borders, image crops, fixed navigation, or touch interactions.
 4. Open every PDF and test every download button.
-5. Review `public/sitemap.xml` and the project `listed`/`draft` fields.
+5. Run `npm run check` after the build, and review the project `listed`/`draft` fields.
 6. Test email and social links, and search the repository for old usernames or contact details.
 7. Make sure no placeholder copy, commented-out experiments, private photographs, or temporary files are included in the commit.
 8. Push `main`, watch the deployment action, then check the live custom domain in a private browser window.

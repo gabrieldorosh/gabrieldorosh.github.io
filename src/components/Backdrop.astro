@@ -1,0 +1,47 @@
+---
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  image: ImageMetadata;
+  /** Which part of the photo stays in view, as in CSS object-position. */
+  position?: string;
+  /** How wide the photo is drawn. It is wider than the screen when the section is tall. */
+  sizes?: string;
+  /** True for the photo at the top of a page, so it loads first. The rest wait until scrolled near. */
+  priority?: boolean;
+}
+
+const { image, position = "50% 60%", sizes = "100vw", priority = false } = Astro.props;
+// The photos sit under a dark wash, so they can be compressed harder than photos on show.
+const quality = 45;
+const widths = [640, 960, 1280, 1600, 1920].filter((width) => width < image.width);
+---
+
+<Picture
+  src={image}
+  alt=""
+  formats={["avif", "webp"]}
+  fallbackFormat="jpg"
+  widths={[...widths, image.width]}
+  sizes={sizes}
+  quality={quality}
+  priority={priority}
+  pictureAttributes={{ class: "backdrop" }}
+  style={`object-position: ${position}`}
+/>
+
+<style is:global>
+  /* Sits behind the section's own colour wash. The section needs `isolation: isolate`. */
+  .backdrop {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+  }
+
+  .backdrop img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

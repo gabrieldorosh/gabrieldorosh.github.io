@@ -1,8 +1,8 @@
 export const siteConfig = {
   name: "Gabriel Dorosh",
-  title: "Software Developer & BSc Computer Science Graduate",
+  title: "Software Developer & Computer Science Graduate",
   description:
-    "The portfolio of Gabriel Dorosh, a software developer and computer science graduate, featuring machine-learning, full-stack web, and infrastructure projects.",
+    "Gabriel Dorosh is a software developer and computer science graduate in Maidenhead, UK, working on machine learning, full-stack web apps and automation.",
   url: "https://gabrieldorosh.com",
   email: "gabriel@dorosh.co.uk",
   social: {

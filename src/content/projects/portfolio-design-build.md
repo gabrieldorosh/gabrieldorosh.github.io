@@ -2,6 +2,7 @@
 title: Portfolio Design & Build
 shortTitle: This Portfolio
 summary: "A rebuild of my original portfolio in Astro, with Markdown-backed case studies, responsive project layouts, accessible navigation, and dedicated CV and dissertation pages."
+seoTitle: "Portfolio Design and Build in Astro"
 seoDescription: "An Astro portfolio redesign with structured project case studies, responsive layouts, accessible interactions, and content managed through Markdown."
 year: "2025–2026"
 type: "Portfolio website"

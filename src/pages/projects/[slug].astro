@@ -23,6 +23,8 @@ import nikosNookLandscape from "../../assets/projects/nikos-nook-landscape.png";
 import nikosNookCommunity from "../../assets/projects/nikos-nook-community.png";
 import nikosNookChristmas from "../../assets/projects/nikos-nook-christmas.png";
 
+import { absolute, breadcrumbSchema, person, websiteSchema } from "../../utils/structured-data";
+
 export async function getStaticPaths() {
   const publishedProjects = (await getCollection("projects", ({ data }) => !data.draft)).sort(
     (a, b) => a.data.order - b.data.order,
@@ -62,6 +64,22 @@ const socialImage = data.cover
       quality: 82,
     })
   : undefined;
+const path = `/projects/${project.id}/`;
+const projectSchema = {
+  "@type": data.repoUrl ? "SoftwareSourceCode" : "CreativeWork",
+  "@id": `${absolute(path)}#project`,
+  name: data.title,
+  description: data.seoDescription ?? data.summary,
+  url: absolute(path),
+  // Coursework was shared, so Gabe is a contributor there and the author everywhere else.
+  [/group/i.test(data.type) ? "contributor" : "author"]: person,
+  inLanguage: "en-GB",
+  keywords: data.technologies.join(", "),
+  ...(socialImage && { image: absolute(socialImage.src) }),
+  ...(data.repoUrl && { codeRepository: data.repoUrl }),
+  ...(data.liveUrl && { sameAs: data.liveUrl }),
+};
+
 interface Capture {
   image: ImageMetadata;
   alt: string;
@@ -160,6 +178,18 @@ const caseGallery: Array<{
             },
           ]
         : [];
+// Full-size copies for the "Full image" links. The original PNGs are up to 9 MB.
+const withFull = async (capture: Capture) => ({
+  ...capture,
+  full: (await getImage({ src: capture.image, format: "webp", quality: 90 })).src,
+});
+const gallery = await Promise.all(
+  caseGallery.map(async ({ main, phone, ...rest }) => ({
+    ...rest,
+    main: await withFull(main),
+    phone: phone && (await withFull(phone)),
+  })),
+);
 const caseScreenshotCopy = project.id === "nikos-nook"
   ? {
       title: "Inside Niko's Nook",
@@ -193,6 +223,9 @@ const pipelineSteps = [
 
 <BaseLayout
   title={data.title}
+  seoTitle={data.seoTitle}
+  ogType="article"
+  schema={[websiteSchema, projectSchema, breadcrumbSchema([["Work", "/projects/"], [data.title, path]])]}
   description={data.seoDescription ?? data.summary}
   socialImage={socialImage?.src}
   socialImageAlt={data.cover ? `${data.title} project preview` : undefined}
@@ -254,7 +287,7 @@ const pipelineSteps = [
             alt="Counter-Strike 2 banner featuring two in-game character models"
             widths={[720, 1000, 1400, 1800]}
             sizes="(max-width: 1320px) calc(100vw - 2rem), 1240px"
-            loading="eager"
+            priority
           />
         </div>
       )
@@ -287,7 +320,7 @@ const pipelineSteps = [
                 alt={`${data.title} project preview`}
                 widths={[720, 1000, 1400, 1800]}
                 sizes="(max-width: 1320px) calc(100vw - 2rem), 1240px"
-                loading="eager"
+                priority
               />
             ) : (
               <ProjectArt project={project} alt={artAlt[project.id]} sizes="1240px" eager />
@@ -355,7 +388,7 @@ const pipelineSteps = [
           <div class="container">
             <SectionHeading title={caseScreenshotCopy.title} description={caseScreenshotCopy.description} />
             <div class="case-gallery__grid">
-              {caseGallery.map(({ label, caption, main, phone, phoneSide }) => (
+              {gallery.map(({ label, caption, main, phone, phoneSide }) => (
                 <figure class:list={["case-shot", { "case-shot--paired": phone, "case-shot--phone-left": phoneSide === "left" }]} data-reveal>
                   <div class="case-shot__stage">
                     <div class="case-shot__main">
@@ -380,12 +413,12 @@ const pipelineSteps = [
                     <strong>{label}</strong>
                     <span>{caption}</span>
                     <p>
-                      <a href={main.image.src} target="_blank" rel="noopener noreferrer">
+                      <a href={main.full} target="_blank" rel="noopener noreferrer">
                         {isMaidenhead ? "Larger desktop image" : phone ? "Full desktop page" : "Full image"}
                         <span class="visually-hidden">: {label}</span>
                       </a>
                       {phone && (
-                        <a href={phone.image.src} target="_blank" rel="noopener noreferrer">
+                        <a href={phone.full} target="_blank" rel="noopener noreferrer">
                           {isMaidenhead ? "Larger phone image" : "Full phone page"}
                           <span class="visually-hidden">: {label}</span>
                         </a>

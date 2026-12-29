@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProjectItem from "../../components/ProjectItem.astro";
+import { absolute, breadcrumbSchema, pageSchema, websiteSchema } from "../../utils/structured-data";
 import "../../styles/stories.css";
 
 const projects = (await getCollection("projects", ({ data }) => !data.draft && data.listed)).sort(
@@ -20,7 +21,24 @@ const years = [...new Set(projects.map(({ data }) => yearOf(data.year)))]
 
 <BaseLayout
   title="Work"
-  description="Case studies covering machine learning, full-stack web development, algorithms, and live infrastructure by Gabriel Dorosh."
+  seoTitle="Software Projects and Case Studies"
+  description="Case studies by Gabriel Dorosh: a machine-learning dissertation, a Next.js booking platform, Python and Chrome automation tools, and a Java plugin."
+  schema={[
+    websiteSchema,
+    pageSchema("CollectionPage", "/projects/", {
+      name: "Projects by Gabriel Dorosh",
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: projects.map(({ id, data }, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: data.title,
+          url: absolute(`/projects/${id}/`),
+        })),
+      },
+    }),
+    breadcrumbSchema([["Work", "/projects/"]]),
+  ]}
 >
   <section class="page-hero page-hero--work">
     <div class="container page-hero__inner">
