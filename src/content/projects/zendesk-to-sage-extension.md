@@ -3,6 +3,7 @@ title: SIM Order to Sage Chrome Extension
 shortTitle: Zendesk to Sage Extension
 summary: "A Chrome extension I built at Wireless Logic that reads SIM orders from Zendesk tickets, fills the required ticket fields, and enters the order into Sage X3, flagging anything invalid before a person checks and saves it."
 cardText: "Reads SIM orders from Zendesk tickets and enters them into Sage X3."
+seoTitle: "Zendesk to Sage X3 Chrome Extension"
 seoDescription: "A Manifest V3 Chrome extension that reads SIM orders from Zendesk, validates them, and fills Sage X3 sales orders for review before saving."
 year: "2026–Present"
 type: "Internal workplace tool"

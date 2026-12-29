@@ -85,6 +85,7 @@ const projects = defineCollection({
       title: z.string(),
       shortTitle: z.string(),
       summary: z.string(),
+      seoTitle: z.string().max(50).optional(),
       cardText: z.string().optional(),
       seoDescription: z.string().max(160).optional(),
       year: z.union([z.number().int(), z.string()]),

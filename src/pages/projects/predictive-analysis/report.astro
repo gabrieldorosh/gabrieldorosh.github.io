@@ -1,24 +1,29 @@
 ---
+import { Image } from "astro:assets";
 import { ArrowLeft, Download, ExternalLink } from "@lucide/astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import abstractPage from "../../../assets/report/degree-project-report-abstract.png";
+import coverPage from "../../../assets/report/degree-project-report-cover.png";
+import methodologyPage from "../../../assets/report/degree-project-report-methodology.png";
+import { absolute, breadcrumbSchema, person, websiteSchema } from "../../../utils/structured-data";
 
 const reportPath = "/downloads/degree-project-report.pdf";
 
 const previewPages = [
   {
-    src: "/downloads/degree-project-report-cover.png",
+    src: coverPage,
     alt: "Cover of Gabriel Dorosh's degree project report",
     label: "Cover",
     page: "Page 1",
   },
   {
-    src: "/downloads/degree-project-report-abstract.png",
+    src: abstractPage,
     alt: "Abstract page from Gabriel Dorosh's degree project report",
     label: "Abstract",
     page: "Page 3",
   },
   {
-    src: "/downloads/degree-project-report-methodology.png",
+    src: methodologyPage,
     alt: "Methodology page showing the predictive-analysis research pipeline",
     label: "Methodology and pipeline",
     page: "Page 19",
@@ -29,6 +34,26 @@ const previewPages = [
 <BaseLayout
   title="Counter-Strike Predictive Analysis Report"
   description="Read Gabriel Dorosh's degree project report on leakage-aware machine learning for predicting professional Counter-Strike player-map performance."
+  ogType="article"
+  schema={[
+    websiteSchema,
+    {
+      "@type": "Thesis",
+      name: "Predictive Analysis of Professional Counter-Strike Player Performance Using Historical HLTV Statistics",
+      url: absolute("/projects/predictive-analysis/report/"),
+      author: person,
+      datePublished: "2026-05-15",
+      inLanguage: "en-GB",
+      inSupportOf: "BSc Computer Science",
+      sourceOrganization: { "@type": "CollegeOrUniversity", name: "University of Reading" },
+      encoding: { "@type": "MediaObject", contentUrl: absolute(reportPath), encodingFormat: "application/pdf" },
+    },
+    breadcrumbSchema([
+      ["Work", "/projects/"],
+      ["Counter-Strike Player Performance Prediction", "/projects/predictive-analysis/"],
+      ["Report", "/projects/predictive-analysis/report/"],
+    ]),
+  ]}
 >
   <section class="page-hero report-hero">
     <div class="container">
@@ -93,11 +118,12 @@ const previewPages = [
                 rel="noopener"
                 aria-label={`${preview.label}, ${preview.page}, open in the full PDF`}
               >
-                <img
+                <Image
                   src={preview.src}
                   alt={preview.alt}
-                  width="1191"
-                  height="1684"
+                  widths={[480, 800, 1191]}
+                  sizes="(max-width: 760px) 92vw, 24rem"
+                  quality={90}
                   loading={index === 0 ? "eager" : "lazy"}
                 />
               </a>

@@ -1,7 +1,8 @@
 ---
 import { getCollection } from "astro:content";
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import { ArrowRight, FileText, LayoutGrid } from "@lucide/astro";
+import Backdrop from "../components/Backdrop.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectItem from "../components/ProjectItem.astro";
 import SectionHeading from "../components/SectionHeading.astro";
@@ -13,6 +14,7 @@ import japanVan from "../assets/travel/japan_van.png";
 import austrianAlps from "../assets/travel/austrian-alps.jpg";
 import nara from "../assets/travel/nara.jpg";
 import japanView from "../assets/travel/japan_view.jpg";
+import { personSchema, websiteSchema } from "../utils/structured-data";
 import "../styles/stories.css";
 
 const projects = new Map((await getCollection("projects")).map((project) => [project.id, project]));
@@ -30,6 +32,8 @@ const showcase = [
   { story: stories.get("canals-of-amsterdam"), span: 4, rotation: -2.2 },
   { project: projects.get("nikos-nook"), span: 8 },
 ];
+
+const personImage = await getImage({ src: portrait, width: 1200, format: "jpg", quality: 82 });
 
 // Handwritten on the banner polaroid, one item per line.
 const portraitCaption = ["Legoland", "15 Oct 2023"];
@@ -59,13 +63,13 @@ const homePolaroids = [
 ];
 ---
 
-<BaseLayout>
+<BaseLayout schema={[websiteSchema, personSchema(personImage.src)]}>
   <section
     class="home-hero"
     aria-labelledby="home-title"
     data-header-threshold
-    style={`--home-hero-image: url("${heroBackground.src}")`}
   >
+    <Backdrop image={heroBackground} position="50% 88%" sizes="(max-width: 760px) max(100vw, 480px), 100vw" priority />
     <div class="container home-hero__grid">
       <div class="home-hero__copy" data-reveal>
         <h1 id="home-title">Gabriel Dorosh</h1>
@@ -94,13 +98,17 @@ const homePolaroids = [
       <aside class="home-hero__profile" data-reveal style="--card-index: 1">
         <figure class="home-hero__portrait taped">
           <div class="home-hero__portrait-frame">
-            <Image
-              src={portrait}
-              alt="Gabriel Dorosh sitting on wooden crates in front of giant LEGO pumpkin heads at Legoland"
-              widths={[420, 640, 840]}
-              sizes="(max-width: 760px) 17rem, 20rem"
-              loading="eager"
-            />
+            <picture>
+              {/* Phones don't show this photo, so give them an empty one instead of downloading it. */}
+              <source media="(max-width: 760px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
+              <Image
+                src={portrait}
+                alt="Gabriel Dorosh sitting on wooden crates in front of giant LEGO pumpkin heads at Legoland"
+                widths={[420, 640, 840]}
+                sizes="20rem"
+                loading="eager"
+              />
+            </picture>
           </div>
           <figcaption>{portraitCaption.map((line) => <span>{line}</span>)}</figcaption>
         </figure>
@@ -142,7 +150,8 @@ const homePolaroids = [
     </div>
   </section>
 
-  <section class="section home-personal photo-section" style={`--photo: url("${japanView.src}")`}>
+  <section class="section home-personal photo-section">
+    <Backdrop image={japanView} sizes="(max-width: 760px) 200vw, 100vw" />
     <div class="container home-personal__grid">
       <div class="home-personal__copy" data-reveal>
         <h2>Travelling, mountains, and more</h2>

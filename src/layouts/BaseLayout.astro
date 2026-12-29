@@ -1,15 +1,22 @@
 ---
+import { Font } from "astro:assets";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Analytics from "../components/Analytics.astro";
 import { siteConfig } from "../config/site";
+import type { Schema } from "../utils/structured-data";
 import "../styles/global.css";
 
 interface Props {
   title?: string;
+  /** A fuller title for search results, when the page title is short. */
+  seoTitle?: string;
   description?: string;
   theme?: "default" | "gaming";
   noindex?: boolean;
+  /** Facts about this page for search engines, from src/utils/structured-data.ts. */
+  schema?: Schema[];
+  ogType?: "website" | "article" | "profile";
   socialImage?: string;
   socialImageAlt?: string;
   socialImageWidth?: number;
@@ -19,30 +26,36 @@ interface Props {
 
 const {
   title,
+  seoTitle,
   description = siteConfig.description,
   theme = "default",
   noindex = false,
+  schema = [],
+  ogType = "website",
   socialImage = "/og.png",
-  socialImageAlt = "Gabriel Dorosh portfolio preview",
+  socialImageAlt = "Gabriel Dorosh, computer science graduate and software engineer, over a photo of snowy mountains",
   socialImageWidth = 1200,
   socialImageHeight = 630,
   socialImageType = "image/png",
 } = Astro.props;
 
-const pageTitle = title ? `${title} · ${siteConfig.name}` : `${siteConfig.name} · ${siteConfig.title}`;
+const heading = seoTitle ?? title;
+const pageTitle = heading ? `${heading} · ${siteConfig.name}` : `${siteConfig.name} · ${siteConfig.title}`;
 const canonical = new URL(Astro.url.pathname, siteConfig.url);
 const socialImageUrl = new URL(socialImage, siteConfig.url);
+// "<" is escaped so that text from a page can never close the script tag.
+const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": schema }).replaceAll("<", "\\u003c");
 ---
 
 <!doctype html>
-<html lang="en" class:list={{ "theme-gaming": theme === "gaming" }}>
+<html lang="en-GB" class:list={{ "theme-gaming": theme === "gaming" }}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <meta name="theme-color" content={theme === "gaming" ? "#08090a" : "#ffffff"} />
-    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="robots" content={noindex ? "noindex" : "max-image-preview:large"} />
     {!noindex && <link rel="canonical" href={canonical} />}
 
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -51,14 +64,11 @@ const socialImageUrl = new URL(socialImage, siteConfig.url);
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap.xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Nanum+Pen+Script&display=swap"
-    />
+    <Font cssVariable="--font-archivo" preload />
+    <Font cssVariable="--font-pen" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="en_GB" />
     <meta property="og:site_name" content={siteConfig.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -75,6 +85,7 @@ const socialImageUrl = new URL(socialImage, siteConfig.url);
     <meta name="twitter:image:alt" content={socialImageAlt} />
 
     <title>{pageTitle}</title>
+    {!noindex && schema.length > 0 && <script is:inline type="application/ld+json" set:html={jsonLd} />}
     <script is:inline>
       document.documentElement.classList.add("has-js");
     </script>

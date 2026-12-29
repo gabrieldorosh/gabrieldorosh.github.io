@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
+import Backdrop from "../components/Backdrop.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import TravelCard from "../components/TravelCard.astro";
@@ -16,6 +17,7 @@ import amsterdam from "../assets/travel/amsterdam.jpg";
 import sapporo from "../assets/travel/sapporo.jpg";
 import dorms from "../assets/travel/dorms.jpg";
 import nara from "../assets/travel/nara.jpg";
+import { breadcrumbSchema, pageSchema, person, personSchema, websiteSchema } from "../utils/structured-data";
 import "../styles/stories.css";
 
 // Links to a draft story stay hidden until it is ready.
@@ -106,16 +108,25 @@ const travelStories = [
     description: "The deer in Nara Park were normally respectful and even bowed, but some of them could sense the weakness in my girlfriend and would chase and nip at her until she gave over her food.",
   },
 ];
+const personImage = await getImage({ src: portrait, width: 1200, format: "jpg", quality: 82 });
 ---
 
 <BaseLayout
   title="About"
-  description="About Gabriel Dorosh: software developer, computer science graduate, ski instructor, and traveller."
+  seoTitle="About: Skiing, Japan and Travel"
+  description="Gabriel Dorosh on learning to ski in the Austrian Alps, teaching skiing in Japan, and travelling the country in a tiny kei van, with photos."
+  ogType="profile"
+  schema={[
+    websiteSchema,
+    pageSchema("ProfilePage", "/about/", { name: "About Gabriel Dorosh", mainEntity: person }),
+    personSchema(personImage.src),
+    breadcrumbSchema([["About", "/about/"]]),
+  ]}
 >
   <section
     class="page-hero page-hero--about photo-section"
-    style={`--photo: url("${england.src}"); --photo-position: 50% 55%`}
   >
+    <Backdrop image={england} position="50% 55%" priority />
     <div class="container page-hero__inner">
       <div data-reveal>
         <h1>More about me and where I've been</h1>
@@ -126,7 +137,8 @@ const travelStories = [
     </div>
   </section>
 
-  <section class="section about-japan photo-section" style={`--photo: url("${japanView.src}")`}>
+  <section class="section about-japan photo-section">
+    <Backdrop image={japanView} sizes="(max-width: 760px) 200vw, 100vw" />
     <div class="container about-intro">
       <figure class="about-intro__portrait taped" data-reveal>
         <div class="about-intro__portrait-frame">

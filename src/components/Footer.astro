@@ -30,8 +30,9 @@ interface FooterLink {
   color?: string;
 }
 
-const footerGroups: Array<{ label: string; links: FooterLink[] }> = [
+const footerGroups: Array<{ id: string; label: string; links: FooterLink[] }> = [
   {
+    id: "footer-professional",
     label: "Professional",
     links: [
       {
@@ -65,6 +66,7 @@ const footerGroups: Array<{ label: string; links: FooterLink[] }> = [
     ],
   },
   {
+    id: "footer-personal",
     label: "Not so professional",
     links: [
       {
@@ -98,8 +100,8 @@ const footerGroups: Array<{ label: string; links: FooterLink[] }> = [
   <nav class="container site-footer__groups" aria-label="Contact and personal links">
     {
       footerGroups.map((group) => (
-        <section class="site-footer__group" aria-labelledby={`footer-${group.label.toLowerCase()}`}>
-          <p id={`footer-${group.label.toLowerCase()}`} class="site-footer__group-label">
+        <section class="site-footer__group" aria-labelledby={group.id}>
+          <p id={group.id} class="site-footer__group-label">
             {group.label}
           </p>
           <div class="site-footer__links">
