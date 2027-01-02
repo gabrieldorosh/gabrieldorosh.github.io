@@ -99,6 +99,7 @@ const shots = await Promise.all(
         <div class="case-hero__grid">
           <div class="case-hero__copy" data-reveal>
             <h1><ProjectTitle title={data.title} /></h1>
+            <p class="case-hero__date">{year}</p>
             <p class="case-hero__summary">{data.summary}</p>
           </div>
           {
@@ -172,10 +173,6 @@ const shots = await Promise.all(
         <div class="case-meta__item">
           <dt>Role</dt>
           <dd>{data.role}</dd>
-        </div>
-        <div class="case-meta__item">
-          <dt>Year</dt>
-          <dd>{year}</dd>
         </div>
         <div class="case-meta__item">
           <dt>Focus</dt>
@@ -380,12 +377,12 @@ const shots = await Promise.all(
   }
 
   .case-shot figcaption strong {
-    font-size: 1.1rem;
+    font-size: var(--text-subheading);
   }
 
   .case-shot figcaption > span {
     color: var(--muted);
-    font-size: 0.95rem;
+    font-size: var(--text-body);
   }
 
   .case-shot figcaption p {
@@ -397,7 +394,7 @@ const shots = await Promise.all(
 
   .case-shot figcaption a {
     color: var(--accent-deep);
-    font-size: 0.95rem;
+    font-size: var(--text-small);
     font-weight: 600;
     text-underline-offset: 0.25em;
   }
