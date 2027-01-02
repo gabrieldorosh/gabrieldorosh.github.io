@@ -137,7 +137,7 @@
 .travel-card__more {
   display: inline-block;
   margin-top: 0.7rem;
-  font-size: 0.85rem;
+  font-size: var(--text-small);
   font-weight: 700;
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -165,9 +165,24 @@
 .item__copy {
   padding-top: 0.95rem;
 }
+.item__heading {
+  display: flex;
+  gap: 0.2rem 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+.item__heading h3 {
+  margin: 0;
+}
+.item__date {
+  flex: none;
+  color: var(--ink);
+  font-weight: 650;
+}
 .item h3 {
   margin: 0 0 0.4rem;
-  font-size: 1.3rem;
+  font-size: var(--text-subheading);
   line-height: 1.15;
 }
 .item h3 a {
@@ -193,16 +208,16 @@
 .item p {
   margin: 0 0 0.5rem;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: var(--text-body);
   line-height: 1.5;
 }
 .item .item__tags {
   color: var(--ink-soft);
-  font-size: 0.85rem;
+  font-size: var(--text-small);
 }
 .item__copy > span {
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: var(--text-small);
 }
 .item-grid {
   display: grid;
@@ -227,7 +242,7 @@
   background: transparent;
   color: var(--ink);
   cursor: pointer;
-  font: 600 0.92rem var(--font-body);
+  font: 600 var(--text-small) var(--font-body);
 }
 .showcase-filter button[aria-pressed="true"] {
   border-color: var(--ink);
@@ -258,15 +273,9 @@
   .span-4 {
     grid-column: span 4;
   }
-  .span-8 h3 {
-    font-size: clamp(1.5rem, 2.4vw, 2rem);
-  }
   .showcase[data-showing="project"] .item {
     grid-column: span 6;
     align-self: start;
-  }
-  .showcase[data-showing="project"] .item h3 {
-    font-size: 1.3rem;
   }
 
   .showcase[data-showing="story"] .item {
@@ -301,7 +310,7 @@
   align-items: baseline;
   margin-bottom: 1.4rem;
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: var(--text-small);
 }
 .work-sort[hidden] {
   display: none;
@@ -336,9 +345,6 @@
 .item--row .item__copy {
   padding-top: 0;
 }
-.item--row h3 {
-  font-size: 1.5rem;
-}
 .item--row p:not(.item__tags) {
   max-width: 38em;
 }
@@ -356,7 +362,7 @@
 .story-hero h1 {
   max-width: 12ch;
   margin: 0 0 1rem;
-  font-size: clamp(3rem, 7.4vw, 6.2rem);
+  font-size: clamp(2.75rem, 6vw, 4.75rem);
   letter-spacing: -0.045em;
   line-height: 0.98;
 }
@@ -364,7 +370,7 @@
   max-width: 32em;
   margin: 0;
   color: #eef3f8;
-  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  font-size: var(--text-lead);
   line-height: 1.5;
 }
 .story {
@@ -442,7 +448,7 @@
   text-decoration: none;
 }
 .story-nav a span {
-  font-size: 0.9rem;
+  font-size: var(--text-small);
   font-weight: 400;
 }
 .story-nav a:hover,
@@ -465,7 +471,6 @@
   }
   .story-nav a {
     padding: 0.4rem 0;
-    font-size: 0.95rem;
     line-height: 1.35;
   }
 }
@@ -477,14 +482,14 @@
 }
 .story-chapter h2 {
   margin: 0 0 1.2rem;
-  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  font-size: var(--text-heading);
   letter-spacing: -0.035em;
 }
 .story-chapter__copy p {
   max-width: 34em;
   margin: 0 0 1.2rem;
   color: var(--ink-soft);
-  font-size: 1.2rem;
+  font-size: var(--text-lead);
   line-height: 1.65;
 }
 .story-chapter--beside {
@@ -544,7 +549,7 @@
 .story-gallery figcaption {
   margin-top: 0.6rem;
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: var(--text-small);
 }
 .story-more {
   padding: clamp(3rem, 6vw, 5rem) 0;
@@ -552,7 +557,7 @@
 }
 .story-more h2 {
   margin-bottom: 2rem;
-  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  font-size: var(--text-heading);
 }
 
 /* Full-screen photo */
@@ -677,11 +682,11 @@
     font-size: 1.12rem;
   }
 
-  .item--row h3 {
-    font-size: 1.14rem;
+  .item--row .item__heading {
+    display: grid;
   }
-  .item--row p:not(.item__tags) {
-    font-size: 0.93rem;
+  .item--row h3 {
+    font-size: 1.125rem;
   }
   .story-chapter--beside {
     grid-template-columns: minmax(0, 1fr);
@@ -696,9 +701,6 @@
     flex-basis: calc(var(--ratio) * 7rem);
   }
 
-  .story-chapter__copy p {
-    font-size: 1.1rem;
-  }
   .photo-viewer figure {
     padding: 4.5rem 0.8rem 5rem;
   }

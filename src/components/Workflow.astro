@@ -54,7 +54,6 @@ const number = (value: number) => value.toLocaleString("en-GB");
 
   h2 {
     margin-bottom: 1.6rem;
-    font-size: clamp(1.8rem, 3.3vw, 2.8rem);
   }
 
   ol,
@@ -74,7 +73,7 @@ const number = (value: number) => value.toLocaleString("en-GB");
   }
 
   ol strong {
-    font-size: 1.15rem;
+    font-size: var(--text-lead);
     line-height: 1.4;
   }
 
@@ -111,7 +110,7 @@ const number = (value: number) => value.toLocaleString("en-GB");
 
   ul li {
     display: grid;
-    font-size: 0.95rem;
+    font-size: var(--text-body);
     line-height: 1.45;
   }
 

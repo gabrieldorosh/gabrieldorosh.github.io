@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import { ArrowLeft, Download, ExternalLink } from "@lucide/astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import ProjectTitle from "../../../components/ProjectTitle.astro";
 import abstractPage from "../../../assets/report/degree-project-report-abstract.png";
 import coverPage from "../../../assets/report/degree-project-report-cover.png";
 import methodologyPage from "../../../assets/report/degree-project-report-methodology.png";
@@ -64,7 +65,7 @@ const previewPages = [
 
       <div class="page-hero__inner">
         <div data-reveal>
-          <h1>Predicting Counter-Strike Performance</h1>
+          <h1><ProjectTitle title="Predicting Counter-Strike Performance" /></h1>
         </div>
 
         <div class="page-hero__aside" data-reveal style="--card-index: 1">
@@ -146,7 +147,7 @@ const previewPages = [
     align-items: center;
     margin-bottom: clamp(2rem, 4vw, 3.5rem);
     color: var(--muted);
-    font-size: 0.8rem;
+    font-size: var(--text-small);
     font-weight: 700;
     text-decoration: none;
   }
@@ -227,7 +228,7 @@ const previewPages = [
     justify-content: space-between;
     padding: 0.85rem 0.15rem 0;
     color: var(--muted);
-    font-size: 0.72rem;
+    font-size: var(--text-small);
   }
 
   .report-preview figcaption strong {

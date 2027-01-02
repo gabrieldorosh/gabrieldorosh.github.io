@@ -7,10 +7,11 @@ import "../../styles/stories.css";
 
 const projects = await getListedProjects();
 
-// For "Newest first": ongoing projects count from the year they started, finished ones from the year they ended.
-const yearOf = (year: string | number) => {
+// "Newest first" goes by the year a project started, then the year it ended. Ongoing ones come before finished ones.
+const sortKey = (year: string | number) => {
   const years = String(year).match(/\d{4}/g) ?? [];
-  return Number(/present/i.test(String(year)) ? years[0] : years.at(-1));
+  const end = /present/i.test(String(year)) ? 9999 : Number(years.at(-1));
+  return Number(years[0]) * 10000 + end;
 };
 ---
 
@@ -52,7 +53,7 @@ const yearOf = (year: string | number) => {
       <div class="work-list">
         {
           projects.map((project, index) => (
-            <div data-year={yearOf(project.data.year)}>
+            <div data-date={sortKey(project.data.year)}>
               <ProjectItem project={project} layout="row" sizes="(max-width: 760px) 30vw, 20rem" eager={index < 4} />
             </div>
           ))
@@ -67,8 +68,8 @@ const yearOf = (year: string | number) => {
   const list = document.querySelector<HTMLElement>(".work-list")!;
   const buttons = [...sort.querySelectorAll<HTMLButtonElement>("button")];
   const featured = [...list.children] as HTMLElement[];
-  // Sorting keeps the featured order within each year.
-  const newest = [...featured].sort((a, b) => Number(b.dataset.year) - Number(a.dataset.year));
+  // Sorting keeps the featured order when the dates match.
+  const newest = [...featured].sort((a, b) => Number(b.dataset.date) - Number(a.dataset.date));
 
   sort.hidden = false;
   buttons.forEach((button) =>

@@ -26,9 +26,12 @@ const { data, id } = project;
     <ProjectArt project={project} sizes={sizes} eager={eager} />
   </div>
   <div class="item__copy">
-    <h3><a href={`/projects/${id}/`}>{data.title}</a></h3>
+    <div class="item__heading">
+      <h3><a href={`/projects/${id}/`}>{data.title}</a></h3>
+      <span class="item__date">{data.year}</span>
+    </div>
     <p>{data.cardText ?? data.summary}</p>
     <p class="item__tags">{data.technologies.join(", ")}</p>
-    <span>{data.type} · {data.year}</span>
+    <span>{data.type}</span>
   </div>
 </article>
