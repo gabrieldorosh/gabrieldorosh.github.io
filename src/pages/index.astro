@@ -68,12 +68,11 @@ const homePolaroids = [
   <section
     class="home-hero"
     aria-labelledby="home-title"
-    data-header-threshold
   >
     <Backdrop image={heroBackground} position="50% 88%" sizes="(max-width: 760px) max(100vw, 480px), 100vw" priority />
     <div class="container home-hero__grid">
       <div class="home-hero__copy" data-reveal>
-        <h1 id="home-title">Gabriel Dorosh</h1>
+        <h1 id="home-title" data-header-threshold>Gabriel Dorosh</h1>
         <p class="home-hero__tagline">
           Computer science graduate and software engineer. I work on machine learning, backend and full-stack projects.
         </p>
@@ -120,12 +119,8 @@ const homePolaroids = [
   <section class="section home-work">
     <div class="container">
       <SectionHeading
-        title={hasStories ? "Projects and stories" : "A few of my favourite projects"}
-        description={
-          hasStories
-            ? "Things I've built, and places I've been along the way."
-            : "Featured here are my predictive analysis dissertation, a tool that sets up routers in batches, a full-stack property-booking platform, and a public Minecraft server."
-        }
+        title={hasStories ? "Projects and stories" : "A few projects"}
+        description={hasStories ? "Things I've built, and places I've been along the way." : undefined}
         href="/projects/"
         linkLabel={<>View all my projects <ArrowRight class="text-link__icon" aria-hidden="true" size={15} stroke-width={2} /></>}
       />

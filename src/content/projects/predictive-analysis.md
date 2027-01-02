@@ -1,8 +1,8 @@
 ---
-title: Counter-Strike Player Performance Prediction
-shortTitle: CS2 Predictive Analytics
+title: Predicting Counter-Strike Performance
+shortTitle: Predicting Counter-Strike Performance
 summary: "For my final-year dissertation, I built a leakage-aware machine-learning pipeline to test whether historical HLTV statistics could predict a professional player's performance on an upcoming map. The best model scored 0.630 ROC-AUC on later matches. That beats guessing, but isn't reliable enough to predict a single map."
-cardText: "I used 63,010 player-map records to predict how professional Counter-Strike players would perform on an upcoming map."
+cardText: "Can past stats predict a pro player's next map? Tested on 63,010 player-map records."
 seoDescription: "A leakage-aware machine-learning study using 63,010 professional Counter-Strike player-map records, reaching 0.630 ROC-AUC on a chronological test period."
 year: "2025–2026"
 type: "Final-year dissertation"
