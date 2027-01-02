@@ -1,7 +1,7 @@
 ---
 title: QR Code Generator
 shortTitle: QR Code Generator
-summary: "A three-person university coursework project that constructs Version 1 and 2 QR codes from the specification, with a Flask interface for custom colours, module shapes, and output sizing."
+summary: "A university group project that builds QR codes from scratch in Python."
 cardText: "Builds QR codes from the specification, with custom colours and shapes."
 seoTitle: "QR Code Generator in Python and Flask"
 seoDescription: "A three-person Python coursework project implementing Version 1 and 2 QR encoding, matrix construction, masking, and a customisable Flask interface."

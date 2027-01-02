@@ -1,13 +1,16 @@
 ---
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import { Image, getImage, type ImageMetadata } from "astro:assets";
-import { ArrowLeft, ArrowRight, ExternalLink } from "@lucide/astro";
+import { ArrowLeft, ExternalLink } from "@lucide/astro";
 import { siGithub } from "simple-icons";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import BrandIcon from "../../components/BrandIcon.astro";
+import NextProject from "../../components/NextProject.astro";
 import PredictiveEvidence from "../../components/PredictiveEvidence.astro";
 import ProjectArt from "../../components/ProjectArt.astro";
+import ProjectTitle from "../../components/ProjectTitle.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
+import Workflow from "../../components/Workflow.astro";
 import { getListedProjects } from "../../utils/content";
 import { absolute, breadcrumbSchema, person, websiteSchema } from "../../utils/structured-data";
 
@@ -71,15 +74,6 @@ const shots = await Promise.all(
     phone: shot.phone && { ...shot.phone, full: await fullSize(shot.phone.image) },
   })),
 );
-
-const pipelineSteps = [
-  "HLTV player-map pages",
-  "Cached raw player-map records",
-  "Cleaning, target construction and leakage-aware feature engineering",
-  "Chronological training, validation and test split",
-  "Classification and regression experiments",
-  "ROC-AUC, balanced accuracy, F1, MAE, RMSE and R²",
-];
 ---
 
 <BaseLayout
@@ -104,7 +98,7 @@ const pipelineSteps = [
         </a>
         <div class="case-hero__grid">
           <div class="case-hero__copy" data-reveal>
-            <h1>{data.title}</h1>
+            <h1><ProjectTitle title={data.title} /></h1>
             <p class="case-hero__summary">{data.summary}</p>
           </div>
           {
@@ -163,19 +157,7 @@ const pipelineSteps = [
     {
       isPredictiveAnalysis && (
         <>
-          <section class="case-diagram" aria-label="Predictive analysis workflow" data-reveal>
-            <div class="case-diagram__heading">
-              <span>Project workflow</span>
-              <span>From public pages to chronological evaluation</span>
-            </div>
-            <ol>
-              {pipelineSteps.map((step) => (
-                <li>
-                  <strong>{step}</strong>
-                </li>
-              ))}
-            </ol>
-          </section>
+          <Workflow />
           <PredictiveEvidence />
         </>
       )
@@ -263,21 +245,7 @@ const pipelineSteps = [
       )
     }
 
-    {
-      nextProject && (
-        <nav class="next-project" aria-label="Next case study">
-          <div class="container">
-            <a class="next-project__link" href={`/projects/${nextProject.id}/`}>
-              <span>Next case study</span>
-              <span class="next-project__title">{nextProject.data.title}</span>
-              <span class="next-project__arrow" aria-hidden="true">
-                <ArrowRight size={26} stroke-width={1.8} />
-              </span>
-            </a>
-          </div>
-        </nav>
-      )
-    }
+    <NextProject project={nextProject} />
   </article>
 </BaseLayout>
 

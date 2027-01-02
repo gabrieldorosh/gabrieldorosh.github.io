@@ -1,0 +1,229 @@
+---
+// The dissertation's pipeline. Dates and counts are from the degree report, sections 3.6 and 4.1.
+const steps = [
+  { title: "Collect", text: "Save public HLTV match pages and read out every player's stats.", count: "63,010 records" },
+  { title: "Clean", text: "Remove duplicates and rows with no player, date or rating.", count: "1,795 players" },
+  { title: "Build features", text: "Describe each player's form using only the maps they'd already played." },
+  { title: "Train and compare", text: "Try four kinds of model on matches from 2016 to August 2024.", count: "48,070 records" },
+  { title: "Test", text: "Score the best model on later matches.", count: "14,940 records" },
+];
+
+const split = [
+  { name: "Training", rows: 37169, dates: "2016 to Feb 2023", colour: "#1f5590" },
+  { name: "Validation", rows: 10901, dates: "to Aug 2024", colour: "#2f78c2" },
+  { name: "Test", rows: 14940, dates: "to Mar 2026", colour: "#c4602c" },
+];
+const total = split.reduce((sum, { rows }) => sum + rows, 0);
+const columns = split.map(({ rows }) => `${rows}fr`).join(" ");
+const number = (value: number) => value.toLocaleString("en-GB");
+---
+
+<section class="workflow" aria-labelledby="workflow-title" data-reveal>
+  <h2 id="workflow-title">How it works</h2>
+  <ol>
+    {steps.map(({ title, text, count }) => (
+      <li>
+        <strong>{title}</strong>
+        <span>{text}</span>
+        {count && <b>{count}</b>}
+      </li>
+    ))}
+  </ol>
+
+  <figure>
+    <figcaption>{number(total)} player-map records, split by date so the models never see the future</figcaption>
+    <div class="workflow__bar" style={`grid-template-columns: ${columns}`} aria-hidden="true">
+      {split.map(({ colour }) => <span style={`background: ${colour}`}></span>)}
+    </div>
+    <ul style={`--columns: ${columns}`}>
+      {split.map(({ name, rows, dates, colour }) => (
+        <li style={`--part: ${colour}`}>
+          <strong>{name}</strong>
+          <span>{number(rows)}</span>
+          <span>{dates}</span>
+        </li>
+      ))}
+    </ul>
+  </figure>
+</section>
+
+<style>
+  .workflow {
+    width: min(calc(100% - 3rem), var(--container));
+    margin: clamp(2.5rem, 5vw, 4.5rem) auto;
+  }
+
+  h2 {
+    margin-bottom: 1.6rem;
+    font-size: clamp(1.8rem, 3.3vw, 2.8rem);
+  }
+
+  ol,
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ol {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+
+  /* A line joins each step to the next, with an arrowhead where it arrives. */
+  ol li {
+    position: relative;
+    display: grid;
+    gap: 0.35rem;
+    align-content: start;
+    padding-top: 1.1rem;
+  }
+
+  ol li::before {
+    position: absolute;
+    top: 0;
+    right: -1.35rem;
+    left: 0;
+    height: 2px;
+    background: var(--line-strong);
+    content: "";
+  }
+
+  ol li:not(:last-child)::after {
+    position: absolute;
+    top: -0.2rem;
+    right: -1.35rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border: solid var(--muted);
+    border-width: 2px 2px 0 0;
+    transform: rotate(45deg);
+    content: "";
+  }
+
+  ol li:last-child::before {
+    right: 0;
+  }
+
+  ol strong {
+    font-size: 1.15rem;
+    line-height: 1.25;
+  }
+
+  ol span {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  ol b {
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  figure {
+    margin: clamp(2.2rem, 4vw, 3.2rem) 0 0;
+  }
+
+  figcaption {
+    margin-bottom: 1rem;
+    font-weight: 650;
+  }
+
+  .workflow__bar,
+  ul {
+    display: grid;
+    gap: 2px;
+  }
+
+  .workflow__bar span {
+    height: 1.75rem;
+    border-radius: 0.25rem;
+  }
+
+  ul {
+    grid-template-columns: var(--columns);
+    margin-top: 0.6rem;
+  }
+
+  ul li {
+    display: grid;
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+
+  ul span {
+    color: var(--muted);
+  }
+
+  @media (max-width: 900px) {
+    ol {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+
+    ol li {
+      gap: 0.15rem;
+      padding: 0 0 1.35rem 1.6rem;
+    }
+
+    ol li:last-child {
+      padding-bottom: 0;
+    }
+
+    ol li::before {
+      top: 0.7rem;
+      right: auto;
+      bottom: -0.35rem;
+      left: 0.3rem;
+      width: 2px;
+      height: auto;
+    }
+
+    ol li:last-child::before {
+      display: none;
+    }
+
+    ol li::after,
+    ol li:not(:last-child)::after {
+      top: 0.4rem;
+      right: auto;
+      left: 0;
+      width: 0.68rem;
+      height: 0.68rem;
+      border: 0;
+      position: absolute;
+      border-radius: 50%;
+      background: var(--ink);
+      transform: none;
+      content: "";
+    }
+  }
+
+  @media (max-width: 760px) {
+    .workflow {
+      width: calc(100% - 2rem);
+    }
+
+    /* The narrow parts have no room for a name, so list them under the bar. */
+    ul {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.3rem;
+      margin-top: 0.9rem;
+    }
+
+    ul li {
+      grid-template-columns: 0.8rem 5.5rem 3.6rem auto;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    ul li::before {
+      height: 0.8rem;
+      border-radius: 0.2rem;
+      background: var(--part);
+      content: "";
+    }
+  }
+</style>

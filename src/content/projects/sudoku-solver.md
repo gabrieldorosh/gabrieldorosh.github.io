@@ -1,7 +1,7 @@
 ---
 title: Sudoku Solver
 shortTitle: Sudoku Solver
-summary: "An interactive Sudoku solver that uses recursive backtracking to complete a 9×9 puzzle instantly or replay the recorded placements through a simple visual interface."
+summary: "A Sudoku solver that finishes a puzzle instantly or shows each placement as it goes."
 seoDescription: "An interactive Next.js Sudoku solver that uses recursive backtracking for 9×9 puzzles and replays recorded placements through an animated board."
 year: "2024"
 type: "Interactive algorithm visualisation"

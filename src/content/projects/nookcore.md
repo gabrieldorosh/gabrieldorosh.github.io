@@ -1,7 +1,7 @@
 ---
 title: NookCore
 shortTitle: NookCore
-summary: "A custom Java plugin for my Minecraft community, Niko's Nook, covering an in-game economy, player shops, plot rentals, weekly quests, and staff tools, backed by SQLite and around 600 automated tests."
+summary: "A Java plugin that runs the economy, shops, plots and quests on my Minecraft server."
 cardText: "A Minecraft server plugin with shops, quests and around 600 automated tests."
 seoTitle: "NookCore: Java Plugin for Minecraft Paper"
 seoDescription: "A custom Java Paper plugin with an economy, shops, plot rentals, weekly quests and staff tools, backed by SQLite and around 600 JUnit tests."

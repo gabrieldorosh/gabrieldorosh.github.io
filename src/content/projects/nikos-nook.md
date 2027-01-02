@@ -1,7 +1,7 @@
 ---
 title: "Niko's Nook"
 shortTitle: "Niko's Nook"
-summary: "A public Minecraft server I launched in 2025 and run myself, including the hosting, DNS, plugins, permissions and hourly offsite backups. The server is quiet now, but its Discord still has 250+ members."
+summary: "A public Minecraft server I launched in 2025 and run myself."
 cardText: "A public Minecraft server I launched and run myself."
 seoTitle: "Niko's Nook: Running a Minecraft Server"
 seoDescription: "Running a public Minecraft server and its community, covering hosting, permissions, security, hourly offsite backups, and recovery."
