@@ -1,7 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { ArrowRight } from "@lucide/astro";
-import ProjectArt from "./ProjectArt.astro";
 import ProjectTitle from "./ProjectTitle.astro";
 
 interface Props {
@@ -9,106 +8,62 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { data, id } = project;
 ---
 
 <nav class="next-project" aria-label="Next case study">
-  <div class="container">
-    <a href={`/projects/${id}/`}>
-      <span class="next-project__copy">
-        <span>Next case study</span>
-        <strong><ProjectTitle title={data.title} /></strong>
-        <ArrowRight class="next-project__arrow" aria-hidden="true" size={28} stroke-width={2} />
-      </span>
-      <span class="next-project__picture">
-        <ProjectArt project={project} sizes="(max-width: 760px) 92vw, 36rem" />
-      </span>
-    </a>
-  </div>
+  <a href={`/projects/${project.id}/`}>
+    <span class="container">
+      <span>Next case study</span>
+      <strong><ProjectTitle title={project.data.title} /></strong>
+      <ArrowRight class="next-project__arrow" aria-hidden="true" size={44} stroke-width={2} />
+    </span>
+  </a>
 </nav>
 
 <style>
-  .next-project {
-    padding-block: clamp(2.5rem, 5vw, 4.5rem);
-    border-top: 1px solid var(--line);
-  }
-
   a {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    overflow: hidden;
-    border-radius: 0.45rem;
-    background: var(--paper-deep);
-    color: var(--ink);
+    display: block;
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+    background: var(--accent-deep);
+    color: #fff;
     text-decoration: none;
+    transition: background 220ms ease;
   }
 
-  .next-project__copy {
+  a:hover {
+    background: #194874;
+  }
+
+  a:focus-visible {
+    outline-color: #fff;
+    outline-offset: -8px;
+  }
+
+  .container {
     display: grid;
-    grid-template-rows: auto auto 1fr;
-    padding: clamp(1.4rem, 3vw, 2.4rem);
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.4rem 1.5rem;
+    align-items: center;
   }
 
-  .next-project__copy > span {
-    margin-bottom: 0.5rem;
-    color: var(--muted);
+  .container > span {
+    grid-column: 1 / -1;
   }
 
   strong {
-    font-size: clamp(1.7rem, 3.3vw, 2.8rem);
+    font-size: clamp(2.1rem, 5.4vw, 4.4rem);
     letter-spacing: -0.025em;
-    line-height: 1.06;
+    line-height: 1.05;
     text-wrap: balance;
   }
 
-  .next-project__copy :global(.next-project__arrow) {
-    --icon-size: 28px;
-
-    align-self: end;
-    margin-inline: calc(var(--icon-size) * var(--icon-space) / -24);
+  a :global(.next-project__arrow) {
+    width: clamp(2rem, 4vw, 2.75rem);
+    height: auto;
     transition: transform 320ms var(--ease-out);
-  }
-
-  .next-project__picture {
-    display: block;
-    overflow: hidden;
-    aspect-ratio: 16 / 10;
-  }
-
-  .next-project__picture :global(.project-art) {
-    transition: transform 600ms var(--ease-out);
   }
 
   a:is(:hover, :focus-visible) :global(.next-project__arrow) {
     transform: translateX(0.5rem);
-  }
-
-  a:is(:hover, :focus-visible) .next-project__picture :global(.project-art) {
-    transform: scale(1.03);
-  }
-
-  @media (max-width: 760px) {
-    a {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .next-project__picture {
-      order: -1;
-    }
-
-    .next-project__copy {
-      grid-template-columns: minmax(0, 1fr) auto;
-      grid-template-rows: auto;
-      gap: 0 1rem;
-    }
-
-    .next-project__copy > span {
-      grid-column: 1 / -1;
-      margin-bottom: 0.25rem;
-    }
-
-    .next-project__copy :global(.next-project__arrow) {
-      align-self: center;
-    }
   }
 </style>

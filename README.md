@@ -93,7 +93,7 @@ The case-study body uses ordinary Markdown:
 Short paragraphs in the first person. Save bullets for real lists, such as scores.
 ```
 
-The dissertation's workflow and results chart are outside Markdown, in `src/components/Workflow.astro` and `src/components/PredictiveEvidence.astro`. The next case study card is `src/components/NextProject.astro`.
+The dissertation's workflow and results chart are outside Markdown, in `src/components/Workflow.astro` and `src/components/PredictiveEvidence.astro`. The next case study link is `src/components/NextProject.astro`.
 
 ### Adding a project
 

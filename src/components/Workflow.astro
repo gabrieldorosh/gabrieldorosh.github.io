@@ -1,11 +1,11 @@
 ---
 // The dissertation's pipeline. Dates and counts are from the degree report, sections 3.6 and 4.1.
 const steps = [
-  { title: "Collect", text: "Save public HLTV match pages and read out every player's stats." },
-  { title: "Clean", text: "Remove duplicates and rows with no player, date or rating." },
+  { title: "Collect", text: "Save public HLTV match pages and read out every player's stats.", count: "63,010 records" },
+  { title: "Clean", text: "Remove duplicates and rows with no player, date or rating.", count: "1,795 players" },
   { title: "Build features", text: "Describe each player's form using only the maps they'd already played." },
-  { title: "Train and compare", text: "Try four kinds of model and keep the best on validation." },
-  { title: "Test", text: "Score that model on the most recent matches." },
+  { title: "Train and compare", text: "Try four kinds of model on matches from 2016 to August 2024.", count: "48,070 records" },
+  { title: "Test", text: "Score the best model on later matches.", count: "14,940 records" },
 ];
 
 const split = [
@@ -21,10 +21,11 @@ const number = (value: number) => value.toLocaleString("en-GB");
 <section class="workflow" aria-labelledby="workflow-title" data-reveal>
   <h2 id="workflow-title">How it works</h2>
   <ol>
-    {steps.map(({ title, text }) => (
+    {steps.map(({ title, text, count }) => (
       <li>
         <strong>{title}</strong>
         <span>{text}</span>
+        {count && <b>{count}</b>}
       </li>
     ))}
   </ol>
@@ -114,6 +115,11 @@ const number = (value: number) => value.toLocaleString("en-GB");
     color: var(--muted);
     font-size: 0.95rem;
     line-height: 1.5;
+  }
+
+  ol b {
+    font-size: 0.95rem;
+    font-weight: 600;
   }
 
   figure {
