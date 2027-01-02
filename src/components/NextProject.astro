@@ -2,6 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 import { ArrowRight } from "@lucide/astro";
 import ProjectArt from "./ProjectArt.astro";
+import ProjectTitle from "./ProjectTitle.astro";
 
 interface Props {
   project: CollectionEntry<"projects">;
@@ -16,7 +17,7 @@ const { data, id } = project;
     <a href={`/projects/${id}/`}>
       <span class="next-project__copy">
         <span>Next case study</span>
-        <strong>{data.title}</strong>
+        <strong><ProjectTitle title={data.title} /></strong>
         <ArrowRight class="next-project__arrow" aria-hidden="true" size={28} stroke-width={2} />
       </span>
       <span class="next-project__picture">

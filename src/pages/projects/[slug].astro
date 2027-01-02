@@ -8,6 +8,7 @@ import BrandIcon from "../../components/BrandIcon.astro";
 import NextProject from "../../components/NextProject.astro";
 import PredictiveEvidence from "../../components/PredictiveEvidence.astro";
 import ProjectArt from "../../components/ProjectArt.astro";
+import ProjectTitle from "../../components/ProjectTitle.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
 import Workflow from "../../components/Workflow.astro";
 import { getListedProjects } from "../../utils/content";
@@ -97,7 +98,7 @@ const shots = await Promise.all(
         </a>
         <div class="case-hero__grid">
           <div class="case-hero__copy" data-reveal>
-            <h1>{data.title}</h1>
+            <h1><ProjectTitle title={data.title} /></h1>
             <p class="case-hero__summary">{data.summary}</p>
           </div>
           {
