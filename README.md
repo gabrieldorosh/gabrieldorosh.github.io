@@ -50,7 +50,7 @@ Most changes only require editing one Astro or Markdown file.
 | Which projects and stories appear on Home | `showcase` in `src/pages/index.astro` |
 | Travel stories: words, places, and photos | `src/content/stories/*.md` |
 | About-page biography and travel stories | `src/pages/about.astro` |
-| Work-page introduction | `src/pages/projects/index.astro` |
+| Work-page heading and sorting | `src/pages/projects/index.astro` |
 | Project title, summary, technologies, links, and case-study copy | `src/content/projects/*.md` |
 | CV-page introduction, preview images, or polaroid | `src/pages/cv.astro` |
 | Navigation | `src/components/Header.astro` |
@@ -72,13 +72,13 @@ Each case study is a Markdown file in `src/content/projects/`. The YAML block be
 Useful fields:
 
 - `title`, `shortTitle`, `summary`, and `seoDescription` control the visible and search-preview copy.
-- `cardText` is an optional shorter line for the cards on Home and Work. Without it they show `summary`.
+- `cardText` is an optional shorter line for the cards on Home and Work. Without it they show `summary`. The `technologies` appear below it, separated by commas.
 - `year`, `type`, `role`, and `technologies` describe the work.
 - `cover` sets the main image. The router and Zendesk wording, and the QR and Maidenhead Central pictures, on Home and Work are set in `src/components/ProjectArt.astro` instead.
 - `coverFit` can be `cover` or `contain`.
-- `order` controls the order on Work and in next-project links.
+- `order` controls the order on Work and in next-project links. Put the strongest projects first.
 - `featured: true` lets the project appear under a story. Home is set by `showcase` in `src/pages/index.astro`.
-- Work groups projects by `year`: the year they started if it ends in "Present", otherwise the year they finished.
+- **Newest first** on Work sorts by `year`: the year they started if it ends in "Present", otherwise the year they finished.
 - `listed: false` keeps the direct URL working, removes the project from Home, Work, and next-project links, and adds `noindex`. It leaves the sitemap by itself.
 - `draft: true` prevents the route from being built at all.
 - `coverAlt` describes the cover for people who can't see it.

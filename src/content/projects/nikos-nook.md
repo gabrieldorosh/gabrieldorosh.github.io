@@ -2,14 +2,14 @@
 title: "Niko's Nook"
 shortTitle: "Niko's Nook"
 summary: "A public Minecraft server I launched in 2025 and run myself."
-cardText: "A public Minecraft server I launched in 2025 and run myself."
+cardText: "A public Minecraft server I launched and run myself."
 seoTitle: "Niko's Nook: Running a Minecraft Server"
 seoDescription: "Running a public Minecraft server and its community, covering hosting, permissions, security, hourly offsite backups, and recovery."
 year: "2025–Present"
 type: "Live community infrastructure"
 role: "Owner and technical administrator"
 featured: false
-order: 8
+order: 6
 draft: false
 accent: "#d19a42"
 technologies:

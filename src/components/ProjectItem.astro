@@ -28,6 +28,7 @@ const { data, id } = project;
   <div class="item__copy">
     <h3><a href={`/projects/${id}/`}>{data.title}</a></h3>
     <p>{data.cardText ?? data.summary}</p>
+    <p class="item__tags">{data.technologies.join(", ")}</p>
     <span>{data.type} · {data.year}</span>
   </div>
 </article>

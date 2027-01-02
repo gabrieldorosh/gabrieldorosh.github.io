@@ -2,13 +2,14 @@
 title: NookCore
 shortTitle: NookCore
 summary: "A Java plugin that runs the economy, shops, plots and quests on my Minecraft server."
+cardText: "A Minecraft server plugin with shops, quests and around 600 automated tests."
 seoTitle: "NookCore: Java Plugin for Minecraft Paper"
 seoDescription: "A custom Java Paper plugin with an economy, shops, plot rentals, weekly quests and staff tools, backed by SQLite and around 600 JUnit tests."
 year: "2025–Present"
 type: "Server plugin"
 role: "Sole developer"
 featured: false
-order: 6
+order: 4
 draft: false
 accent: "#c98a3a"
 technologies:

@@ -189,7 +189,6 @@ const socialLinks = [
   const updateNameVisibility = () => {
     nameFrame = undefined;
     const isVisible =
-      phone.matches ||
       !headerThreshold ||
       headerThreshold.getBoundingClientRect().bottom <= header.getBoundingClientRect().bottom;
 

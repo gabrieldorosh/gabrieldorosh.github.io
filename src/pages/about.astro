@@ -34,7 +34,7 @@ const travelStories = [
     title: "Living in a tiny kei van",
     href: storyLink("living-in-japan", "kei-van"),
     date: "Rusutsu, JP · 2023",
-    description: "My girlfriend, Paige, and I spent a summer living and driving in this van, experiencing Japanese culture firsthand. It's a good thing she's so short.",
+    description: "Paige and I spent a summer living in this. It's a good thing she's so short.",
   },
   {
     image: japanView,
@@ -43,7 +43,7 @@ const travelStories = [
     title: "Cloudy mornings in the Alps",
     href: storyLink("living-in-japan", "austria"),
     date: "Austria",
-    description: "Early morning views over the valley. It was so quiet.",
+    description: "Early morning over the valley. It was so quiet.",
   },
   {
     image: kyoto,
@@ -52,15 +52,16 @@ const travelStories = [
     title: "Visiting Kyoto",
     href: storyLink("living-in-japan", "kyoto"),
     date: "Kyoto, JP · 2023",
-    description: "Kyoto was one of the most beautiful cities we visited, there was a lot to see and do around here.",
+    description: "One of the most beautiful cities we visited.",
   },
   {
     image: austrianAlps,
     alt: "Snow-covered mountains in the Austrian Alps",
     rotation: 2.1,
     title: "The Austrian Alps",
+    href: storyLink("living-in-japan", "austria"),
     date: "Goldegg, AT · 2016",
-    description: "This is one of the mountains I learned to ski on, I've been coming up these mountains since I was fourteen. The person in green and blue is my uncle, these mountains are local to him.",
+    description: "One of the mountains I learned to ski on. My uncle is in green and blue.",
   },
   {
     image: england,
@@ -69,7 +70,7 @@ const travelStories = [
     title: "Riverside walks at home",
     href: storyLink("riverside-walks"),
     date: "Marlow, UK · 2024",
-    description: "Not everything has to be so far away, when I'm home I enjoy walking my dog along the river and through the countryside. There are some beautiful views.",
+    description: "Walking my dog along the river.",
   },
   {
     image: amsterdam,
@@ -78,7 +79,7 @@ const travelStories = [
     title: "The canals of Amsterdam",
     href: storyLink("canals-of-amsterdam"),
     date: "Amsterdam, NL · 2025",
-    description: "We had a brief stay in Amsterdam, the city was really fun to explore and had many great photo opportunities. So many cyclists though, maybe too many.",
+    description: "So many cyclists, maybe too many.",
   },
   {
     image: sapporo,
@@ -87,7 +88,7 @@ const travelStories = [
     title: "The Bell of Happiness",
     href: storyLink("living-in-japan", "sapporo"),
     date: "Sapporo, JP · 2023",
-    description: "This bell is at the top of Mt. Moiwa in Sapporo. My girlfriend and I were visiting Sapporo for the weekend to commemorate the anniversary of our first year together.",
+    description: "At the top of Mt. Moiwa, on the anniversary of our first year together.",
   },
   {
     image: dorms,
@@ -96,7 +97,7 @@ const travelStories = [
     title: "The spacious and luxurious staff dorms",
     href: storyLink("living-in-japan", "rusutsu"),
     date: "Rusutsu, JP · 2022",
-    description: "The dorm I shared with some of the other instructors at the resort was ever so slightly crowded. This photo was taken before the other five moved in.",
+    description: "Taken before the other five moved in.",
   },
   {
     image: nara,
@@ -105,7 +106,7 @@ const travelStories = [
     title: "Nara Park and its residents",
     href: storyLink("living-in-japan", "nara"),
     date: "Nara, JP · 2023",
-    description: "The deer in Nara Park were normally respectful and even bowed, but some of them could sense the weakness in my girlfriend and would chase and nip at her until she gave over her food.",
+    description: "Most of them bowed. Some chased my girlfriend until she gave up her food.",
   },
 ];
 const personImage = await getImage({ src: portrait, width: 1200, format: "jpg", quality: 82 });
@@ -129,11 +130,8 @@ const personImage = await getImage({ src: portrait, width: 1200, format: "jpg", 
     <Backdrop image={england} position="50% 55%" priority />
     <div class="container page-hero__inner">
       <div data-reveal>
-        <h1>More about me and where I've been</h1>
+        <h1>About me</h1>
       </div>
-      <p class="page-hero__intro" data-reveal style="--card-index: 1">
-        I do actually go outside, and here is proof. Here, you can find some pictures I've taken of pretty places and moments I've loved.
-      </p>
     </div>
   </section>
 
@@ -196,7 +194,7 @@ const personImage = await getImage({ src: portrait, width: 1200, format: "jpg", 
   <section class="section travel-section">
     <div class="container">
       <SectionHeading
-        title="Some of my favourite photos"
+        title="Favourite photos"
         description={japanStory ? "Most of these have a story behind them. Pick a photo to read it." : undefined}
       />
       <div class="travel-grid taped-group">
