@@ -90,8 +90,7 @@
   color: #fff;
 }
 .photo-section :is(.home-personal__copy, .about-intro__copy) > p,
-.photo-section .about-intro__copy > p:first-of-type,
-.photo-section .page-hero__intro {
+.photo-section .about-intro__copy > p:first-of-type {
   color: #eef3f8;
 }
 .photo-section .travel-card {
@@ -108,7 +107,7 @@
   flex-wrap: wrap;
 }
 .page-hero--about.photo-section {
-  padding-block: calc(var(--header-height) + clamp(4rem, 9vw, 8rem)) clamp(2.4rem, 4vw, 3.6rem);
+  padding-block: calc(var(--header-height) + clamp(9rem, 17vw, 14rem)) clamp(2.4rem, 4vw, 3.6rem);
 }
 .page-hero--about.photo-section::after {
   background: linear-gradient(transparent 10%, rgba(7, 20, 38, 0.86));
@@ -196,6 +195,10 @@
   color: var(--muted);
   font-size: 0.95rem;
   line-height: 1.5;
+}
+.item .item__tags {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
 }
 .item__copy > span {
   color: var(--muted);
@@ -291,26 +294,36 @@
   }
 }
 
-/* Work page, by year */
-.work-year {
-  display: grid;
-  grid-template-columns: 9rem minmax(0, 1fr);
-  gap: 2rem;
-  padding: 1.8rem 0;
-  border-top: 1px solid var(--line);
+/* Work page */
+.work-sort {
+  display: flex;
+  gap: 1.1rem;
+  align-items: baseline;
+  margin-bottom: 1.4rem;
+  color: var(--muted);
+  font-size: 0.92rem;
 }
-.work-year:first-child {
-  border-top: 0;
+.work-sort[hidden] {
+  display: none;
 }
-.work-year > h2 {
-  position: sticky;
-  top: calc(var(--header-height) + 1.2rem);
-  align-self: start;
-  margin: 0;
-  font-size: clamp(2rem, 3.4vw, 3rem);
-  line-height: 1;
+.work-sort button {
+  padding: 0.6rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font: 600 1em var(--font-body);
 }
-.work-year__projects {
+.work-sort button:hover,
+.work-sort button[aria-pressed="true"] {
+  color: var(--ink);
+}
+.work-sort button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+.work-list {
   display: grid;
   gap: 1.8rem;
 }
@@ -326,7 +339,7 @@
 .item--row h3 {
   font-size: 1.5rem;
 }
-.item--row p {
+.item--row p:not(.item__tags) {
   max-width: 38em;
 }
 
@@ -633,9 +646,6 @@
   .item--row {
     grid-template-columns: 13rem minmax(0, 1fr);
   }
-  .work-year {
-    grid-template-columns: 6rem minmax(0, 1fr);
-  }
 }
 @media (max-width: 760px) {
   .item--polaroid::before {
@@ -650,13 +660,6 @@
   }
   .item-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .work-year {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.2rem;
-  }
-  .work-year > h2 {
-    position: static;
   }
   .item--row {
     grid-template-columns: 7.2rem minmax(0, 1fr);
@@ -677,7 +680,7 @@
   .item--row h3 {
     font-size: 1.14rem;
   }
-  .item--row p {
+  .item--row p:not(.item__tags) {
     font-size: 0.93rem;
   }
   .story-chapter--beside {

@@ -204,9 +204,7 @@ const pipelineSteps = [
       <div class="case-body">
         <aside class="case-body__aside" aria-label="Project technologies" data-reveal>
           <p>Built with</p>
-          <ul class="tag-list">
-            {data.technologies.map((technology) => <li>{technology}</li>)}
-          </ul>
+          <p class="case-body__tags">{data.technologies.join(", ")}</p>
         </aside>
         <div class="prose" data-reveal style="--card-index: 1">
           <Content />

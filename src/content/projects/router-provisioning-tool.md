@@ -2,7 +2,7 @@
 title: Router Provisioning Console
 shortTitle: Router Provisioning Tool
 summary: "At Wireless Logic, I built a Python tool with a web interface that configures batches of routers in parallel, from firmware to customer config to printed configuration sheets. It cut the end-to-end time for ten routers from 53 minutes to about 15."
-cardText: "Sets up routers in batches. Ten now take about 15 minutes, down from 53."
+cardText: "Sets up ten routers in about 15 minutes, down from 53."
 seoTitle: "Router Provisioning Console in Python"
 seoDescription: "A Python and Flask tool that provisions routers in parallel and generates configuration sheets, cutting setup time for ten routers by about 72%."
 year: "2026–Present"

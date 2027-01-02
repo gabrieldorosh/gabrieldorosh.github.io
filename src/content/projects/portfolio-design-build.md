@@ -2,13 +2,14 @@
 title: Portfolio Design & Build
 shortTitle: This Portfolio
 summary: "A rebuild of my original portfolio in Astro, with Markdown-backed case studies, responsive project layouts, accessible navigation, and dedicated CV and dissertation pages."
+cardText: "This site, designed and built in Astro."
 seoTitle: "Portfolio Design and Build in Astro"
 seoDescription: "An Astro portfolio redesign with structured project case studies, responsive layouts, accessible interactions, and content managed through Markdown."
 year: "2025–2026"
 type: "Portfolio website"
 role: "Designer and developer"
 featured: false
-order: 7
+order: 8
 draft: false
 accent: "#2b6cb0"
 technologies:
@@ -61,7 +62,7 @@ Mobile screenshots sit inside phone mockups so they don't take over the page. My
 
 ## Responsive layouts
 
-On desktop, the Work page is a grid that alternates wide and narrow tiles. On phones, each project gets its own full-width tile.
+The Work page lists my strongest projects first, and can be sorted by newest instead.
 
 The desktop header shows the main links and social profiles, and the mobile menu has the same links in a layout that's easier to tap. The photos and polaroids are cropped to fit so they don't run off the screen.
 
