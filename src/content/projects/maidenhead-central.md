@@ -1,7 +1,7 @@
 ---
 title: Maidenhead Central
 shortTitle: Maidenhead Central
-summary: "A full-stack property-booking platform for a short-term lettings business, supporting property listings, booking requests, reservation management, and iCal synchronisation with external platforms. Real customers use it today, and I'm still adding to it."
+summary: "A property-booking platform for a short-term lettings business, used by real customers."
 cardText: "A property-booking platform that real customers use."
 seoTitle: "Maidenhead Central: Next.js Booking Platform"
 seoDescription: "A full-stack property-booking platform with authentication, booking requests, host tools, email notifications, and inbound iCal availability synchronisation."
@@ -13,8 +13,8 @@ order: 3
 draft: false
 accent: "#2f6fb8"
 technologies:
-  - Next.js 13
-  - React 18
+  - Next.js 16
+  - React 19
   - TypeScript
   - Tailwind CSS
   - Prisma

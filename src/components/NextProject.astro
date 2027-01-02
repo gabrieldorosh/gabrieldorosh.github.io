@@ -1,0 +1,113 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { ArrowRight } from "@lucide/astro";
+import ProjectArt from "./ProjectArt.astro";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { data, id } = project;
+---
+
+<nav class="next-project" aria-label="Next case study">
+  <div class="container">
+    <a href={`/projects/${id}/`}>
+      <span class="next-project__copy">
+        <span>Next case study</span>
+        <strong>{data.title}</strong>
+        <ArrowRight class="next-project__arrow" aria-hidden="true" size={28} stroke-width={2} />
+      </span>
+      <span class="next-project__picture">
+        <ProjectArt project={project} sizes="(max-width: 760px) 92vw, 36rem" />
+      </span>
+    </a>
+  </div>
+</nav>
+
+<style>
+  .next-project {
+    padding-block: clamp(2.5rem, 5vw, 4.5rem);
+    border-top: 1px solid var(--line);
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    overflow: hidden;
+    border-radius: 0.45rem;
+    background: var(--paper-deep);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .next-project__copy {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    padding: clamp(1.4rem, 3vw, 2.4rem);
+  }
+
+  .next-project__copy > span {
+    margin-bottom: 0.5rem;
+    color: var(--muted);
+  }
+
+  strong {
+    font-size: clamp(1.7rem, 3.3vw, 2.8rem);
+    letter-spacing: -0.025em;
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+
+  .next-project__copy :global(.next-project__arrow) {
+    --icon-size: 28px;
+
+    align-self: end;
+    margin-inline: calc(var(--icon-size) * var(--icon-space) / -24);
+    transition: transform 320ms var(--ease-out);
+  }
+
+  .next-project__picture {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+  }
+
+  .next-project__picture :global(.project-art) {
+    transition: transform 600ms var(--ease-out);
+  }
+
+  a:is(:hover, :focus-visible) :global(.next-project__arrow) {
+    transform: translateX(0.5rem);
+  }
+
+  a:is(:hover, :focus-visible) .next-project__picture :global(.project-art) {
+    transform: scale(1.03);
+  }
+
+  @media (max-width: 760px) {
+    a {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .next-project__picture {
+      order: -1;
+    }
+
+    .next-project__copy {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: auto;
+      gap: 0 1rem;
+    }
+
+    .next-project__copy > span {
+      grid-column: 1 / -1;
+      margin-bottom: 0.25rem;
+    }
+
+    .next-project__copy :global(.next-project__arrow) {
+      align-self: center;
+    }
+  }
+</style>
